@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Oromo Health - odeeffannoo fi barnoota fayyaa Afaan Oromoo, English fi Afaan Amaaraa.">
+  <meta name="theme-color" content="#0b65b7">
+  <title>Oromo Health | Health Information & Education</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#home" aria-label="Oromo Health home">
+      <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28S3 20.5 3 11.7C3 5.5 10.5 2.6 16 9c5.5-6.4 13-3.5 13 2.7C29 20.5 16 28 16 28Z" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M16 10v12M10 16h12" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+      <span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH INFORMATION & EDUCATION</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home" data-i18n="navHome">Mana</a>
+      <a href="#topics" data-i18n="navTopics">Matadureewwan</a>
+      <a href="#articles" data-i18n="navArticles">Barreeffamoota</a>
+      <a href="#about" data-i18n="navAbout">Waa'ee Keenya</a>
+      <a href="#contact" data-i18n="navContact">Nu Qunnamaa</a>
+      <select id="languageSelect" aria-label="Select language">
+        <option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="pulse"></span><span data-i18n="eyebrow">ODEEFFANNOO FAYYAA AMANAMAA</span></span>
+      <h1 data-i18n="heroTitle">Fayyaa kee eegi,<br><em>jireenya kee fooyyessi.</em></h1>
+      <p data-i18n="heroText">Odeeffannoo fayyaa salphaa, barnoota fayyaa fi gorsa ittisa dhukkubaa hawaasaaf.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#articles" data-i18n="readArticles">Barreeffamoota dubbisi <span>→</span></a>
+        <a class="btn btn-light" href="#topics" data-i18n="exploreTopics">Matadureewwan ilaali</a>
+      </div>
+      <div class="trust-line"><span class="check">✓</span><span data-i18n="trust">Barnoota fayyaa • Afaan sadii • Hawaasaaf</span></div>
+    </div>
+    <div class="hero-art" aria-label="Health education illustration">
+      <div class="art-glow"></div>
+      <div class="health-card card-top"><span class="mini-icon">✚</span><div><b data-i18n="healthFirst">Fayyaa dursi</b><small data-i18n="healthyLife">Jireenya fayya qabeessa</small></div></div>
+      <div class="doctor-illustration">
+        <div class="doctor-head"><div class="hair"></div><div class="face"><i></i><i></i><b></b></div></div>
+        <div class="doctor-neck"></div><div class="doctor-body"><div class="coat-left"></div><div class="coat-right"></div><div class="shirt"></div><div class="stethoscope"></div></div>
+        <div class="medical-cross">+</div>
+      </div>
+      <div class="health-card card-bottom"><span class="heart-icon">♥</span><div><b data-i18n="careTogether">Waloon haa kunuunsinu</b><small data-i18n="communityHealth">Fayyaa hawaasaa</small></div></div>
+      <span class="decor decor-one">✦</span><span class="decor decor-two">✚</span>
+    </div>
+  </div>
+</section>
+
+<section class="quick-stats">
+  <div class="container stats-grid">
+    <div><span class="stat-icon">♡</span><b data-i18n="stat1">Fayyaa Haadhaa</b><small data-i18n="stat1sub">Kunuunsa haadhaa</small></div>
+    <div><span class="stat-icon">♧</span><b data-i18n="stat2">Fayyaa Daa'immanii</b><small data-i18n="stat2sub">Guddina daa'immanii</small></div>
+    <div><span class="stat-icon">✚</span><b data-i18n="stat3">Ittisa Dhukkubaa</b><small data-i18n="stat3sub">Beekumsa ittisaa</small></div>
+    <div><span class="stat-icon">☼</span><b data-i18n="stat4">Nyaata Madaalawaa</b><small data-i18n="stat4sub">Nyaata fayya qabeessa</small></div>
+  </div>
+</section>
+
+<section class="section" id="topics">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="learnByTopic">BARNOOTA MATADUREE GARA GARAAN</span><h2 data-i18n="topicsTitle">Matadureewwan Fayyaa</h2></div><p data-i18n="topicsText">Odeeffannoo fayyaa jireenya guyyaa guyyaa keessatti si gargaaru.</p></div>
+    <div class="topic-grid">
+      <a class="topic-card" href="#articles"><span class="topic-icon blue">♡</span><h3 data-i18n="maternal">Fayyaa Haadhaa</h3><p data-i18n="maternalDesc">Ulfaa, da'umsa fi kunuunsa haadhaa.</p><span class="topic-arrow">↗</span></a>
+      <a class="topic-card" href="#articles"><span class="topic-icon mint">♧</span><h3 data-i18n="child">Fayyaa Daa'immanii</h3><p data-i18n="childDesc">Guddina, nyaata fi talaallii daa'immanii.</p><span class="topic-arrow">↗</span></a>
+      <a class="topic-card" href="#articles"><span class="topic-icon violet">✚</span><h3 data-i18n="prevention">Ittisa Dhukkubaa</h3><p data-i18n="preventionDesc">Qulqullina, ittisa fi hubannoo dhukkubaa.</p><span class="topic-arrow">↗</span></a>
+      <a class="topic-card" href="#articles"><span class="topic-icon orange">❋</span><h3 data-i18n="nutrition">Nyaata Madaalawaa</h3><p data-i18n="nutritionDesc">Nyaata garaagaraa fi soorata gaarii.</p><span class="topic-arrow">↗</span></a>
+      <a class="topic-card" href="#articles"><span class="topic-icon rose">♥</span><h3 data-i18n="mental">Fayyaa Sammuu</h3><p data-i18n="mentalDesc">Nageenya sammuu fi of kunuunsuu.</p><span class="topic-arrow">↗</span></a>
+      <a class="topic-card" href="#articles"><span class="topic-icon teal">⌂</span><h3 data-i18n="community">Fayyaa Hawaasaa</h3><p data-i18n="communityDesc">Fayyaa maatii fi hawaasa keenyaa.</p><span class="topic-arrow">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section articles-section" id="articles">
+  <div class="container">
+    <div class="section-heading"><div><span class="eyebrow" data-i18n="freshKnowledge">BEEKUMSA HAARAA</span><h2 data-i18n="articlesTitle">Barreeffamoota Fayyaa</h2></div><div class="search-box"><span>⌕</span><input id="articleSearch" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Barreeffama barbaadi..."></div></div>
+    <div class="article-grid" id="articleGrid">
+      <article class="article-card" data-search="harma hoosisuu breastfeeding infant child">
+        <div class="article-image image-mother"><span>♡</span><small data-i18n="maternal">Fayyaa Haadhaa</small></div>
+        <div class="article-content"><span class="read-time" data-i18n="education">BARNOOTA FAYYAA</span><h3 data-i18n="article1Title">Faayidaa harma hoosisuu</h3><p data-i18n="article1Desc">Harma hoosisuun daa'imaaf nyaata barbaachisaa fi eegumsa jalqabaa kenna.</p><a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a></div>
+      </article>
+      <article class="article-card" data-search="bishaan qulqullina hand washing clean water">
+        <div class="article-image image-water"><span>◉</span><small data-i18n="prevention">Ittisa Dhukkubaa</small></div>
+        <div class="article-content"><span class="read-time" data-i18n="education">BARNOOTA FAYYAA</span><h3 data-i18n="article2Title">Faayidaa bishaan qulqulluu</h3><p data-i18n="article2Desc">Bishaan qulqulluu fayyadamuun dhukkuboota bishaaniin daddarban hir'isuuf gargaara.</p><a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a></div>
+      </article>
+      <article class="article-card" data-search="nutrition healthy food balanced diet">
+        <div class="article-image image-food"><span>❋</span><small data-i18n="nutrition">Nyaata Madaalawaa</small></div>
+        <div class="article-content"><span class="read-time" data-i18n="education">BARNOOTA FAYYAA</span><h3 data-i18n="article3Title">Nyaata madaalawaa filachuu</h3><p data-i18n="article3Desc">Nyaata garee garaagaraa irraa filachuun qaamaaf soorata barbaachisaa kenna.</p><a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a></div>
+      </article>
+    </div>
+    <p class="no-results" id="noResults" hidden data-i18n="noResults">Barreeffamni hin argamne.</p>
+    <p class="content-note" data-i18n="sampleNote">Hubachiisa: Barreeffamoonni kunneen fakkeenya jalqabaa ti. Maxxansuu dura ogeessa fayyaatiin mirkaneessi.</p>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container cta-inner"><div><span class="eyebrow" data-i18n="communityTitle">HAWAASA FAYYAA</span><h2 data-i18n="ctaTitle">Beekumsa fayyaa waliin haa babal'isnu.</h2><p data-i18n="ctaText">Yaada, gaaffii ykn gorsa qabdu nuuf ergi.</p></div><a href="#contact" class="btn btn-white" data-i18n="contactUs">Nu qunnamaa →</a></div>
+</section>
+
+<section class="section about-section" id="about">
+  <div class="container about-grid"><div class="about-symbol"><div class="big-cross">+</div><span>OROMO HEALTH</span></div><div><span class="eyebrow" data-i18n="aboutLabel">WAA'EE OROMO HEALTH</span><h2 data-i18n="aboutTitle">Fayyaa hawaasaaf beekumsa salphaa.</h2><p data-i18n="aboutText">Oromo Health marsariitii odeeffannoo fi barnoota fayyaa Afaan Oromoo, English fi Afaan Amaaraatiin dhiyeessuuf qophaa'e dha. Kaayyoon keenya beekumsa fayyaa salphaa fi amanamaa hawaasa biraan ga'uudha.</p><p class="disclaimer" data-i18n="disclaimer">Odeeffannoon marsariitii kanaa barnootaaf qofa. Gorsa ogeessa fayyaa, qorannoo ykn yaala dhuunfaa hin bakka bu'u. Haala hatattamaa keessatti tajaajila fayyaa barbaadi.</p></div></div>
+</section>
+
+<section class="section contact-section" id="contact">
+  <div class="container contact-grid"><div><span class="eyebrow" data-i18n="getInTouch">NU QUNNAMAA</span><h2 data-i18n="contactTitle">Yaada kee nuuf qoodi.</h2><p data-i18n="contactText">Gaaffii, yaada fooyya'iinsaa ykn hojii waliin hojjechuu yoo barbaadde nu qunnami.</p><div class="contact-item"><span>✉</span><div><small data-i18n="emailUs">Email</small><b>hello@oromohealth.example</b></div></div><p class="small-note" data-i18n="emailNote">Email fakkeenyaati. Dura email kee isa sirrii itti jijjiiri.</p></div>
+    <form class="contact-form" id="contactForm"><label><span data-i18n="yourName">Maqaa kee</span><input required name="name" placeholder="Maqaa"></label><label><span data-i18n="yourEmail">Email kee</span><input required type="email" name="email" placeholder="name@example.com"></label><label><span data-i18n="yourMessage">Ergaa kee</span><textarea required name="message" rows="4" placeholder="Ergaa kee barreessi..."></textarea></label><button class="btn btn-primary" type="submit" data-i18n="sendMessage">Ergaa qopheessi →</button><p id="formMessage" class="form-message" role="status"></p></form>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer"><div class="container footer-top"><a class="brand footer-brand" href="#home"><span class="brand-mark">✚</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH INFORMATION & EDUCATION</small></span></a><p data-i18n="footerText">Fayyaa kee eegi. Beekumsa kee guddisi.</p><div class="footer-links"><a href="#about" data-i18n="navAbout">Waa'ee Keenya</a><a href="#contact" data-i18n="navContact">Nu Qunnamaa</a><a href="#home" data-i18n="privacy">Iccitii</a></div></div><div class="container copyright">© <span id="year"></span> Oromo Health. <span data-i18n="rights">Mirgi hundi eegamaadha.</span><span class="footer-disclaimer" data-i18n="footerDisclaimer">Madda barnoota fayyaa; bakka ogeessa fayyaa hin bu'u.</span></div></footer>
+<script src="script.js"></script>
+</body></html>
