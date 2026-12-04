@@ -30,3 +30,4 @@ Alternative: install Vercel CLI and run `vercel` from this project folder.
 - Language selector translates the main interface; article content is starter sample content and should be expanded in all three languages.
 - Search filters the sample article cards.
 - This is an educational information site, not a medical service.
+
