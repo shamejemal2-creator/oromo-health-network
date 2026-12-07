@@ -83,7 +83,6 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
     if (!response.ok) {
       throw new Error(await response.text());
     }
-
     messageBox.textContent = "Ergaan kee milkaa'inaan nu gaheera. Galatoomi!";
     form.reset();
 
