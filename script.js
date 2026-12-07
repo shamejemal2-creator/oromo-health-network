@@ -49,11 +49,47 @@ document.getElementById("articleSearch").addEventListener("input",e=>{
  document.querySelectorAll(".article-card").forEach(card=>{const match=(card.innerText+" "+card.dataset.search).toLowerCase().includes(q);card.classList.toggle("hidden",!match);if(match)shown++});
  document.getElementById("noResults").hidden=shown!==0;
 });
-document.getElementById("contactForm").addEventListener("submit",e=>{
- e.preventDefault();const data=new FormData(e.target);
- const subject=encodeURIComponent("Oromo Health website enquiry");
- const body=encodeURIComponent("Name: "+data.get("name")+"\nEmail: "+data.get("email")+"\n\n"+data.get("message"));
- const address="hello@oromohealth.example";
- document.getElementById("formMessage").textContent=translations[document.documentElement.lang]?.formSuccess||translations.om.formSuccess;
- window.location.href=`mailto:${address}?subject=${subject}&body=${body}`;
+
+document.getElementById("contactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  const messageBox = document.getElementById("formMessage");
+
+  const payload = {
+    name: data.get("name"),
+    email: data.get("email"),
+    subject: data.get("subject") || "Oromo Health website enquiry",
+    message: data.get("message")
+  };
+
+  messageBox.textContent = "Ergaa kee ergaa jirra...";
+
+  try {
+    const response = await fetch(
+      "YOUR_SUPABASE_PROJECT_URL/rest/v1/contact_messages",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": "YOUR_PUBLISHABLE_KEY",
+          "Prefer": "return=minimal"
+        },
+        body: JSON.stringify(payload)
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(await response.text());
+    }
+
+    messageBox.textContent = "Ergaan kee milkaa'inaan nu gaheera. Galatoomi!";
+    form.reset();
+
+  } catch (error) {
+    console.error(error);
+    messageBox.textContent = "Dhiifama, ergaa kee erguun hin milkoofne. Irra deebi'i.";
+  }
 });
+
