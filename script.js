@@ -68,12 +68,12 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
 
   try {
     const response = await fetch(
-      "YOUR_SUPABASE_PROJECT_URL/rest/v1/contact_messages",
+      "https://iybwlbehonqjohkrhbee.supabase.co/rest/v1/contact_messages",
       {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "apikey": "YOUR_PUBLISHABLE_KEY",
+          "apikey": "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4",
           "Prefer": "return=minimal"
         },
         body: JSON.stringify(payload)
@@ -92,4 +92,5 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
     messageBox.textContent = "Dhiifama, ergaa kee erguun hin milkoofne. Irra deebi'i.";
   }
 });
+
 
