@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oromo Health | Admin Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f2f7fb; margin:0; padding:24px; color:#17324d; }
+    main { max-width:900px; margin:30px auto; background:white; padding:24px; border-radius:14px; box-shadow:0 4px 18px #0001; }
+    h1 { color:#0879bd; }
+    input, button { padding:12px; margin:6px 0; border-radius:7px; border:1px solid #ccd8e2; }
+    input { width:100%; box-sizing:border-box; }
+    button { background:#0879bd; color:white; border:0; cursor:pointer; }
+    .message { border-top:1px solid #ddd; padding:14px 0; overflow-wrap:anywhere; }
+    #status { margin:12px 0; }
+    .hidden { display:none; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>OROMO HEALTH</h1>
+  <h2>Admin Dashboard</h2>
+
+  <section id="login">
+    <p>Admin login</p>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Admin email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <p>Contact messages</p>
+    <button id="refresh">Refresh messages</button>
+    <button id="logout">Logout</button>
+    <div id="messages"></div>
+  </section>
+
+  <p id="status" role="status"></p>
+</main>
+
+<script>
+  const SUPABASE_URL = "https://iybwlbehonqjohkrhbee.supabase.co";
+  const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  const loginSection = document.getElementById("login");
+  const dashboard = document.getElementById("dashboard");
+  const statusBox = document.getElementById("status");
+  const messagesBox = document.getElementById("messages");
+
+  async function loadMessages() {
+    statusBox.textContent = "Loading messages...";
+    const { data, error } = await client
+      .from("contact_messages")
+      .select("id,name,email,subject,message,created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      statusBox.textContent = "Error loading messages: " + error.message;
+      return;
+    }
+
+    messagesBox.replaceChildren();
+
+    if (!data || data.length === 0) {
+      statusBox.textContent = "No messages found.";
+      return;
+    }
+
+    data.forEach(item => {
+      const article = document.createElement("article");
+      article.className = "message";
+
+      const heading = document.createElement("h3");
+      heading.textContent = item.subject || "No subject";
+
+      const details = document.createElement("p");
+      details.textContent = `${item.name} | ${item.email} | ${new Date(item.created_at).toLocaleString()}`;
+
+      const body = document.createElement("p");
+      body.textContent = item.message;
+
+      article.append(heading, details, body);
+      messagesBox.appendChild(article);
+    });
+
+    statusBox.textContent = `${data.length} message(s) loaded.`;
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async event => {
+    event.preventDefault();
+    statusBox.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const { error } = await client.auth.signInWithPassword({ email, password });
+
+    if (error) {
+      statusBox.textContent = "Login failed: " + error.message;
+      return;
+    }
+
+    loginSection.classList.add("hidden");
+    dashboard.classList.remove("hidden");
+    await loadMessages();
+  });
+
+  document.getElementById("refresh").addEventListener("click", loadMessages);
+
+  document.getElementById("logout").addEventListener("click", async () => {
+    await client.auth.signOut();
+    dashboard.classList.add("hidden");
+    loginSection.classList.remove("hidden");
+    messagesBox.replaceChildren();
+    statusBox.textContent = "Logged out.";
+  });
+
+  async function checkSession() {
+    const { data } = await client.auth.getSession();
+    if (data.session) {
+      loginSection.classList.add("hidden");
+      dashboard.classList.remove("hidden");
+      await loadMessages();
+    }
+  }
+
+  checkSession();
+</script>
+</body>
+</html>
