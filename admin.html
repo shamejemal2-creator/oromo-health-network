@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oromo Health | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f1f6fa;margin:0;color:#17324d}
@@ -50,7 +49,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 </style>
 </head>
-
 <body>
 <header>
  <div>
@@ -111,7 +109,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </main>
 
 <script>
-const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_URL = "https://iybwlbehonqjohkrhbee.supabase.co";
 const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
 const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -192,7 +190,6 @@ function t(key){
 
 function applyLanguage(){
  document.documentElement.lang=language;
-
  document.getElementById("headerSubtitle").textContent=t("subtitle");
  document.getElementById("loginTitle").textContent=t("loginTitle");
  document.getElementById("email").placeholder=language==="om"?"Email Admin":"Admin Email";
@@ -299,9 +296,15 @@ function renderMessages(){
   const replySubject="Re: "+(item.subject||"Oromo Health enquiry");
   const replyBody=t("replyBody");
 
-  replyLink.href="mailto:"+encodeURIComponent(item.email||"")+
-   "?subject="+encodeURIComponent(replySubject)+
+  // Gmail Compose kallattiin Chrome keessatti bani
+  replyLink.href=
+   "https://mail.google.com/mail/u/0/?view=cm&fs=1"+
+   "&to="+encodeURIComponent(item.email||"")+
+   "&su="+encodeURIComponent(replySubject)+
    "&body="+encodeURIComponent(replyBody);
+
+  replyLink.target="_blank";
+  replyLink.rel="noopener noreferrer";
 
   const button=document.createElement("button");
   button.textContent=item.is_read?t("markUnread"):t("markRead");
@@ -395,7 +398,6 @@ document.getElementById("filter").addEventListener("change",renderMessages);
 
 document.getElementById("logout").addEventListener("click",async()=>{
  await client.auth.signOut();
-
  allMessages=[];
  document.getElementById("messages").replaceChildren();
  document.getElementById("dashboard").classList.add("hidden");
