@@ -72,10 +72,11 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
       {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
-          "apikey": "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4",
-          "Prefer": "return=minimal"
-        },
+  "Content-Type": "application/json",
+  "apikey": "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4",
+  "Authorization": "Bearer sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4",
+  "Prefer": "return=minimal"
+},
         body: JSON.stringify(payload)
       }
     );
