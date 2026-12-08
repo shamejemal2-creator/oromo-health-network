@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Oromo Health | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#f1f6fa;margin:0;color:#17324d}
@@ -35,6 +36,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
 #status{color:#0879bd;overflow-wrap:anywhere}
 .hidden{display:none!important}
 .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.message-details{margin:12px 0;padding:12px;background:#f1f7fb;border-radius:8px}
+.message-details summary{color:#0879bd;font-weight:bold;cursor:pointer}
+.message-details .content{margin-bottom:0}
 @media(max-width:650px){
  header{padding:18px}
  header h1{font-size:21px}
@@ -45,6 +49,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -56,6 +61,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </header>
 
 <main>
+
 <section id="login" class="panel">
  <h2 id="loginTitle">Seensa Admin</h2>
  <form id="loginForm">
@@ -103,13 +109,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="messages"></div>
  </div>
 </section>
+
 </main>
 
 <script>
 const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
 const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
-const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const client = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
 
 let allMessages = [];
 let language = "om";
@@ -123,7 +133,7 @@ const words = {
   login:"Seeni",
   dashboard:"Ergaawwan Maamiltootaa",
   total:"Ergaa hunda",
-  unread:"Haaraa",
+  unread:"Hin dubbifamne",
   read:"Dubbifame",
   refresh:"Haaromsi",
   logout:"Ba'i",
@@ -135,13 +145,15 @@ const words = {
   alreadyRead:"DUBBIFAME",
   markRead:"Dubbifame godhi",
   markUnread:"Hin dubbifamne godhi",
+  showFull:"Ergaa guutuu dubbisi",
+  hideFull:"Cufi",
   loading:"Ergaawwan fe'amaa jiru...",
   noMessages:"Ergaan hin argamne.",
   loaded:"ergaan argame.",
   saved:"Jijjiiramni milkaa'inaan kuufameera.",
   saveError:"Jijjiirama kuusuu hin dandeenye: ",
   loadError:"Dogoggora ergaawwan fe'uu: ",
-  loginError:"Login hin milkoofne: ",
+  loginError:"Seenuun hin milkoofne: ",
   loginLoading:"Seenaa jira...",
   logoutDone:"Ba'uun milkaa'e.",
   loginEmail:"Email Admin",
@@ -167,6 +179,8 @@ const words = {
   alreadyRead:"READ",
   markRead:"Mark as read",
   markUnread:"Mark as unread",
+  showFull:"Read full message",
+  hideFull:"Close",
   loading:"Loading messages...",
   noMessages:"No messages found.",
   loaded:"message(s) found.",
@@ -181,10 +195,13 @@ const words = {
  }
 };
 
-function t(key){return words[language][key]}
+function t(key){
+ return words[language][key];
+}
 
 function applyLanguage(){
  document.documentElement.lang=language;
+
  document.getElementById("headerSubtitle").textContent=t("subtitle");
  document.getElementById("loginTitle").textContent=t("loginTitle");
  document.getElementById("email").placeholder=t("loginEmail");
@@ -203,11 +220,12 @@ function applyLanguage(){
  filter.options[1].textContent=t("unreadOnly");
  filter.options[2].textContent=t("readOnly");
 
- document.getElementById("languageBtn").textContent =
-  language==="om" ? "English" : "Afaan Oromoo";
+ document.getElementById("languageBtn").textContent=
+  language==="om"?"English":"Afaan Oromoo";
 
- document.getElementById("loginButton").textContent=t("login");
- if(!dashboard.classList.contains("hidden")) renderMessages();
+ if(!document.getElementById("dashboard").classList.contains("hidden")){
+  renderMessages();
+ }
 }
 
 document.getElementById("languageBtn").addEventListener("click",()=>{
@@ -217,8 +235,12 @@ document.getElementById("languageBtn").addEventListener("click",()=>{
 
 function updateCounts(){
  document.getElementById("totalCount").textContent=allMessages.length;
- document.getElementById("unreadCount").textContent=allMessages.filter(m=>!m.is_read).length;
- document.getElementById("readCount").textContent=allMessages.filter(m=>m.is_read).length;
+
+ document.getElementById("unreadCount").textContent=
+  allMessages.filter(m=>!m.is_read).length;
+
+ document.getElementById("readCount").textContent=
+  allMessages.filter(m=>m.is_read).length;
 }
 
 function renderMessages(){
@@ -227,10 +249,13 @@ function renderMessages(){
 
  const filtered=allMessages.filter(m=>{
   const text=[m.name,m.email,m.subject,m.message].join(" ").toLowerCase();
+
   const matchText=text.includes(term);
+
   const matchFilter=filter==="all" ||
    (filter==="unread"&&!m.is_read) ||
    (filter==="read"&&m.is_read);
+
   return matchText&&matchFilter;
  });
 
@@ -257,20 +282,37 @@ function renderMessages(){
 
   const details=document.createElement("p");
   details.className="meta";
-  details.textContent=(item.name||"")+" | "+(item.email||"")+" | "+
+  details.textContent=
+   (item.name||"")+" | "+
+   (item.email||"")+" | "+
    new Date(item.created_at).toLocaleString();
+
+  const fullMessage=document.createElement("details");
+  fullMessage.className="message-details";
+
+  const summary=document.createElement("summary");
+  summary.textContent=t("showFull");
+
+  fullMessage.addEventListener("toggle",()=>{
+   summary.textContent=fullMessage.open?t("hideFull"):t("showFull");
+  });
 
   const body=document.createElement("p");
   body.className="content";
   body.textContent=item.message||"";
 
+  fullMessage.append(summary,body);
+
   const button=document.createElement("button");
   button.textContent=item.is_read?t("markUnread"):t("markRead");
   button.dataset.id=item.id;
   button.dataset.read=item.is_read?"true":"false";
-  if(item.is_read)button.className="secondary";
 
-  article.append(badge,heading,details,body,button);
+  if(item.is_read){
+   button.className="secondary";
+  }
+
+  article.append(badge,heading,details,fullMessage,button);
   box.appendChild(article);
  });
 }
@@ -284,26 +326,32 @@ async function loadMessages(){
   .order("created_at",{ascending:false});
 
  if(error){
-  document.getElementById("status").textContent=t("loadError")+error.message;
+  document.getElementById("status").textContent=
+   t("loadError")+error.message;
   return;
  }
 
  allMessages=data||[];
  updateCounts();
  renderMessages();
+
  document.getElementById("status").textContent=
   allMessages.length+" "+t("loaded");
 }
 
 document.getElementById("loginForm").addEventListener("submit",async event=>{
  event.preventDefault();
+
  const status=document.getElementById("loginStatus");
  status.textContent=t("loginLoading");
 
  const email=document.getElementById("email").value;
  const password=document.getElementById("password").value;
 
- const {error}=await client.auth.signInWithPassword({email,password});
+ const {error}=await client.auth.signInWithPassword({
+  email,
+  password
+ });
 
  if(error){
   status.textContent=t("loginError")+error.message;
@@ -312,6 +360,7 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
 
  document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
+
  await loadMessages();
 });
 
@@ -321,8 +370,8 @@ document.getElementById("messages").addEventListener("click",async event=>{
 
  const id=button.dataset.id;
  const newStatus=button.dataset.read!=="true";
- button.disabled=true;
 
+ button.disabled=true;
  document.getElementById("status").textContent=t("loading");
 
  const {error}=await client
@@ -331,34 +380,45 @@ document.getElementById("messages").addEventListener("click",async event=>{
   .eq("id",id);
 
  if(error){
-  document.getElementById("status").textContent=t("saveError")+error.message;
+  document.getElementById("status").textContent=
+   t("saveError")+error.message;
   button.disabled=false;
   return;
  }
 
  const message=allMessages.find(m=>String(m.id)===String(id));
- if(message)message.is_read=newStatus;
+
+ if(message){
+  message.is_read=newStatus;
+ }
 
  updateCounts();
  renderMessages();
+
  document.getElementById("status").textContent=t("saved");
 });
 
 document.getElementById("refresh").addEventListener("click",loadMessages);
+
 document.getElementById("search").addEventListener("input",renderMessages);
+
 document.getElementById("filter").addEventListener("change",renderMessages);
 
 document.getElementById("logout").addEventListener("click",async()=>{
  await client.auth.signOut();
+
  allMessages=[];
  document.getElementById("messages").replaceChildren();
+
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
+
  document.getElementById("loginStatus").textContent=t("logoutDone");
 });
 
 async function checkSession(){
  const {data}=await client.auth.getSession();
+
  if(data.session){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
@@ -368,6 +428,7 @@ async function checkSession(){
 
 applyLanguage();
 checkSession();
+
 </script>
 </body>
 </html>
