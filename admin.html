@@ -1,136 +1,261 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="om">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oromo Health | Admin Dashboard</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    body { font-family: Arial, sans-serif; background:#f2f7fb; margin:0; padding:24px; color:#17324d; }
-    main { max-width:900px; margin:30px auto; background:white; padding:24px; border-radius:14px; box-shadow:0 4px 18px #0001; }
-    h1 { color:#0879bd; }
-    input, button { padding:12px; margin:6px 0; border-radius:7px; border:1px solid #ccd8e2; }
-    input { width:100%; box-sizing:border-box; }
-    button { background:#0879bd; color:white; border:0; cursor:pointer; }
-    .message { border-top:1px solid #ddd; padding:14px 0; overflow-wrap:anywhere; }
-    #status { margin:12px 0; }
-    .hidden { display:none; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oromo Health | Admin Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f2f7fb;margin:0;color:#17324d}
+header{background:#0879bd;color:white;padding:22px}
+header h1{margin:0}
+main{max-width:1050px;margin:25px auto;padding:16px}
+.panel{background:white;padding:22px;border-radius:13px;box-shadow:0 3px 15px #0001;margin-bottom:20px}
+input,button,select{padding:12px;border-radius:7px;border:1px solid #ccd8e2;font-size:15px}
+input{width:100%;margin:7px 0}
+button{background:#0879bd;color:white;border:0;cursor:pointer;margin:4px}
+button:hover{opacity:.85}
+.secondary{background:#536b7e}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#eaf5fc;padding:16px;border-radius:9px;text-align:center}
+.stat strong{display:block;font-size:25px;color:#0879bd}
+.tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:15px 0}
+.message{border:1px solid #dce5ec;border-radius:10px;padding:17px;margin:13px 0;background:#fff}
+.message.unread{border-left:5px solid #0879bd;background:#f7fbff}
+.message.read{border-left:5px solid #9aabb7}
+.message h3{margin:5px 0 10px}
+.meta{color:#65798a;font-size:13px;overflow-wrap:anywhere}
+.content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.status{font-size:13px;font-weight:bold;color:#0879bd}
+.hidden{display:none}
+#status{margin:12px 0;color:#0879bd;overflow-wrap:anywhere}
+@media(max-width:600px){
+ main{padding:10px}
+ .stats{grid-template-columns:1fr}
+ .tools{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
+
+<header>
+<h1>OROMO HEALTH</h1>
+<p>Admin Dashboard | Bulchiinsa Ergaawwan</p>
+</header>
+
 <main>
-  <h1>OROMO HEALTH</h1>
-  <h2>Admin Dashboard</h2>
+<section id="login" class="panel">
+<h2>Admin Login</h2>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Admin email" required>
+<input id="password" type="password" placeholder="Password" required>
+<button type="submit">Login</button>
+</form>
+</section>
 
-  <section id="login">
-    <p>Admin login</p>
-    <form id="loginForm">
-      <input id="email" type="email" placeholder="Admin email" required>
-      <input id="password" type="password" placeholder="Password" required>
-      <button type="submit">Login</button>
-    </form>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <p>Contact messages</p>
-    <button id="refresh">Refresh messages</button>
-    <button id="logout">Logout</button>
-    <div id="messages"></div>
-  </section>
-
-  <p id="status" role="status"></p>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<h2>Ergaawwan Maamiltootaa</h2>
+<div class="stats">
+<div class="stat">Ergaa hunda<strong id="totalCount">0</strong></div>
+<div class="stat">Haaraa<strong id="unreadCount">0</strong></div>
+<div class="stat">Dubbifame<strong id="readCount">0</strong></div>
+</div>
+<p>
+<button id="refresh">Refresh / Haaromsi</button>
+<button id="logout" class="secondary">Logout / Ba'i</button>
+</p>
+<div class="tools">
+<input id="search" type="search" placeholder="Maqaa, email ykn mata duree barbaadi...">
+<select id="filter">
+<option value="all">Ergaa hunda</option>
+<option value="unread">Ergaa haaraa qofa</option>
+<option value="read">Ergaa dubbifame qofa</option>
+</select>
+</div>
+<p id="status" role="status"></p>
+<div id="messages"></div>
+</div>
+</section>
 </main>
 
 <script>
-  const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
-  const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const loginSection = document.getElementById("login");
-  const dashboard = document.getElementById("dashboard");
-  const statusBox = document.getElementById("status");
-  const messagesBox = document.getElementById("messages");
+const loginSection = document.getElementById("login");
+const dashboard = document.getElementById("dashboard");
+const statusBox = document.getElementById("status");
+const messagesBox = document.getElementById("messages");
 
-  async function loadMessages() {
-    statusBox.textContent = "Loading messages...";
-    const { data, error } = await client
-      .from("contact_messages")
-      .select("id,name,email,subject,message,created_at")
-      .order("created_at", { ascending: false });
+let allMessages = [];
 
-    if (error) {
-      statusBox.textContent = "Error loading messages: " + error.message;
-      return;
-    }
+function showDashboard(){
+ loginSection.classList.add("hidden");
+ dashboard.classList.remove("hidden");
+}
 
-    messagesBox.replaceChildren();
+function updateCounts(){
+ document.getElementById("totalCount").textContent = allMessages.length;
+ document.getElementById("unreadCount").textContent =
+ allMessages.filter(m => !m.is_read).length;
+ document.getElementById("readCount").textContent =
+ allMessages.filter(m => m.is_read).length;
+}
 
-    if (!data || data.length === 0) {
-      statusBox.textContent = "No messages found.";
-      return;
-    }
+function renderMessages(){
+ const term = document.getElementById("search").value.toLowerCase().trim();
+ const filter = document.getElementById("filter").value;
 
-    data.forEach(item => {
-      const article = document.createElement("article");
-      article.className = "message";
+ const filtered = allMessages.filter(m => {
+  const matchesText = [
+   m.name,m.email,m.subject,m.message
+  ].join(" ").toLowerCase().includes(term);
 
-      const heading = document.createElement("h3");
-      heading.textContent = item.subject || "No subject";
+  const matchesStatus =
+   filter === "all" ||
+   (filter === "unread" && !m.is_read) ||
+   (filter === "read" && m.is_read);
 
-      const details = document.createElement("p");
-      details.textContent = `${item.name} | ${item.email} | ${new Date(item.created_at).toLocaleString()}`;
+  return matchesText && matchesStatus;
+ });
 
-      const body = document.createElement("p");
-      body.textContent = item.message;
+ messagesBox.replaceChildren();
 
-      article.append(heading, details, body);
-      messagesBox.appendChild(article);
-    });
+ if(filtered.length === 0){
+  const empty = document.createElement("p");
+  empty.textContent = "Ergaan hin argamne.";
+  messagesBox.appendChild(empty);
+  return;
+ }
 
-    statusBox.textContent = `${data.length} message(s) loaded.`;
-  }
+ filtered.forEach(item => {
+  const article = document.createElement("article");
+  article.className = "message " + (item.is_read ? "read" : "unread");
 
-  document.getElementById("loginForm").addEventListener("submit", async event => {
-    event.preventDefault();
-    statusBox.textContent = "Signing in...";
+  const badge = document.createElement("div");
+  badge.className = "status";
+  badge.textContent = item.is_read ? "DUBBIFAME" : "ERGA HAARAA";
 
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+  const heading = document.createElement("h3");
+  heading.textContent = item.subject || "Mata duree hin qabu";
 
-    const { error } = await client.auth.signInWithPassword({ email, password });
+  const details = document.createElement("p");
+  details.className = "meta";
+  details.textContent =
+   (item.name || "") + " | " +
+   (item.email || "") + " | " +
+   new Date(item.created_at).toLocaleString();
 
-    if (error) {
-      statusBox.textContent = "Login failed: " + error.message;
-      return;
-    }
+  const body = document.createElement("p");
+  body.className = "content";
+  body.textContent = item.message || "";
 
-    loginSection.classList.add("hidden");
-    dashboard.classList.remove("hidden");
-    await loadMessages();
-  });
+  const action = document.createElement("button");
+  action.textContent = item.is_read
+   ? "Hin dubbifamne godhi"
+   : "Dubbifame godhi";
+  action.dataset.id = item.id;
+  action.dataset.read = item.is_read ? "true" : "false";
+  action.className = item.is_read ? "secondary" : "";
 
-  document.getElementById("refresh").addEventListener("click", loadMessages);
+  article.append(badge, heading, details, body, action);
+  messagesBox.appendChild(article);
+ });
+}
 
-  document.getElementById("logout").addEventListener("click", async () => {
-    await client.auth.signOut();
-    dashboard.classList.add("hidden");
-    loginSection.classList.remove("hidden");
-    messagesBox.replaceChildren();
-    statusBox.textContent = "Logged out.";
-  });
+async function loadMessages(){
+ statusBox.textContent = "Ergaawwan fe'amaa jiru...";
 
-  async function checkSession() {
-    const { data } = await client.auth.getSession();
-    if (data.session) {
-      loginSection.classList.add("hidden");
-      dashboard.classList.remove("hidden");
-      await loadMessages();
-    }
-  }
+ const {data,error} = await client
+  .from("contact_messages")
+  .select("id,name,email,subject,message,created_at,is_read")
+  .order("created_at",{ascending:false});
 
-  checkSession();
+ if(error){
+  statusBox.textContent = "Dogoggora: " + error.message;
+  return;
+ }
+
+ allMessages = data || [];
+ updateCounts();
+ renderMessages();
+ statusBox.textContent = allMessages.length + " ergaan argame.";
+}
+
+document.getElementById("loginForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ statusBox.textContent = "Login...";
+
+ const email = document.getElementById("email").value;
+ const password = document.getElementById("password").value;
+
+ const {error} = await client.auth.signInWithPassword({email,password});
+
+ if(error){
+  alert("Login hin milkoofne: " + error.message);
+  return;
+ }
+
+ showDashboard();
+ await loadMessages();
+});
+
+messagesBox.addEventListener("click",async event=>{
+ const button = event.target.closest("button[data-id]");
+ if(!button) return;
+
+ const id = button.dataset.id;
+ const newStatus = button.dataset.read !== "true";
+
+ button.disabled = true;
+ statusBox.textContent = "Jijjiirama kuusaa jira...";
+
+ const {error} = await client
+  .from("contact_messages")
+  .update({is_read:newStatus})
+  .eq("id",id);
+
+ if(error){
+  statusBox.textContent = "Jijjiirama kuusuu hin dandeenye: " + error.message;
+  button.disabled = false;
+  return;
+ }
+
+ const message = allMessages.find(m => String(m.id) === String(id));
+ if(message) message.is_read = newStatus;
+
+ updateCounts();
+ renderMessages();
+ statusBox.textContent = "Jijjiiramni milkaa'inaan kuufameera.";
+});
+
+document.getElementById("refresh").addEventListener("click",loadMessages);
+document.getElementById("search").addEventListener("input",renderMessages);
+document.getElementById("filter").addEventListener("change",renderMessages);
+
+document.getElementById("logout").addEventListener("click",async()=>{
+ await client.auth.signOut();
+ allMessages = [];
+ messagesBox.replaceChildren();
+ dashboard.classList.add("hidden");
+ loginSection.classList.remove("hidden");
+ statusBox.textContent = "Logout milkaa'e.";
+});
+
+async function checkSession(){
+ const {data} = await client.auth.getSession();
+ if(data.session){
+  showDashboard();
+  await loadMessages();
+ }
+}
+
+checkSession();
 </script>
 </body>
 </html>
