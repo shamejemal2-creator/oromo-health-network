@@ -18,7 +18,7 @@ main{max-width:1100px;margin:25px auto;padding:0 15px}
 input,button,select{font-size:15px;padding:12px;border-radius:8px;border:1px solid #d3e0e9}
 input{width:100%;margin:7px 0}
 button{background:#0879bd;color:white;border:0;cursor:pointer;font-weight:600}
-button:hover{opacity:.88}
+button:hover,.reply-link:hover{opacity:.88}
 button:disabled{opacity:.5;cursor:not-allowed}
 .lang{background:white;color:#0879bd;border:1px solid white}
 .secondary{background:#617789}
@@ -39,6 +39,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .message-details{margin:12px 0;padding:12px;background:#f1f7fb;border-radius:8px}
 .message-details summary{color:#0879bd;font-weight:bold;cursor:pointer}
 .message-details .content{margin-bottom:0}
+.reply-link{display:inline-block;background:#0879bd;color:white;text-decoration:none;font-weight:600;padding:12px;border-radius:8px;font-size:15px}
 @media(max-width:650px){
  header{padding:18px}
  header h1{font-size:21px}
@@ -51,7 +52,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </head>
 
 <body>
-
 <header>
  <div>
   <h1>OROMO HEALTH</h1>
@@ -61,7 +61,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </header>
 
 <main>
-
 <section id="login" class="panel">
  <h2 id="loginTitle">Seensa Admin</h2>
  <form id="loginForm">
@@ -82,7 +81,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <strong id="totalCount">0</strong>
    </div>
    <div class="stat">
-    <span id="unreadLabel">Haaraa</span>
+    <span id="unreadLabel">Hin dubbifamne</span>
     <strong id="unreadCount">0</strong>
    </div>
    <div class="stat">
@@ -109,17 +108,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="messages"></div>
  </div>
 </section>
-
 </main>
 
 <script>
 const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
 const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
-const client = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let allMessages = [];
 let language = "om";
@@ -128,8 +123,6 @@ const words = {
  om:{
   subtitle:"Bulchiinsa Ergaawwan",
   loginTitle:"Seensa Admin",
-  email:"Email Admin",
-  password:"Password",
   login:"Seeni",
   dashboard:"Ergaawwan Maamiltootaa",
   total:"Ergaa hunda",
@@ -147,6 +140,7 @@ const words = {
   markUnread:"Hin dubbifamne godhi",
   showFull:"Ergaa guutuu dubbisi",
   hideFull:"Cufi",
+  reply:"Emailiin deebisi",
   loading:"Ergaawwan fe'amaa jiru...",
   noMessages:"Ergaan hin argamne.",
   loaded:"ergaan argame.",
@@ -156,14 +150,11 @@ const words = {
   loginError:"Seenuun hin milkoofne: ",
   loginLoading:"Seenaa jira...",
   logoutDone:"Ba'uun milkaa'e.",
-  loginEmail:"Email Admin",
-  loginPassword:"Password"
+  replyBody:"Akkam,\n\nErgaa keessaniif galatoomaa. Oromo Health qunnamuu keessaniif galatoomaa.\n\nKabajaan,\nOromo Health"
  },
  en:{
   subtitle:"Message Management",
   loginTitle:"Admin Login",
-  email:"Admin Email",
-  password:"Password",
   login:"Login",
   dashboard:"Customer Messages",
   total:"All Messages",
@@ -181,6 +172,7 @@ const words = {
   markUnread:"Mark as unread",
   showFull:"Read full message",
   hideFull:"Close",
+  reply:"Reply by email",
   loading:"Loading messages...",
   noMessages:"No messages found.",
   loaded:"message(s) found.",
@@ -190,8 +182,7 @@ const words = {
   loginError:"Login failed: ",
   loginLoading:"Signing in...",
   logoutDone:"Logged out successfully.",
-  loginEmail:"Admin Email",
-  loginPassword:"Password"
+  replyBody:"Hello,\n\nThank you for contacting Oromo Health. We appreciate your message.\n\nRegards,\nOromo Health"
  }
 };
 
@@ -204,8 +195,8 @@ function applyLanguage(){
 
  document.getElementById("headerSubtitle").textContent=t("subtitle");
  document.getElementById("loginTitle").textContent=t("loginTitle");
- document.getElementById("email").placeholder=t("loginEmail");
- document.getElementById("password").placeholder=t("loginPassword");
+ document.getElementById("email").placeholder=language==="om"?"Email Admin":"Admin Email";
+ document.getElementById("password").placeholder=language==="om"?"Password":"Password";
  document.getElementById("loginButton").textContent=t("login");
  document.getElementById("dashboardTitle").textContent=t("dashboard");
  document.getElementById("totalLabel").textContent=t("total");
@@ -235,10 +226,8 @@ document.getElementById("languageBtn").addEventListener("click",()=>{
 
 function updateCounts(){
  document.getElementById("totalCount").textContent=allMessages.length;
-
  document.getElementById("unreadCount").textContent=
   allMessages.filter(m=>!m.is_read).length;
-
  document.getElementById("readCount").textContent=
   allMessages.filter(m=>m.is_read).length;
 }
@@ -249,13 +238,10 @@ function renderMessages(){
 
  const filtered=allMessages.filter(m=>{
   const text=[m.name,m.email,m.subject,m.message].join(" ").toLowerCase();
-
   const matchText=text.includes(term);
-
   const matchFilter=filter==="all" ||
    (filter==="unread"&&!m.is_read) ||
    (filter==="read"&&m.is_read);
-
   return matchText&&matchFilter;
  });
 
@@ -303,6 +289,20 @@ function renderMessages(){
 
   fullMessage.append(summary,body);
 
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const replyLink=document.createElement("a");
+  replyLink.className="reply-link";
+  replyLink.textContent=t("reply");
+
+  const replySubject="Re: "+(item.subject||"Oromo Health enquiry");
+  const replyBody=t("replyBody");
+
+  replyLink.href="mailto:"+encodeURIComponent(item.email||"")+
+   "?subject="+encodeURIComponent(replySubject)+
+   "&body="+encodeURIComponent(replyBody);
+
   const button=document.createElement("button");
   button.textContent=item.is_read?t("markUnread"):t("markRead");
   button.dataset.id=item.id;
@@ -312,7 +312,8 @@ function renderMessages(){
    button.className="secondary";
   }
 
-  article.append(badge,heading,details,fullMessage,button);
+  actions.append(replyLink,button);
+  article.append(badge,heading,details,fullMessage,actions);
   box.appendChild(article);
  });
 }
@@ -326,8 +327,7 @@ async function loadMessages(){
   .order("created_at",{ascending:false});
 
  if(error){
-  document.getElementById("status").textContent=
-   t("loadError")+error.message;
+  document.getElementById("status").textContent=t("loadError")+error.message;
   return;
  }
 
@@ -348,10 +348,7 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
  const email=document.getElementById("email").value;
  const password=document.getElementById("password").value;
 
- const {error}=await client.auth.signInWithPassword({
-  email,
-  password
- });
+ const {error}=await client.auth.signInWithPassword({email,password});
 
  if(error){
   status.textContent=t("loginError")+error.message;
@@ -360,7 +357,6 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
 
  document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
-
  await loadMessages();
 });
 
@@ -380,28 +376,21 @@ document.getElementById("messages").addEventListener("click",async event=>{
   .eq("id",id);
 
  if(error){
-  document.getElementById("status").textContent=
-   t("saveError")+error.message;
+  document.getElementById("status").textContent=t("saveError")+error.message;
   button.disabled=false;
   return;
  }
 
  const message=allMessages.find(m=>String(m.id)===String(id));
-
- if(message){
-  message.is_read=newStatus;
- }
+ if(message)message.is_read=newStatus;
 
  updateCounts();
  renderMessages();
-
  document.getElementById("status").textContent=t("saved");
 });
 
 document.getElementById("refresh").addEventListener("click",loadMessages);
-
 document.getElementById("search").addEventListener("input",renderMessages);
-
 document.getElementById("filter").addEventListener("change",renderMessages);
 
 document.getElementById("logout").addEventListener("click",async()=>{
@@ -409,10 +398,8 @@ document.getElementById("logout").addEventListener("click",async()=>{
 
  allMessages=[];
  document.getElementById("messages").replaceChildren();
-
  document.getElementById("dashboard").classList.add("hidden");
  document.getElementById("login").classList.remove("hidden");
-
  document.getElementById("loginStatus").textContent=t("logoutDone");
 });
 
@@ -428,7 +415,6 @@ async function checkSession(){
 
 applyLanguage();
 checkSession();
-
 </script>
 </body>
 </html>
