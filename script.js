@@ -68,7 +68,7 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
 
   try {
     const response = await fetch(
-      "https://iybwlbehonqjohkhrbee.supabase.co/rest/v1/contact_messages",
+      "https://iybwlbehonqjohkrhbee.supabase.co/rest/v1/contact_messages",
       {
         method: "POST",
         headers: {
