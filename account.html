@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oromo Health - Account</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,sans-serif;background:#f0f6ff;color:#17345c}
+    header{background:#0755a5;color:white;padding:22px;text-align:center}
+    header h1{margin:0}
+    main{max-width:480px;margin:30px auto;padding:20px}
+    .card{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #0001}
+    h2{text-align:center;color:#0755a5}
+    input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font-size:15px}
+    button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
+    button:hover{background:#063d78}
+    .secondary{background:#e8f1fc;color:#0755a5}
+    .tabs{display:flex;gap:6px;margin-bottom:18px}
+    .tabs button{font-size:13px;padding:10px 5px}
+    .hidden{display:none}
+    #message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc}
+    .small{text-align:center;font-size:13px;color:#61738c}
+    a{color:#0755a5}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>OROMO HEALTH</h1>
+  <p>Fayyaa fi Jireenya Gaarii</p>
+</header>
+
+<main>
+<div class="card">
+  <div class="tabs">
+    <button onclick="showTab('signup')">Sign Up</button>
+    <button onclick="showTab('login')">Login</button>
+    <button onclick="showTab('reset')">Reset</button>
+  </div>
+
+  <section id="signup">
+    <h2>Account Uumi</h2>
+    <input id="name" placeholder="Maqaa guutuu" autocomplete="name">
+    <input id="signupEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="signupPassword" type="password" placeholder="Password (yoo xiqqaate qubee 6)" autocomplete="new-password">
+    <input id="confirmPassword" type="password" placeholder="Password irra deebi'i" autocomplete="new-password">
+    <button onclick="signUp()">Galmaa'i / Sign Up</button>
+  </section>
+
+  <section id="login" class="hidden">
+    <h2>Seeni / Login</h2>
+    <input id="loginEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+    <button onclick="login()">Seeni / Login</button>
+    <p class="small"><a href="#" onclick="showTab('reset')">Password dagatteettaa?</a></p>
+  </section>
+
+  <section id="reset" class="hidden">
+    <h2>Password Haaromsi</h2>
+    <input id="resetEmail" type="email" placeholder="Email kee galchi" autocomplete="email">
+    <button onclick="resetPassword()">Ergaa Password Reset Ergi</button>
+  </section>
+
+  <section id="account" class="hidden">
+    <h2>Account Koo</h2>
+    <p id="userEmail" class="small"></p>
+    <input id="profileName" placeholder="Maqaa kee">
+    <button onclick="updateProfile()">Maqaa Haaromsi</button>
+    <hr>
+    <h3>Password Jijjiiri</h3>
+    <input id="newPassword" type="password" placeholder="Password haaraa">
+    <button onclick="changePassword()">Password Jijjiiri</button>
+    <button class="secondary" onclick="logout()">Logout / Ba'i</button>
+  </section>
+
+  <section id="recovery" class="hidden">
+    <h2>Password Haaraa Uumi</h2>
+    <input id="recoveryPassword" type="password" placeholder="Password haaraa">
+    <button onclick="saveRecoveryPassword()">Password Haaromsi</button>
+  </section>
+
+  <div id="message"></div>
+</div>
+<p class="small">Oromo Health | Afaan Oromoo • English • አማርኛ</p>
+</main>
+
+<script>
+const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function showMessage(message) {
+  const box = document.getElementById("message");
+  box.textContent = message;
+  box.style.display = "block";
+}
+
+function showTab(tab) {
+  ["signup","login","reset","account","recovery"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(tab).classList.remove("hidden");
+  document.getElementById("message").style.display = "none";
+}
+
+async function signUp() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("signupEmail").value.trim();
+  const password = document.getElementById("signupPassword").value;
+  const confirm = document.getElementById("confirmPassword").value;
+
+  if (!name || !email || !password) {
+    return showMessage("Maaloo odeeffannoo hunda guuti.");
+  }
+  if (password.length < 6) {
+    return showMessage("Password qubee 6 yoo xiqqaate qabaachuu qaba.");
+  }
+  if (password !== confirm) {
+    return showMessage("Password lamaan wal hin fakkaatan.");
+  }
+
+  const { data, error } = await supabaseClient.auth.signUp({
+    email,
+    password,
+    options: {
+      data: { full_name: name },
+      emailRedirectTo: window.location.href.split("?")[0].split("#")[0]
+    }
+  });
+
+  if (error) return showMessage(error.message);
+
+  showMessage("Galmeen kee jalqabameera. Email kee bani; ergaa mirkaneessaa Supabase irraa dhufe mirkaneessi.");
+}
+
+async function login() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email, password
+  });
+
+  if (error) return showMessage(error.message);
+  await loadAccount();
+}
+
+async function resetPassword() {
+  const email = document.getElementById("resetEmail").value.trim();
+  if (!email) return showMessage("Email kee galchi.");
+
+  const redirectTo = window.location.href.split("?")[0].split("#")[0];
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(
+    email, { redirectTo }
+  );
+
+  if (error) return showMessage(error.message);
+  showMessage("Yoo email kun account qabaate, ergaan password haaromsuu ni ergama. Email kee ilaali.");
+}
+
+async function loadAccount() {
+  const { data, error } = await supabaseClient.auth.getUser();
+  if (error || !data.user) {
+    showTab("login");
+    return;
+  }
+
+  document.getElementById("userEmail").textContent = data.user.email;
+  document.getElementById("profileName").value =
+    data.user.user_metadata?.full_name || "";
+  showTab("account");
+}
+
+async function updateProfile() {
+  const name = document.getElementById("profileName").value.trim();
+  if (!name) return showMessage("Maqaa kee galchi.");
+
+  const { error } = await supabaseClient.auth.updateUser({
+    data: { full_name: name }
+  });
+
+  if (error) return showMessage(error.message);
+  showMessage("Maqaan kee haaromfameera.");
+}
+
+async function changePassword() {
+  const password = document.getElementById("newPassword").value;
+  if (password.length < 6) {
+    return showMessage("Password qubee 6 yoo xiqqaate galchi.");
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({ password });
+  if (error) return showMessage(error.message);
+
+  document.getElementById("newPassword").value = "";
+  showMessage("Password kee jijjiirameera.");
+}
+
+async function saveRecoveryPassword() {
+  const password = document.getElementById("recoveryPassword").value;
+  if (password.length < 6) {
+    return showMessage("Password qubee 6 yoo xiqqaate galchi.");
+  }
+
+  const { error } = await supabaseClient.auth.updateUser({ password });
+  if (error) return showMessage(error.message);
+
+  document.getElementById("recoveryPassword").value = "";
+  showMessage("Password haaraan milkaa'inaan haaromfameera.");
+  await loadAccount();
+}
+
+async function logout() {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) return showMessage(error.message);
+  showTab("login");
+  showMessage("Ba'uun milkaa'eera.");
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "PASSWORD_RECOVERY") {
+    showTab("recovery");
+  } else if (event === "SIGNED_IN" && session) {
+    loadAccount();
+  } else if (event === "SIGNED_OUT") {
+    showTab("login");
+  }
+});
+
+(async function start() {
+  const { data } = await supabaseClient.auth.getSession();
+  if (data.session) {
+    await loadAccount();
+  } else if (window.location.hash.includes("type=recovery")) {
+    showTab("recovery");
+  } else {
+    showTab("signup");
+  }
+})();
+</script>
+</body>
+</html>
