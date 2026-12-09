@@ -2,245 +2,360 @@
 <!DOCTYPE html>
 <html lang="om">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Oromo Health - Account</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;font-family:Arial,sans-serif;background:#f0f6ff;color:#17345c}
-    header{background:#0755a5;color:white;padding:22px;text-align:center}
-    header h1{margin:0}
-    main{max-width:480px;margin:30px auto;padding:20px}
-    .card{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #0001}
-    h2{text-align:center;color:#0755a5}
-    input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font-size:15px}
-    button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
-    button:hover{background:#063d78}
-    .secondary{background:#e8f1fc;color:#0755a5}
-    .tabs{display:flex;gap:6px;margin-bottom:18px}
-    .tabs button{font-size:13px;padding:10px 5px}
-    .hidden{display:none}
-    #message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc}
-    .small{text-align:center;font-size:13px;color:#61738c}
-    a{color:#0755a5}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oromo Health | My Account</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f6ff;color:#17345c}
+header{background:linear-gradient(120deg,#0755a5,#168bd2);color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+.language{display:block;width:100%;max-width:480px;margin:18px auto 0;padding:12px;border:1px solid #ccd8e8;border-radius:8px;background:white;color:#0755a5;font-size:15px}
+main{max-width:480px;margin:25px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #0001}
+h2{text-align:center;color:#0755a5}
+h3{color:#0755a5}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font-size:15px}
+button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
+button:hover{background:#063d78}
+.secondary{background:#e8f1fc;color:#0755a5}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs button{font-size:13px;padding:10px 5px}
+.hidden{display:none}
+#message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc;overflow-wrap:anywhere}
+.small{text-align:center;font-size:13px;color:#61738c}
+a{color:#0755a5}
+hr{border:0;border-top:1px solid #e0e8f2;margin:22px 0}
+footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
+</style>
 </head>
 <body>
 
 <header>
-  <h1>OROMO HEALTH</h1>
-  <p>Fayyaa fi Jireenya Gaarii</p>
+<h1>OROMO HEALTH</h1>
+<p id="tagline">Fayyaa fi Jireenya Gaarii</p>
 </header>
 
 <main>
+<select class="language" id="languageSelect" onchange="changeLanguage(this.value)">
+<option value="om">Afaan Oromoo</option>
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
+
 <div class="card">
-  <div class="tabs">
-    <button onclick="showTab('signup')">Sign Up</button>
-    <button onclick="showTab('login')">Login</button>
-    <button onclick="showTab('reset')">Reset</button>
-  </div>
 
-  <section id="signup">
-    <h2>Account Uumi</h2>
-    <input id="name" placeholder="Maqaa guutuu" autocomplete="name">
-    <input id="signupEmail" type="email" placeholder="Email" autocomplete="email">
-    <input id="signupPassword" type="password" placeholder="Password (yoo xiqqaate qubee 6)" autocomplete="new-password">
-    <input id="confirmPassword" type="password" placeholder="Password irra deebi'i" autocomplete="new-password">
-    <button onclick="signUp()">Galmaa'i / Sign Up</button>
-  </section>
-
-  <section id="login" class="hidden">
-    <h2>Seeni / Login</h2>
-    <input id="loginEmail" type="email" placeholder="Email" autocomplete="email">
-    <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
-    <button onclick="login()">Seeni / Login</button>
-    <p class="small"><a href="#" onclick="showTab('reset')">Password dagatteettaa?</a></p>
-  </section>
-
-  <section id="reset" class="hidden">
-    <h2>Password Haaromsi</h2>
-    <input id="resetEmail" type="email" placeholder="Email kee galchi" autocomplete="email">
-    <button onclick="resetPassword()">Ergaa Password Reset Ergi</button>
-  </section>
-
-  <section id="account" class="hidden">
-    <h2>Account Koo</h2>
-    <p id="userEmail" class="small"></p>
-    <input id="profileName" placeholder="Maqaa kee">
-    <button onclick="updateProfile()">Maqaa Haaromsi</button>
-    <hr>
-    <h3>Password Jijjiiri</h3>
-    <input id="newPassword" type="password" placeholder="Password haaraa">
-    <button onclick="changePassword()">Password Jijjiiri</button>
-    <button class="secondary" onclick="logout()">Logout / Ba'i</button>
-  </section>
-
-  <section id="recovery" class="hidden">
-    <h2>Password Haaraa Uumi</h2>
-    <input id="recoveryPassword" type="password" placeholder="Password haaraa">
-    <button onclick="saveRecoveryPassword()">Password Haaromsi</button>
-  </section>
-
-  <div id="message"></div>
+<div class="tabs">
+<button onclick="showTab('signup')" data-t="signup">Galmaa'i</button>
+<button onclick="showTab('login')" data-t="login">Seeni</button>
+<button onclick="showTab('reset')" data-t="reset">Password Haaromsi</button>
 </div>
-<p class="small">Oromo Health | Afaan Oromoo • English • አማርኛ</p>
+
+<section id="signup">
+<h2 data-t="createAccount">Account Uumi</h2>
+<input id="name" data-p="fullName" placeholder="Maqaa guutuu" autocomplete="name">
+<input id="signupEmail" type="email" data-p="email" placeholder="Email" autocomplete="email">
+<input id="signupPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<input id="confirmPassword" type="password" data-p="confirmPassword" placeholder="Password irra deebi'i" autocomplete="new-password">
+<button onclick="signUp()" data-t="register">Galmaa'i</button>
+</section>
+
+<section id="login" class="hidden">
+<h2 data-t="loginTitle">Seeni</h2>
+<input id="loginEmail" type="email" data-p="email" placeholder="Email" autocomplete="email">
+<input id="loginPassword" type="password" data-p="password" placeholder="Password" autocomplete="current-password">
+<button onclick="login()" data-t="login">Seeni</button>
+<p class="small"><a href="#" onclick="showTab('reset');return false" data-t="forgot">Password dagatteettaa?</a></p>
+</section>
+
+<section id="reset" class="hidden">
+<h2 data-t="resetTitle">Password Haaromsi</h2>
+<input id="resetEmail" type="email" data-p="email" placeholder="Email kee galchi" autocomplete="email">
+<button onclick="resetPassword()" data-t="sendReset">Ergaa haaromsaa ergi</button>
+</section>
+
+<section id="account" class="hidden">
+<h2 data-t="myAccount">Account Koo</h2>
+<p id="userEmail" class="small"></p>
+<input id="profileName" data-p="yourName" placeholder="Maqaa kee">
+<button onclick="updateProfile()" data-t="updateName">Maqaa Jijjiiri</button>
+<hr>
+<h3 data-t="changePassword">Password Jijjiiri</h3>
+<input id="newPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<button onclick="changePassword()" data-t="changePassword">Password Jijjiiri</button>
+<button class="secondary" onclick="logout()" data-t="logout">Ba'i</button>
+</section>
+
+<section id="recovery" class="hidden">
+<h2 data-t="newPasswordTitle">Password Haaraa Uumi</h2>
+<input id="recoveryPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<button onclick="saveRecoveryPassword()" data-t="savePassword">Password Haaromsi</button>
+</section>
+
+<div id="message" role="status"></div>
+</div>
 </main>
+
+<footer>
+OROMO HEALTH<br>
+<span>Afaan Oromoo • English • አማርኛ</span><br>
+© <span id="year"></span> Oromo Health
+</footer>
 
 <script>
 const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
 const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+
 const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+  SUPABASE_URL, SUPABASE_KEY
 );
 
-function showMessage(message) {
-  const box = document.getElementById("message");
-  box.textContent = message;
-  box.style.display = "block";
+const translations = {
+om:{
+tagline:"Fayyaa fi Jireenya Gaarii",
+signup:"Galmaa'i",login:"Seeni",reset:"Password Haaromsi",
+createAccount:"Account Uumi",loginTitle:"Seeni",
+fullName:"Maqaa guutuu",email:"Email kee",
+newPassword:"Password haaraa",confirmPassword:"Password irra deebi'i",
+password:"Password",register:"Galmaa'i",
+forgot:"Password dagatteetta?",resetTitle:"Password Haaromsi",
+sendReset:"Ergaa haaromsaa ergi",myAccount:"Account Koo",
+yourName:"Maqaa kee",updateName:"Maqaa Jijjiiri",
+changePassword:"Password Jijjiiri",logout:"Ba'i",
+newPasswordTitle:"Password Haaraa Uumi",
+savePassword:"Password Haaromsi",
+required:"Maaloo odeeffannoo hunda guuti.",
+short:"Password yoo xiqqaate qubee 6 qabaachuu qaba.",
+mismatch:"Password lamaan wal hin fakkaatan.",
+signupSuccess:"Galmeen kee jalqabameera. Email kee bani; ergaa mirkaneessaa ilaali.",
+loginSuccess:"Seenuun milkaa'eera.",
+resetSuccess:"Yoo email kun account qabaate, ergaan haaromsaa ni ergama. Email kee ilaali.",
+nameSuccess:"Maqaan kee haaromfameera.",
+passwordSuccess:"Password kee jijjiirameera.",
+logoutSuccess:"Ba'uun milkaa'eera.",
+emailRequired:"Email kee galchi.",
+passwordSaved:"Password haaraan milkaa'inaan haaromfameera.",
+},
+
+en:{
+tagline:"Health and Wellness",
+signup:"Sign Up",login:"Login",reset:"Reset Password",
+createAccount:"Create Account",loginTitle:"Login",
+fullName:"Full Name",email:"Your Email",
+newPassword:"New Password",confirmPassword:"Confirm Password",
+password:"Password",register:"Create Account",
+forgot:"Forgot your password?",resetTitle:"Reset Password",
+sendReset:"Send Reset Email",myAccount:"My Account",
+yourName:"Your Name",updateName:"Update Name",
+changePassword:"Change Password",logout:"Logout",
+newPasswordTitle:"Create New Password",
+savePassword:"Save New Password",
+required:"Please fill in all required fields.",
+short:"Password must be at least 6 characters.",
+mismatch:"The passwords do not match.",
+signupSuccess:"Registration started. Check your email for the confirmation link.",
+loginSuccess:"Login successful.",
+resetSuccess:"If this email has an account, a password reset email will be sent. Check your inbox.",
+nameSuccess:"Your name has been updated.",
+passwordSuccess:"Your password has been changed.",
+logoutSuccess:"You have logged out successfully.",
+emailRequired:"Please enter your email.",
+passwordSaved:"Your new password has been saved successfully."
+},
+
+am:{
+tagline:"ጤና እና ጥሩ ኑሮ",
+signup:"ይመዝገቡ",login:"ይግቡ",reset:"የይለፍ ቃል ይቀይሩ",
+createAccount:"መለያ ይፍጠሩ",loginTitle:"ይግቡ",
+fullName:"ሙሉ ስም",email:"ኢሜይል",
+newPassword:"አዲስ የይለፍ ቃል",
+confirmPassword:"የይለፍ ቃሉን ድጋሚ ያስገቡ",
+password:"የይለፍ ቃል",register:"ይመዝገቡ",
+forgot:"የይለፍ ቃል ረሱ?",
+resetTitle:"የይለፍ ቃል ይቀይሩ",
+sendReset:"የማስተካከያ ኢሜይል ይላኩ",
+myAccount:"የእኔ መለያ",yourName:"ስምዎ",
+updateName:"ስም ያዘምኑ",
+changePassword:"የይለፍ ቃል ይቀይሩ",
+logout:"ውጣ",newPasswordTitle:"አዲስ የይለፍ ቃል ይፍጠሩ",
+savePassword:"የይለፍ ቃል ያዘምኑ",
+required:"እባክዎ ሁሉንም መረጃ ያስገቡ።",
+short:"የይለፍ ቃሉ ቢያንስ 6 ቁምፊዎች ሊኖሩት ይገባል።",
+mismatch:"የይለፍ ቃሎቹ አይዛመዱም።",
+signupSuccess:"ምዝገባዎ ተጀምሯል። ኢሜይልዎን ያረጋግጡ።",
+loginSuccess:"በተሳካ ሁኔታ ገብተዋል።",
+resetSuccess:"ይህ ኢሜይል መለያ ካለው የማስተካከያ መልዕክት ይላካል።",
+nameSuccess:"ስምዎ ተዘምኗል።",
+passwordSuccess:"የይለፍ ቃልዎ ተቀይሯል።",
+logoutSuccess:"በተሳካ ሁኔታ ወጥተዋል።",
+emailRequired:"እባክዎ ኢሜይልዎን ያስገቡ።",
+passwordSaved:"አዲሱ የይለፍ ቃል ተቀምጧል።"
+}
+};
+
+let currentLanguage = "om";
+
+function t(key){
+  return translations[currentLanguage][key] || translations.om[key] || key;
 }
 
-function showTab(tab) {
-  ["signup","login","reset","account","recovery"].forEach(id => {
+function changeLanguage(lang){
+  currentLanguage = translations[lang] ? lang : "om";
+  document.documentElement.lang = currentLanguage;
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    el.textContent = t(el.dataset.t);
+  });
+  document.querySelectorAll("[data-p]").forEach(el=>{
+    el.placeholder = t(el.dataset.p);
+  });
+  document.getElementById("tagline").textContent = t("tagline");
+  localStorage.setItem("oh_language",currentLanguage);
+}
+
+function showMessage(message){
+  const box=document.getElementById("message");
+  box.textContent=message;
+  box.style.display="block";
+}
+
+function showTab(tab){
+  ["signup","login","reset","account","recovery"].forEach(id=>{
     document.getElementById(id).classList.add("hidden");
   });
   document.getElementById(tab).classList.remove("hidden");
-  document.getElementById("message").style.display = "none";
+  document.getElementById("message").style.display="none";
 }
 
-async function signUp() {
-  const name = document.getElementById("name").value.trim();
-  const email = document.getElementById("signupEmail").value.trim();
-  const password = document.getElementById("signupPassword").value;
-  const confirm = document.getElementById("confirmPassword").value;
+async function signUp(){
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("signupEmail").value.trim();
+  const password=document.getElementById("signupPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
 
-  if (!name || !email || !password) {
-    return showMessage("Maaloo odeeffannoo hunda guuti.");
-  }
-  if (password.length < 6) {
-    return showMessage("Password qubee 6 yoo xiqqaate qabaachuu qaba.");
-  }
-  if (password !== confirm) {
-    return showMessage("Password lamaan wal hin fakkaatan.");
-  }
+  if(!name||!email||!password) return showMessage(t("required"));
+  if(password.length<6) return showMessage(t("short"));
+  if(password!==confirm) return showMessage(t("mismatch"));
 
-  const { data, error } = await supabaseClient.auth.signUp({
-    email,
-    password,
-    options: {
-      data: { full_name: name },
-      emailRedirectTo: window.location.href.split("?")[0].split("#")[0]
+  const {error}=await supabaseClient.auth.signUp({
+    email,password,
+    options:{
+      data:{full_name:name},
+      emailRedirectTo:window.location.href.split("?")[0].split("#")[0]
     }
   });
 
-  if (error) return showMessage(error.message);
-
-  showMessage("Galmeen kee jalqabameera. Email kee bani; ergaa mirkaneessaa Supabase irraa dhufe mirkaneessi.");
+  if(error) return showMessage(error.message);
+  showMessage(t("signupSuccess"));
 }
 
-async function login() {
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+async function login(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
 
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email, password
+  const {error}=await supabaseClient.auth.signInWithPassword({
+    email,password
   });
 
-  if (error) return showMessage(error.message);
+  if(error) return showMessage(error.message);
   await loadAccount();
+  showMessage(t("loginSuccess"));
 }
 
-async function resetPassword() {
-  const email = document.getElementById("resetEmail").value.trim();
-  if (!email) return showMessage("Email kee galchi.");
+async function resetPassword(){
+  const email=document.getElementById("resetEmail").value.trim();
+  if(!email) return showMessage(t("emailRequired"));
 
-  const redirectTo = window.location.href.split("?")[0].split("#")[0];
+  const redirectTo=window.location.href.split("?")[0].split("#")[0];
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(
-    email, { redirectTo }
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(
+    email,{redirectTo}
   );
 
-  if (error) return showMessage(error.message);
-  showMessage("Yoo email kun account qabaate, ergaan password haaromsuu ni ergama. Email kee ilaali.");
+  if(error) return showMessage(error.message);
+  showMessage(t("resetSuccess"));
 }
 
-async function loadAccount() {
-  const { data, error } = await supabaseClient.auth.getUser();
-  if (error || !data.user) {
+async function loadAccount(){
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error||!data.user){
     showTab("login");
     return;
   }
 
-  document.getElementById("userEmail").textContent = data.user.email;
-  document.getElementById("profileName").value =
-    data.user.user_metadata?.full_name || "";
+  document.getElementById("userEmail").textContent=data.user.email;
+  document.getElementById("profileName").value=
+    data.user.user_metadata?.full_name||"";
   showTab("account");
 }
 
-async function updateProfile() {
-  const name = document.getElementById("profileName").value.trim();
-  if (!name) return showMessage("Maqaa kee galchi.");
+async function updateProfile(){
+  const name=document.getElementById("profileName").value.trim();
+  if(!name) return showMessage(t("required"));
 
-  const { error } = await supabaseClient.auth.updateUser({
-    data: { full_name: name }
+  const {error}=await supabaseClient.auth.updateUser({
+    data:{full_name:name}
   });
 
-  if (error) return showMessage(error.message);
-  showMessage("Maqaan kee haaromfameera.");
+  if(error) return showMessage(error.message);
+  showMessage(t("nameSuccess"));
 }
 
-async function changePassword() {
-  const password = document.getElementById("newPassword").value;
-  if (password.length < 6) {
-    return showMessage("Password qubee 6 yoo xiqqaate galchi.");
-  }
+async function changePassword(){
+  const password=document.getElementById("newPassword").value;
+  if(password.length<6) return showMessage(t("short"));
 
-  const { error } = await supabaseClient.auth.updateUser({ password });
-  if (error) return showMessage(error.message);
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error) return showMessage(error.message);
 
-  document.getElementById("newPassword").value = "";
-  showMessage("Password kee jijjiirameera.");
+  document.getElementById("newPassword").value="";
+  showMessage(t("passwordSuccess"));
 }
 
-async function saveRecoveryPassword() {
-  const password = document.getElementById("recoveryPassword").value;
-  if (password.length < 6) {
-    return showMessage("Password qubee 6 yoo xiqqaate galchi.");
-  }
+async function saveRecoveryPassword(){
+  const password=document.getElementById("recoveryPassword").value;
+  if(password.length<6) return showMessage(t("short"));
 
-  const { error } = await supabaseClient.auth.updateUser({ password });
-  if (error) return showMessage(error.message);
+  const {error}=await supabaseClient.auth.updateUser({password});
+  if(error) return showMessage(error.message);
 
-  document.getElementById("recoveryPassword").value = "";
-  showMessage("Password haaraan milkaa'inaan haaromfameera.");
+  document.getElementById("recoveryPassword").value="";
   await loadAccount();
+  showMessage(t("passwordSaved"));
 }
 
-async function logout() {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) return showMessage(error.message);
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+  if(error) return showMessage(error.message);
   showTab("login");
-  showMessage("Ba'uun milkaa'eera.");
+  showMessage(t("logoutSuccess"));
 }
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "PASSWORD_RECOVERY") {
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
     showTab("recovery");
-  } else if (event === "SIGNED_IN" && session) {
+  }else if(event==="SIGNED_IN" && session){
     loadAccount();
-  } else if (event === "SIGNED_OUT") {
+  }else if(event==="SIGNED_OUT"){
     showTab("login");
   }
 });
 
-(async function start() {
-  const { data } = await supabaseClient.auth.getSession();
-  if (data.session) {
-    await loadAccount();
-  } else if (window.location.hash.includes("type=recovery")) {
+(async function start(){
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  const savedLanguage=localStorage.getItem("oh_language")||"om";
+  document.getElementById("languageSelect").value=savedLanguage;
+  changeLanguage(savedLanguage);
+
+  const {data}=await supabaseClient.auth.getSession();
+
+  if(window.location.hash.includes("type=recovery")){
     showTab("recovery");
-  } else {
+  }else if(data.session){
+    await loadAccount();
+  }else{
     showTab("signup");
   }
 })();
