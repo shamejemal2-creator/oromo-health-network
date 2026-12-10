@@ -114,6 +114,22 @@ const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
 const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
+// OHN has one authorized administrator account.
+const OHN_ADMIN_EMAIL = "filinxiis@gmail.com";
+
+async function verifyAdminSession(){
+ const {data,error}=await client.auth.getUser();
+ if(error || !data.user || (data.user.email||"").toLowerCase()!==OHN_ADMIN_EMAIL){
+  await client.auth.signOut();
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("loginStatus").textContent =
+   language==="om" ? "Email kanaaf mirgi admin hin jiru." : "This email is not authorized as the OHN administrator.";
+  return false;
+ }
+ return true;
+}
+
 let allMessages = [];
 let language = "om";
 
@@ -358,6 +374,8 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
   return;
  }
 
+ if(!await verifyAdminSession()) return;
+
  document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
  await loadMessages();
@@ -409,6 +427,7 @@ async function checkSession(){
  const {data}=await client.auth.getSession();
 
  if(data.session){
+  if(!await verifyAdminSession()) return;
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   await loadMessages();
