@@ -41,7 +41,7 @@ function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.class
 async function load(){
  if(!id||!/^[0-9a-f-]{30,40}$/i.test(id)){document.getElementById("state").textContent="Article not found. Please return to Health Articles.";return;}
  try{
- const res=await fetch(URL+"/rest/v1/public_approved_articles?select=id,title,category,language,content,created_at,author_name,author_profession,author_workplace&id=eq."+encodeURIComponent(id)+"&status=eq.approved&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
+ const res=await fetch(URL+"/rest/v1/public_approved_articles?select=id,title,category,language,content,created_at,author_name,author_profession,author_workplace&id=eq."+encodeURIComponent(id)+"&limit=1",{headers:{apikey:KEY,Authorization:"Bearer "+KEY}});
  if(!res.ok)throw new Error("Request failed: "+res.status);
  const rows=await res.json();
  if(!rows.length){document.getElementById("state").textContent="This article is unavailable or has not been approved for public reading.";return;}
