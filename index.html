@@ -1442,12 +1442,13 @@ if(lang){
       const plain=(record.content||"").trim();
       excerpt.textContent=plain.length>180?plain.slice(0,177)+"...":plain;
       const link=document.createElement("a");
-      link.href="#articles";
+      link.href="article.html?id="+encodeURIComponent(record.id);
       link.className="read-link";
       link.textContent=(document.documentElement.lang==="en"?"Read article →":document.documentElement.lang==="am"?"ጽሑፉን ያንብቡ →":"Barreeffama dubbisi →");
       content.append(label,title,excerpt,link);
       card.append(cover,content);
       card.addEventListener("click",event=>{
+        if(event.target.closest("a.read-link"))return;
         event.preventDefault();
         const reader=document.getElementById("articleReader");
         const readerImage=document.getElementById("readerImage");
