@@ -112,11 +112,36 @@ async function load(){
  commentsSection.append(commentForm,commentStatus,commentsList); root.append(commentsSection);
  const commentClient=window.supabase.createClient(URL,KEY);
  async function refreshComments(){
-  const {data,error}=await commentClient.from("article_comments").select("id,comment_text,created_at").eq("article_id",id).eq("status","approved").order("created_at",{ascending:false});
+  const {data,error}=await commentClient.from("article_comments").select("id,parent_comment_id,comment_text,created_at").eq("article_id",id).eq("status","approved").order("created_at",{ascending:true});
   commentsList.replaceChildren();
   if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
   if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
-  data.forEach(item=>{const card=node("div","comment-item");card.append(node("div","comment-date",new Date(item.created_at).toLocaleString()));card.append(node("div","comment-text",item.comment_text));const reply=node("button","comment-reply-button","Deebii kenni");reply.type="button";reply.addEventListener("click",()=>{parentCommentId=item.id;replyingLabel.textContent="Deebii comment kanaaf barreessaa jirta.";cancelReply.hidden=false;commentSubmit.textContent="Deebii ergi";commentInput.focus();});card.append(reply);commentsList.append(card);});
+  const children=new Map();
+  data.forEach(item=>{
+   const key=item.parent_comment_id||"root";
+   if(!children.has(key))children.set(key,[]);
+   children.get(key).push(item);
+  });
+  function renderThread(item,level){
+   const card=node("div","comment-item");
+   card.style.marginLeft=level?Math.min(level*22,66)+"px":"0";
+   card.style.borderLeft=level?"3px solid #8fc5e8":"";
+   card.append(node("div","comment-date",new Date(item.created_at).toLocaleString()+(level?" • Deebii":"")));
+   card.append(node("div","comment-text",item.comment_text));
+   const reply=node("button","comment-reply-button","Deebii kenni");
+   reply.type="button";
+   reply.addEventListener("click",()=>{
+    parentCommentId=item.id;
+    replyingLabel.textContent="Deebii comment kanaaf barreessaa jirta.";
+    cancelReply.hidden=false;
+    commentSubmit.textContent="Deebii ergi";
+    commentInput.focus();
+   });
+   card.append(reply);
+   (children.get(item.id)||[]).forEach(child=>renderThread(child,level+1));
+   return card;
+  }
+  (children.get("root")||[]).forEach(item=>commentsList.append(renderThread(item,0)));
  }
  async function prepareCommentForm(){
   const {data}=await commentClient.auth.getSession();
