@@ -22,6 +22,8 @@ textarea,select{font-size:15px}
 #professionalArea{border-top:1px solid #e0e8f2;margin-top:20px;padding-top:8px}
 .submission-item{border:1px solid #dce7f3;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
 .submission-item strong{color:#0755a5}
+.comment-item{border:1px solid #dce7f3;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere;background:#fbfdff}
+.comment-meta{font-size:13px;color:#61738c;margin-top:8px}
 
 button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
 button:hover{background:#063d78}
@@ -139,6 +141,13 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 <div id="myProfessionalStatus" class="small"></div>
 <div id="myArticleSubmissions"></div>
 <button class="secondary" onclick="loadProfessionalArea()">Haala Galmee Haaromsi</button>
+
+<hr>
+<h3>Yaada Koo</h3>
+<p class="small">Yaadawwan ati barreeffatte fi haala isaanii asitti argita.</p>
+<div id="myCommentsList"><p class="small">Yaada kee fe'aa jira...</p></div>
+<button class="secondary" onclick="loadMyComments()">Yaada Koo Haaromsi</button>
+
 </section>
 
 <hr>
@@ -359,6 +368,7 @@ async function loadAccount(){
   document.getElementById("profileName").value=
     user.user_metadata?.full_name||"";
   await loadProfessionalArea();
+  await loadMyComments();
 
   const avatarPath=user.user_metadata?.avatar_path;
   const avatarPreview=document.getElementById("avatarPreview");
@@ -515,6 +525,49 @@ async function loadProfessionalArea(){
       " | "+String(article.language||"").toUpperCase()+
       " | Haala: "+(state[article.status]||article.status);
     item.append(title,info);
+    list.appendChild(item);
+  });
+}
+
+ 
+async function loadMyComments(){
+  const list=document.getElementById("myCommentsList");
+  if(!list) return;
+  list.replaceChildren();
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){
+    list.textContent="Yaada kee argachuuf seeni.";
+    return;
+  }
+  const {data:comments,error}=await supabaseClient
+    .from("article_comments")
+    .select("id,article_id,comment_text,status,created_at,parent_comment_id")
+    .eq("user_id",userData.user.id)
+    .order("created_at",{ascending:false});
+  if(error){
+    list.textContent="Yaada kee fe'uu hin dandeenye: "+error.message;
+    return;
+  }
+  if(!comments||comments.length===0){
+    list.textContent="Yaada ati barreessite amma hin jiru.";
+    return;
+  }
+  const labels={pending:"Eeggataa — Admin akka ilaalu eegaa jira.",approved:"Raggaasifame — uummataaf mul'achuu danda'a.",rejected:"Hin raggaasifamne."};
+  comments.forEach(comment=>{
+    const item=document.createElement("div");
+    item.className="comment-item";
+    const body=document.createElement("p");
+    body.textContent=comment.comment_text||"";
+    const meta=document.createElement("p");
+    meta.className="comment-meta";
+    const date=comment.created_at?new Date(comment.created_at).toLocaleString():"";
+    meta.textContent=(comment.parent_comment_id?"Deebii":"Yaada jalqabaa")+" • "+(labels[comment.status]||comment.status)+" • "+date;
+    const link=document.createElement("a");
+    link.href="article.html?id="+encodeURIComponent(comment.article_id);
+    link.textContent="Barreeffama ilaali";
+    link.target="_blank";
+    link.rel="noopener";
+    item.append(body,meta,link);
     list.appendChild(item);
   });
 }
