@@ -17,7 +17,7 @@ main{max-width:900px;margin:42px auto;padding:0 20px}
 .label{display:inline-block;background:#e8f4ff;color:#126eac;border-radius:30px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
 h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px 0 12px}
 .meta{color:var(--muted);font-size:13px;margin-bottom:28px}
-.author-card{margin:0 0 28px;padding:15px 18px;background:#f1f8fd;border:1px solid #e0edf7;border-radius:12px;color:#42627b}.author-name{display:block;color:#174e78;font-size:15px}.author-profession,.author-workplace{font-size:13px;color:#6e8497;margin-top:3px}.content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:#38566e}
+.author-card{margin:0 0 28px;padding:15px 18px;background:#f1f8fd;border:1px solid #e0edf7;border-radius:12px;color:#42627b}.views{display:inline-block;margin:0 0 22px;padding:7px 12px;background:#edf7ff;border-radius:20px;color:#17699f;font-size:13px;font-weight:700}.author-name{display:block;color:#174e78;font-size:15px}.author-profession,.author-workplace{font-size:13px;color:#6e8497;margin-top:3px}.content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:#38566e}
 .note{margin-top:35px;padding:16px 18px;background:#f1f8fd;border-left:4px solid #5aa6d7;border-radius:5px;color:#5d7488;font-size:13px}
 .state{text-align:center;padding:45px 20px;color:var(--muted)}footer{text-align:center;color:#8498a9;font-size:12px;padding:30px}
 @media(max-width:620px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}main{margin:24px auto}.content{font-size:16px}}
@@ -51,6 +51,14 @@ async function load(){
  root.append(node("h1","",a.title||"Health Article"));
  const date=a.created_at?new Date(a.created_at).toLocaleDateString():"";
  root.append(node("div","meta",[a.category||"Health Education",a.language||"",date].filter(Boolean).join(" • ")));
+ const views=node("div","views","👁 0 views");
+ root.append(views);
+ try{
+  const countResponse=await fetch(URL+"/rest/v1/rpc/increment_article_view",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_article_id:id})});
+  if(!countResponse.ok)throw new Error("View counter unavailable");
+  const count=await countResponse.json();
+  views.textContent="👁 "+Number(count||0).toLocaleString()+" views";
+ }catch(viewError){console.warn("Article view count:",viewError);views.remove();}
  const author=node("section","author-card");
  author.append(node("strong","author-name","Written by: "+(a.author_name||"OROMO HEALTH Professional")));
  if(a.author_profession)author.append(node("div","author-profession",a.author_profession));
