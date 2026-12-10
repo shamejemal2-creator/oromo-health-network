@@ -21,6 +21,16 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 .note{margin-top:35px;padding:16px 18px;background:#f1f8fd;border-left:4px solid #5aa6d7;border-radius:5px;color:#5d7488;font-size:13px}
 .state{text-align:center;padding:45px 20px;color:var(--muted)}footer{text-align:center;color:#8498a9;font-size:12px;padding:30px}
 @media(max-width:620px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}main{margin:24px auto}.content{font-size:16px}}
+
+.comments{margin-top:32px;padding-top:24px;border-top:1px solid #e4edf5}
+.comments h2{color:var(--navy);font-size:23px;margin:0 0 8px}
+.comment-form{display:grid;gap:10px;margin:16px 0 24px}
+.comment-form textarea{width:100%;min-height:110px;padding:12px;border:1px solid #d5e2ec;border-radius:10px;font:inherit;resize:vertical}
+.comment-form button{justify-self:start;background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer}
+.comment-item{padding:14px 16px;background:#f4f9fd;border:1px solid #e4edf5;border-radius:10px;margin:10px 0}
+.comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}
+.comment-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.comment-status{font-size:13px;color:#39734e}
 </style>
 </head>
 <body>
@@ -29,6 +39,7 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 <article class="article" id="article"><div class="state" id="state">Loading approved article...</div></article>
 </main>
 <footer>© <span id="year"></span> OROMO HEALTH • Health education only</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (function(){
 const URL="https://iybwlbehonqjohkhrbee.supabase.co";
@@ -81,6 +92,47 @@ async function load(){
  if(a.author_workplace)author.append(node("div","author-workplace","Place of work: "+a.author_workplace));
  root.append(author);
  root.append(node("div","content",a.content||""));
+ const commentsSection=node("section","comments");
+ commentsSection.append(node("h2","","Yaada Dubbistootaa"));
+ commentsSection.append(node("p","meta","Yaadni kee dura admin OROMO HEALTH biratti sakatta’ama. Yaada raggaasifame qofa uummataaf mul’ata."));
+ const commentsList=node("div","comment-list");
+ const commentForm=node("form","comment-form");
+ const commentInput=node("textarea","");
+ commentInput.placeholder="Yaada kee barreessi (jecha 10 hanga 2000)...";
+ commentInput.required=true; commentInput.minLength=10; commentInput.maxLength=2000;
+ const commentSubmit=node("button","","Yaada ergi"); commentSubmit.type="submit";
+ const commentStatus=node("p","comment-status","");
+ commentForm.append(commentInput,commentSubmit);
+ commentsSection.append(commentForm,commentStatus,commentsList); root.append(commentsSection);
+ const commentClient=window.supabase.createClient(URL,KEY);
+ async function refreshComments(){
+  const {data,error}=await commentClient.from("article_comments").select("id,comment_text,created_at").eq("article_id",id).eq("status","approved").order("created_at",{ascending:false});
+  commentsList.replaceChildren();
+  if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
+  if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
+  data.forEach(item=>{const card=node("div","comment-item");card.append(node("div","comment-date",new Date(item.created_at).toLocaleString()));card.append(node("div","comment-text",item.comment_text));commentsList.append(card);});
+ }
+ async function prepareCommentForm(){
+  const {data}=await commentClient.auth.getSession();
+  if(!data.session){
+   commentInput.disabled=true;commentSubmit.disabled=true;
+   commentStatus.textContent="Yaada barreessuuf account kee seeni: ";
+   const login=node("a","","Seeni / Galmaa'i"); login.href="account.html"; commentStatus.append(login);
+  }
+ }
+ commentForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const {data}=await commentClient.auth.getUser();
+  if(!data.user){commentStatus.textContent="Dura account kee seeni.";return;}
+  const text=commentInput.value.trim();
+  if(text.length<10||text.length>2000){commentStatus.textContent="Yaadni jecha 10 hanga 2000 ta'uu qaba.";return;}
+  commentSubmit.disabled=true;commentStatus.textContent="Yaada ergaa jira...";
+  const {error}=await commentClient.from("article_comments").insert({article_id:id,user_id:data.user.id,comment_text:text,status:"pending"});
+  commentSubmit.disabled=false;
+  if(error){commentStatus.textContent="Yaada erguun hin milkoofne: "+error.message;return;}
+  commentInput.value="";commentStatus.textContent="Yaadni kee ergameera. Admin erga raggaasisee booda ni mul'ata.";
+ });
+ await refreshComments(); await prepareCommentForm();
  const note=node("div","note","This article is for health education only. It does not replace personal medical advice, diagnosis or treatment. For health concerns, consult a qualified health professional.");
  root.append(note);
  document.title=(a.title||"Health Article")+" | OROMO HEALTH";
