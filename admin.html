@@ -578,7 +578,7 @@ async function loadComments(){
    .select("id,article_id,user_id,comment_text,status,created_at,parent_comment_id")
    .order("created_at",{ascending:false}),
   client.from("article_submissions").select("id,title"),
-  client.from("professional_profiles").select("user_id,full_name,profession,workplace")
+  client.from("professional_profiles").select("user_id,full_name,profession,workplace,status")
  ]);
  if(commentsResult.error){
   status.textContent="Yaada fe'uu hin dandeenye: "+commentsResult.error.message;
@@ -586,7 +586,7 @@ async function loadComments(){
  }
  commentRows=commentsResult.data||[];
  const articleMap=new Map((articlesResult.data||[]).map(x=>[x.id,x]));
- const profileMap=new Map((profilesResult.data||[]).map(x=>[x.user_id,x]));
+ const profileMap=new Map((profilesResult.data||[]).filter(x=>x.status==="approved").map(x=>[x.user_id,x]));
  const commentMap=new Map(commentRows.map(x=>[x.id,x]));
  document.getElementById("commentCount").textContent=commentRows.length;
  document.getElementById("commentPending").textContent=commentRows.filter(x=>x.status==="pending").length;
