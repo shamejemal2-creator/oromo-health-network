@@ -33,6 +33,9 @@
 .image-food {
  background-image:linear-gradient(#123b4c22,#123b4c44),url('https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900');
 }
+.image-pregnancy {
+ background-image:linear-gradient(#123b4c22,#123b4c44),url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=900');
+}
 .article-image>span {
  background:#ffffff35;
  border-radius:50%;padding:10px;
@@ -292,6 +295,19 @@ Bishaan qulqulluu fayyadamuun dhukkuboota bishaaniin daddarban hir'isuuf gargaar
 <p data-i18n="article3Desc">
 Nyaata garee garaagaraa irraa filachuun qaamaaf soorata barbaachisaa kenna.
 </p>
+<a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a>
+</div>
+</article>
+
+<article class="article-card" data-search="fayyaa haadha ulfaa pregnancy antenatal care maternal health">
+<div class="article-image image-pregnancy">
+<span>♡</span>
+<small data-i18n="maternal">Fayyaa Haadhaa</small>
+</div>
+<div class="article-content">
+<span class="read-time" data-i18n="education">BARNOOTA FAYYAA</span>
+<h3 id="article4Title">Fayyaa Haadha Ulfaa</h3>
+<p id="article4Desc">Kunuunsa ulfaa yeroo isaa eeggate argachuun fayyaa haadhaafi daa'imaa eeguuf barbaachisaa dha.</p>
 <a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a>
 </div>
 </article>
@@ -556,7 +572,30 @@ const articles = {
    note:"Nama dhukkuba addaa qabuuf nyaata barbaachisu ogeessa fayyaa ykn ogeessa soorataatiin mirkaneeffachuun gaarii dha.",
    image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
   }
- ],
+,
+  {
+   title:"Fayyaa Haadha Ulfaa",
+   intro:"Yeroo ulfaa, kunuunsa fayyaa yeroo isaa eeggate argachuun haadhaafi daa'ima guddachaa jiruuf barbaachisaa dha. Daawwannaan ANC ogeessa fayyaa waliin haala ulfaa hordofuuf carraa kenna.",
+   sections:[
+    ["Kunuunsa ulfaa (ANC)",[
+     "Yeroo ulfaa adda baateen booda daftee gara dhaabbata fayyaa deemii galmaa'i.",
+     "Daawwannaa hordoffii ulfaa yeroo ogeessi fayyaa siif murteesse hunda raawwadhu.",
+     "Gaaffii, dhukkuba duraan qabdu fi qoricha fudhattu ogeessa fayyaatti himi."
+    ]],
+    ["Nyaataafi of kunuunsa",[
+     "Nyaata madaalawaa, muduraa, kuduraa, midhaan, pirootiinii fi bishaan qulqulluu gahaa argadhu.",
+     "Boqonnaa gahaa fudhadhu; sochii qaamaa salphaa fi nageenya qabu ilaalchisee ogeessa fayyaa gaafadhu.",
+     "Ayiranii fi foolik asiidii dabalatee qoricha dabalataa ogeessi fayyaa siif ajaje qofa fudhadhu.",
+     "Tamboo, alkoolii fi qoricha ogeessi hin ajajne irraa fagaadhu."
+    ]],
+    ["Mallattoolee balaa",[
+     "Dhiiguu qaamaa, dhukkubbii garaa cimaa, mataa dhukkubbii cimaa ykn arguu dhiphachuu yoo qabaatte hatattamaan tajaajila fayyaa barbaadi.",
+     "Ho'a qaamaa cimaa, hafuura baafachuu dadhabuu, kufaatii ykn sochiin daa'imaa yeroo ulfaa boodaa hir'achuu yoo jiraate hatattamaan gara dhaabbata fayyaa deemi."
+    ]]
+   ],
+   note:"Barreeffamni kun barnootaaf qofa. Haala ulfaa dhuunfaa kee irratti gorsa ogeessa fayyaa hordofi; mallattoo balaa keessatti hin turin.",
+   image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  } ],
  en: [
   {
    title:"Benefits of Breastfeeding",
@@ -633,7 +672,30 @@ const articles = {
    note:"People with specific health conditions may need individual nutrition advice from a qualified health professional.",
    image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
   }
- ],
+,
+  {
+   title:"Maternal Health During Pregnancy",
+   intro:"Regular pregnancy care helps monitor the health of the mother and developing baby. Antenatal care (ANC) gives you a chance to discuss questions and receive recommended checks.",
+   sections:[
+    ["Attend antenatal care",[
+     "Contact a health facility as soon as you know you are pregnant.",
+     "Attend all follow-up visits recommended by your health professional.",
+     "Tell your provider about health conditions, symptoms and medicines you use."
+    ]],
+    ["Nutrition and self-care",[
+     "Eat a varied, balanced diet with fruits, vegetables, grains and protein foods, and drink safe water.",
+     "Get enough rest and ask a health professional about safe physical activity.",
+     "Take iron, folic acid or other supplements only as recommended by your health professional.",
+     "Avoid tobacco, alcohol and medicines that have not been approved for you by a qualified provider."
+    ]],
+    ["Warning signs",[
+     "Seek urgent medical care for vaginal bleeding, severe abdominal pain, severe headache or changes in vision.",
+     "Also seek urgent care for high fever, difficulty breathing, fainting or reduced baby movement later in pregnancy."
+    ]]
+   ],
+   note:"This article is for education only. Follow advice from your antenatal care provider, and do not delay care if warning signs occur.",
+   image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  } ],
  am: [
   {
    title:"የጡት ማጥባት ጥቅሞች",
@@ -710,7 +772,30 @@ const articles = {
    note:"የተለየ የጤና ሁኔታ ያላቸው ሰዎች የግል የምግብ ምክር ከባለሙያ ማግኘት አለባቸው።",
    image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
   }
- ]
+,
+  {
+   title:"በእርግዝና ወቅት የእናት ጤና",
+   intro:"በእርግዝና ወቅት መደበኛ የቅድመ ወሊድ ክትትል የእናትንና የሚያድገውን ሕፃን ጤና ለመከታተል ይረዳል።",
+   sections:[
+    ["የቅድመ ወሊድ ክትትል",[
+     "እርግዝናዎን እንዳወቁ በተቻለ ፍጥነት ወደ ጤና ተቋም ይሂዱ።",
+     "በጤና ባለሙያው የተመከሩትን የክትትል ቀጠሮዎች ይከታተሉ።",
+     "ያሉዎትን የጤና ችግኝ፣ ምልክቶችና የሚወስዷቸውን መድኃኒቶች ለባለሙያው ይንገሩ።"
+    ]],
+    ["አመጋገብና ራስን መንከባከብ",[
+     "የተለያዩ ፍራፍሬዎችን፣ አትክልቶችን፣ እህሎችንና ፕሮቲን ያላቸውን ምግቦች ይመገቡ፤ ንጹህ ውሃም ይጠጡ።",
+     "በቂ እረፍት ያድርጉ፤ ደህንነቱ ስለተጠበቀ እንቅስቃሴ የጤና ባለሙያን ያማክሩ።",
+     "ብረት፣ ፎሊክ አሲድ ወይም ሌሎች ተጨማሪ ንጥረ ምግቦችን በባለሙያ ምክር ብቻ ይውሰዱ።",
+     "ትምባሆን፣ አልኮልንና ባለሙያ ያልፈቀደልዎትን መድኃኒት ያስወግዱ።"
+    ]],
+    ["የአደጋ ምልክቶች",[
+     "የሴት ብልት ደም መፍሰስ፣ ከባድ የሆድ ህመም፣ ከባድ ራስ ምታት ወይም የእይታ ለውጥ ካለ ወዲያውኑ የሕክምና እርዳታ ይፈልጉ።",
+     "ከፍተኛ ትኩሳት፣ የመተንፈስ ችግር፣ መሳት ወይም በእርግዝና መጨረሻ የሕፃኑ እንቅስቃሴ መቀነስ ካለም አስቸኳይ እርዳታ ያግኙ።"
+    ]]
+   ],
+   note:"ይህ ጽሑፍ ለትምህርት ብቻ ነው። የቅድመ ወሊድ ክትትል ባለሙያዎን ምክር ይከተሉ፤ የአደጋ ምልክቶች ሲኖሩ አይዘግዩ።",
+   image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  } ]
 };
 
 const labels = {
@@ -804,8 +889,23 @@ reader.addEventListener("click",e=>{
 document.addEventListener("keydown",e=>{
  if(e.key==="Escape")closeReader();
 });
+const fourthCardText={
+ om:["Fayyaa Haadha Ulfaa","Kunuunsa ulfaa yeroo isaa eeggate argachuun fayyaa haadhaafi daa'imaa eeguuf barbaachisaa dha."],
+ en:["Maternal Health During Pregnancy","Regular pregnancy care helps protect the health of the mother and developing baby."],
+ am:["በእርግዝና ወቅት የእናት ጤና","መደበኛ የቅድመ ወሊድ ክትትል የእናትንና የሕፃኑን ጤና ለመጠበቅ ይረዳል።"]
+};
+function updateFourthCard(){
+ const selected=lang && fourthCardText[lang.value] ? lang.value : "om";
+ const t=fourthCardText[selected];
+ const title=document.getElementById("article4Title");
+ const desc=document.getElementById("article4Desc");
+ if(title)title.textContent=t[0];
+ if(desc)desc.textContent=t[1];
+}
+updateFourthCard();
 if(lang){
  lang.addEventListener("change",()=>{
+  updateFourthCard();
   if(reader.classList.contains("open"))showArticle(active);
  });
 }
