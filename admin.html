@@ -544,7 +544,7 @@ async function loadComments(){
  const status=document.getElementById("commentStatus");
  status.textContent="Yaada fe'aa jira...";
  const {data,error}=await client.from("article_comments")
-  .select("id,article_id,user_id,comment_text,status,created_at")
+  .select("id,article_id,user_id,comment_text,status,created_at,parent_comment_id")
   .order("created_at",{ascending:false});
  if(error){status.textContent="Yaada fe'uu hin dandeenye: "+error.message;return;}
  commentRows=data||[];
@@ -554,8 +554,8 @@ async function loadComments(){
  const box=document.getElementById("comments");box.replaceChildren();
  if(!commentRows.length){box.textContent="Yaadni dubbistootaa hin jiru.";status.textContent="";return;}
  commentRows.forEach(item=>{
-  const meta="Article ID: "+item.article_id+" | User ID: "+item.user_id+" | "+(item.created_at?new Date(item.created_at).toLocaleString():"");
-  box.appendChild(makeReviewCard({title:"Yaada dubbisaa",meta,body:item.comment_text,table:"article_comments",id:item.id,status:item.status}));
+  const meta=(item.parent_comment_id?"Deebii comment ID: "+item.parent_comment_id+" | ":"") + "Article ID: "+item.article_id+" | User ID: "+item.user_id+" | "+(item.created_at?new Date(item.created_at).toLocaleString():"");
+  box.appendChild(makeReviewCard({title:item.parent_comment_id?"Deebii comment":"Yaada dubbisaa",meta,body:item.comment_text,table:"article_comments",id:item.id,status:item.status}));
  });
  status.textContent=commentRows.length+" yaada argame.";
 }
