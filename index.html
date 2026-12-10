@@ -1445,6 +1445,9 @@ if(lang){
       const card=document.createElement("article");
       card.className="article-card professional-submitted-article";
       card.dataset.search=[record.title,record.category,record.content].filter(Boolean).join(" ").toLowerCase();
+      card.dataset.language=record.language||"all";
+      const submittedCategory=(record.category||"").toLowerCase();
+      card.dataset.category=/maternal|pregnan|haadh|ulfaa/.test(submittedCategory)?"maternal":/child|daa.?im|vaccin|talaall/.test(submittedCategory)?"child":/nutrition|nyaata/.test(submittedCategory)?"nutrition":/mental|sammuu/.test(submittedCategory)?"mental":/community|hawaasa/.test(submittedCategory)?"community":/prevent|disease|ittisa|dhukkub/.test(submittedCategory)?"prevention":"all";
       const cover=document.createElement("div");
       cover.className="article-image image-child";
       const symbol=document.createElement("span");
@@ -1499,6 +1502,7 @@ if(lang){
       });
       grid.appendChild(card);
     });
+    if(typeof filterArticles==="function")filterArticles();
     if(records.length===0){
       const empty=document.createElement("p");
       empty.className="professional-articles-status";
