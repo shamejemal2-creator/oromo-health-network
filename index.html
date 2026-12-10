@@ -432,5 +432,385 @@ Madda barnoota fayyaa; bakka ogeessa fayyaa hin bu'u.
 
 <script src="script.js"></script>
 
+<style>
+.article-reader {
+ display:none; position:fixed; inset:0; z-index:99999;
+ background:#f4f8fc; overflow-y:auto; padding:25px 15px;
+}
+.article-reader.open {display:block}
+.reader-panel {
+ max-width:850px; margin:25px auto; background:white;
+ border-radius:20px; overflow:hidden;
+ box-shadow:0 10px 40px #12345020;
+}
+.reader-cover {width:100%;height:280px;object-fit:cover}
+.reader-body {padding:30px}
+.reader-body h1 {color:#12436b;font-size:30px}
+.reader-body h2 {color:#1679bd;margin-top:27px}
+.reader-body p,.reader-body li {
+ color:#52677a;line-height:1.85;font-size:16px;
+}
+.reader-close {
+ position:sticky;top:10px;float:right;margin:10px;
+ border:0;border-radius:50%;width:42px;height:42px;
+ background:#e7f3fc;color:#126eac;font-size:25px;
+ cursor:pointer;z-index:2;
+}
+.reader-note {
+ background:#eef7ff;padding:16px;border-radius:12px;
+ color:#245577;line-height:1.7;
+}
+@media(max-width:600px) {
+ .reader-body{padding:20px}
+ .reader-body h1{font-size:24px}
+ .reader-cover{height:190px}
+}
+</style>
+
+<div class="article-reader" id="articleReader"
+ role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+ <div class="reader-panel">
+  <button class="reader-close" id="readerClose"
+   aria-label="Close">×</button>
+  <img id="readerImage" class="reader-cover" src="" alt="">
+  <div class="reader-body" id="readerBody"></div>
+ </div>
+</div>
+
+<script>
+(function(){
+const articles = {
+ om: [
+  {
+   title:"Faayidaa Harma Hoosisuu",
+   intro:"Harma hoosisuun daa'imaaf nyaata barbaachisaa fi eegumsa jalqabaa kenna. Akkasumas haadhaafi daa'ima gidduutti hariiroo cimaa uuma.",
+   sections:[
+    ["Faayidaa daa'imaaf",[
+     "Aannan haadhaa nyaata daa'imaaf barbaachisu hedduu qaba.",
+     "Daa'imaaf bishaanii fi nyaata dabalataa yeroo jalqabaatti kennuu osoo hin barbaachisin nyaata guutuu ta'uu danda'a.",
+     "Eegumsa dhukkuboota tokko tokko irraa argachuuf gargaara."
+    ]],
+    ["Faayidaa haadhaaf",[
+     "Haadhaafi daa'ima gidduutti hariiroo jaalalaa cimsuu gargaara.",
+     "Haati fayyaa ishee hordofuu fi boqonnaa gahaa argachuun barbaachisaa dha."
+    ]],
+    ["Gorsa harma hoosisuu",[
+     "Daa'ima erga dhalatee booda yeroo danda'ametti dafanii harma hoosisuu jalqabi.",
+     "Ji'oota jalqabaa ja'a keessatti aannan haadhaa qofa kennuun ni gorfama.",
+     "Ji'a ja'a booda nyaata dabalataa umurii isaaf mijatu waliin harma hoosisuu itti fufi.",
+     "Yoo harma hoosisuun si rakkise ogeessa fayyaa gaafadhu."
+    ]]
+   ],
+   note:"Daa'imni ulfaatina hin daballe, harma qabachuu dadhabe ykn mallattoolee dhukkubaa yoo qabaate gara dhaabbata fayyaa deemi.",
+   image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1000"
+  },
+  {
+   title:"Faayidaa Bishaan Qulqulluu Dhuguu",
+   intro:"Bishaan qulqulluu jireenyaaf barbaachisaa dha. Qaamni keenya hojii isaa sirriitti akka raawwatuuf bishaan gahaa argachuun barbaachisaa dha.",
+   sections:[
+    ["Faayidaa bishaanii",[
+     "Qaamni akka hin gognee gargaaruu.",
+     "Ho'a qaamaa to'achuu keessatti gahee qaba.",
+     "Nyaata bullaa'uu fi soorata qaama keessatti geejjibuu keessatti gargaara.",
+     "Xurii qaamaa karaa fincaanii baasuu keessatti gahee qaba."
+    ]],
+    ["Akkamitti bishaan nageenya qabu arganna?",[
+     "Madda bishaanii qulqulluu fi eegumsa qabu fayyadami.",
+     "Bishaan qulqulluu hin taane akka qajeelfama fayyaa naannoo keetiin danfisuu ykn mala qulqulleessuu mirkanaa'een qulqulleessi.",
+     "Bishaan meeshaa qulqulluu, haguugame keessatti kuusi.",
+     "Harka kee saamunaan dhiqadhu; meeshaa bishaan ittiin waraabdu qulqulleessi."
+    ]],
+    ["Yeroo of eeggannoo barbaachisu",[
+     "Bishaan qulqulluu hin taane dhuguun garaa kaasaa fi dhukkuboota biroo fiduu danda'a.",
+     "Garaa kaasaa cimaa, dhiiga bobbaa keessatti arguu ykn bishaan qaamaa hir'achuu yoo jiraate tajaajila fayyaa barbaadi."
+    ]]
+   ],
+   note:"Bishaan qulqulluu dhuguun qofti nageenya bishaanii hin mirkaneessu. Madda bishaanii fi mala qulqulleessuu sirrii ta'e fayyadami.",
+   image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1000"
+  },
+  {
+   title:"Nyaata Madaalawaa",
+   intro:"Nyaata madaalawaan nyaata qaamni keenya guddachuu, humna argachuu fi fayyaa isaa eeguu barbaadu garee garaagaraa irraa argachuudha.",
+   sections:[
+    ["Gareewwan nyaataa",[
+     "Midhaan akka xaafii, garbuu, qamadii fi boqqolloo.",
+     "Muduraa fi kuduraalee garaagaraa.",
+     "Nyaata pirootiinii qabu akka baaqelaa, ataraa, hanqaaquu fi foon.",
+     "Aannan fi oomisha aannan.",
+     "Zayitii fayya qabeessa ta'e hamma madaalawaan."
+    ]],
+    ["Faayidaa nyaata madaalawaa",[
+     "Qaamaaf humna kennuu.",
+     "Guddinaa fi haaromsa qaamaa deeggaruu.",
+     "Dandeettii ittisa dhukkubaa deeggaruu.",
+     "Fayyaa waliigalaa eeguu."
+    ]],
+    ["Gorsa nyaataa",[
+     "Guyyaa guyyaan muduraa fi kuduraalee garaagaraa nyaadhu.",
+     "Nyaata garee garaagaraa walitti maki.",
+     "Bishaan qulqulluu dhugi.",
+     "Soogidda, sukkaara fi zayitii garmalee fayyadamuu hir'isi.",
+     "Nyaata daa'immanii, dubartoota ulfaa fi haadhota harma hoosisaniif umurii fi haala isaanii irratti hundaa'uun qopheessi."
+    ]]
+   ],
+   note:"Nama dhukkuba addaa qabuuf nyaata barbaachisu ogeessa fayyaa ykn ogeessa soorataatiin mirkaneeffachuun gaarii dha.",
+   image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
+  }
+ ],
+ en: [
+  {
+   title:"Benefits of Breastfeeding",
+   intro:"Breastfeeding provides babies with important nutrition and early protection. It also supports bonding between mother and baby.",
+   sections:[
+    ["Benefits for babies",[
+     "Breast milk contains many nutrients babies need.",
+     "It provides food and fluid during the first months of life.",
+     "It helps protect babies against some infections."
+    ]],
+    ["Benefits for mothers",[
+     "It supports bonding between mother and baby.",
+     "Mothers also need adequate rest, nutrition and health support."
+    ]],
+    ["Breastfeeding guidance",[
+     "Start breastfeeding as soon as possible after birth.",
+     "Exclusive breastfeeding is recommended for the first six months.",
+     "At six months, introduce suitable complementary foods while continuing breastfeeding.",
+     "Ask a health professional for help if breastfeeding is difficult."
+    ]]
+   ],
+   note:"Seek health care if a baby cannot feed, is not gaining weight or shows signs of illness.",
+   image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1000"
+  },
+  {
+   title:"Why Clean Drinking Water Matters",
+   intro:"Safe drinking water is essential for life. Adequate water helps the body perform its normal functions.",
+   sections:[
+    ["Benefits of water",[
+     "Helps prevent dehydration.",
+     "Helps regulate body temperature.",
+     "Supports digestion and the movement of nutrients.",
+     "Helps the body remove waste through urine."
+    ]],
+    ["How to make water safer",[
+     "Use a protected and reliable water source.",
+     "If water safety is uncertain, boil or treat it using an approved local method.",
+     "Store treated water in a clean, covered container.",
+     "Wash hands with soap and keep water collection containers clean."
+    ]],
+    ["When to seek care",[
+     "Unsafe water can spread diarrhoeal and other diseases.",
+     "Seek medical care for severe diarrhoea, blood in stool or signs of dehydration."
+    ]]
+   ],
+   note:"Clear-looking water is not always safe. Use a reliable source and an appropriate treatment method.",
+   image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1000"
+  },
+  {
+   title:"Choosing a Balanced Diet",
+   intro:"A balanced diet includes a variety of foods that provide energy and nutrients for growth and good health.",
+   sections:[
+    ["Food groups",[
+     "Grains and starchy foods such as teff, barley, wheat and maize.",
+     "A variety of fruits and vegetables.",
+     "Protein foods such as beans, peas, eggs and meat.",
+     "Milk and dairy products.",
+     "Healthy fats in moderate amounts."
+    ]],
+    ["Benefits of a balanced diet",[
+     "Provides energy for daily activities.",
+     "Supports growth and tissue repair.",
+     "Supports the body's normal immune functions.",
+     "Helps maintain overall health."
+    ]],
+    ["Practical food tips",[
+     "Eat different fruits and vegetables regularly.",
+     "Include foods from different food groups.",
+     "Drink safe water.",
+     "Limit excess salt, sugar and oil.",
+     "Choose foods suitable for the age and needs of children and pregnant or breastfeeding women."
+    ]]
+   ],
+   note:"People with specific health conditions may need individual nutrition advice from a qualified health professional.",
+   image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
+  }
+ ],
+ am: [
+  {
+   title:"የጡት ማጥባት ጥቅሞች",
+   intro:"ጡት ማጥባት ለሕፃናት አስፈላጊ ምግብና ቀደምት ጥበቃ ይሰጣል። በእናትና በሕፃን መካከል ያለውን ትስስርም ያጠናክራል።",
+   sections:[
+    ["ለሕፃናት ያለው ጥቅም",[
+     "የእናት ወተት ሕፃናት የሚያስፈልጋቸውን ብዙ ንጥረ ምግቦች ይዟል።",
+     "በመጀመሪያዎቹ ወራት ለሕፃኑ ምግብና ፈሳሽ ይሰጣል።",
+     "ከአንዳንድ ኢንፌክሽኖች ለመከላከል ይረዳል።"
+    ]],
+    ["ለእናቶች ያለው ጥቅም",[
+     "በእናትና በሕፃን መካከል ያለውን ቅርርብ ይደግፋል።",
+     "እናቶች በቂ እረፍት፣ ምግብና የጤና እገዛ ማግኘት አለባቸው።"
+    ]],
+    ["የጡት ማጥባት ምክሮች",[
+     "ከወሊድ በኋላ በተቻለ ፍጥነት ጡት ማጥባት ይጀምሩ።",
+     "ለመጀመሪያዎቹ ስድስት ወራት ብቻ የእናት ወተት መስጠት ይመከራል።",
+     "ከስድስት ወር በኋላ ተጨማሪ ምግብ በመጀመር ጡት ማጥባትን ይቀጥሉ።",
+     "ጡት ማጥባት ከተቸገሩ የጤና ባለሙያን ያማክሩ።"
+    ]]
+   ],
+   note:"ሕፃኑ መመገብ ካልቻለ፣ ክብደት ካልጨመረ ወይም የሕመም ምልክት ካሳየ የጤና እርዳታ ይፈልጉ።",
+   image:"https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1000"
+  },
+  {
+   title:"ንጹህ የመጠጥ ውሃ ጥቅም",
+   intro:"ንጹህ የመጠጥ ውሃ ለሕይወት አስፈላጊ ነው። በቂ ውሃ ሰውነታችን መደበኛ ሥራውን እንዲያከናውን ይረዳል።",
+   sections:[
+    ["የውሃ ጥቅሞች",[
+     "የሰውነት ውሃ እጥረትን ለመከላከል ይረዳል።",
+     "የሰውነት ሙቀትን ለመቆጣጠር ይረዳል።",
+     "ምግብ መፈጨትን ይደግፋል።",
+     "ቆሻሻን በሽንት እንዲወገድ ይረዳል።"
+    ]],
+    ["ውሃን እንዴት ደህንነቱን እንጠብቅ?",[
+     "የተጠበቀ የውሃ ምንጭ ይጠቀሙ።",
+     "የውሃው ደህንነት ካልተረጋገጠ በአካባቢው በተፈቀደ ዘዴ ያፍሉት ወይም ያጣሩት።",
+     "ውሃን በንጹህና በተሸፈነ ዕቃ ውስጥ ያስቀምጡ።",
+     "እጅን በሳሙና ይታጠቡ።"
+    ]],
+    ["የጤና እርዳታ መቼ ያስፈልጋል?",[
+     "ያልተጠበቀ ውሃ ተቅማጥና ሌሎች በሽታዎችን ሊያስተላልፍ ይችላል።",
+     "ከባድ ተቅማጥ፣ በሰገራ ውስጥ ደም ወይም የውሃ እጥረት ምልክት ካለ የጤና እርዳታ ይፈልጉ።"
+    ]]
+   ],
+   note:"ውሃ ግልጽ መሆኑ ብቻ ደህንነቱን አያረጋግጥም። የታመነ ምንጭና ተገቢ የማጣሪያ ዘዴ ይጠቀሙ።",
+   image:"https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=1000"
+  },
+  {
+   title:"የተመጣጠነ ምግብ",
+   intro:"የተመጣጠነ ምግብ ለእድገት፣ ለጉልበትና ለጤና የሚያስፈልጉ የተለያዩ ምግቦችን ያካትታል።",
+   sections:[
+    ["የምግብ ዓይነቶች",[
+     "ጤፍ፣ ገብስ፣ ስንዴና በቆሎ ያሉ እህሎች።",
+     "የተለያዩ ፍራፍሬዎችና አትክልቶች።",
+     "ባቄላ፣ አተር፣ እንቁላልና ስጋ ያሉ ፕሮቲን የያዙ ምግቦች።",
+     "ወተትና የወተት ውጤቶች።",
+     "ጤናማ ቅባቶችን በመጠኑ።"
+    ]],
+    ["የተመጣጠነ ምግብ ጥቅሞች",[
+     "ለዕለታዊ እንቅስቃሴ ጉልበት ይሰጣል።",
+     "እድገትንና የሰውነት ጥገናን ይደግፋል።",
+     "የሰውነትን መከላከያ ሥራ ይደግፋል።",
+     "አጠቃላይ ጤናን ለመጠበቅ ይረዳል።"
+    ]],
+    ["ተግባራዊ ምክሮች",[
+     "በየቀኑ የተለያዩ ፍራፍሬዎችና አትክልቶችን ይመገቡ።",
+     "ከተለያዩ የምግብ ቡድኖች ይምረጡ።",
+     "ንጹህ ውሃ ይጠጡ።",
+     "ከመጠን በላይ ጨው፣ ስኳርና ዘይት መጠቀምን ይቀንሱ።",
+     "ለሕፃናትና ለእርጉዝ ወይም ጡት ለሚያጠቡ እናቶች ተስማሚ ምግብ ይምረጡ።"
+    ]]
+   ],
+   note:"የተለየ የጤና ሁኔታ ያላቸው ሰዎች የግል የምግብ ምክር ከባለሙያ ማግኘት አለባቸው።",
+   image:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1000"
+  }
+ ]
+};
+
+const labels = {
+ om:["Dabalata dubbisi","Faayidaa","Gorsa fayyaa","Hubachiisa fayyaa"],
+ en:["Read more","Benefits","Health guidance","Health note"],
+ am:["ተጨማሪ ያንብቡ","ጥቅሞች","የጤና ምክሮች","የጤና ማስታወሻ"]
+};
+
+const reader=document.getElementById("articleReader");
+const body=document.getElementById("readerBody");
+const img=document.getElementById("readerImage");
+const close=document.getElementById("readerClose");
+const lang=document.getElementById("languageSelect");
+let active=0;
+
+function showArticle(index){
+ active=index;
+ const language=lang && articles[lang.value] ? lang.value : "om";
+ const a=articles[language][index];
+ const l=labels[language];
+
+ img.src=a.image;
+ img.alt=a.title;
+ body.innerHTML="";
+ const title=document.createElement("h1");
+ title.id="readerTitle";
+ title.textContent=a.title;
+ body.appendChild(title);
+
+ const intro=document.createElement("p");
+ intro.textContent=a.intro;
+ body.appendChild(intro);
+
+ a.sections.forEach(section=>{
+  const h=document.createElement("h2");
+  h.textContent=section[0];
+  body.appendChild(h);
+  const ul=document.createElement("ul");
+  section[1].forEach(item=>{
+   const li=document.createElement("li");
+   li.textContent=item;
+   ul.appendChild(li);
+  });
+  body.appendChild(ul);
+ });
+
+ const noteTitle=document.createElement("h2");
+ noteTitle.textContent=l[3];
+ body.appendChild(noteTitle);
+ const note=document.createElement("p");
+ note.className="reader-note";
+ note.textContent=a.note;
+ body.appendChild(note);
+
+ const back=document.createElement("button");
+ back.className="btn btn-primary";
+ back.textContent=language==="en"?"Close":language==="am"?"ዝጋ":"Cufi";
+ back.onclick=closeReader;
+ body.appendChild(back);
+
+ reader.classList.add("open");
+ document.body.style.overflow="hidden";
+ reader.scrollTop=0;
+}
+
+function closeReader(){
+ reader.classList.remove("open");
+ document.body.style.overflow="";
+}
+
+document.querySelectorAll(".article-card").forEach((card,index)=>{
+ card.style.cursor="pointer";
+ card.setAttribute("role","button");
+ card.setAttribute("tabindex","0");
+ card.addEventListener("click",e=>{
+ e.preventDefault();
+ showArticle(index);
+});
+ card.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){
+   e.preventDefault();
+   showArticle(index);
+  }
+ });
+});
+
+close.addEventListener("click",closeReader);
+reader.addEventListener("click",e=>{
+ if(e.target===reader)closeReader();
+});
+document.addEventListener("keydown",e=>{
+ if(e.key==="Escape")closeReader();
+});
+if(lang){
+ lang.addEventListener("change",()=>{
+  if(reader.classList.contains("open"))showArticle(active);
+ });
+}
+})();
+</script>
+
 </body>
 </html>
