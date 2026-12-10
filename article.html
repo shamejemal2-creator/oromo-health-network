@@ -138,7 +138,7 @@ async function load(){
     commentInput.focus();
    });
    card.append(reply);
-   (children.get(item.id)||[]).forEach(child=>renderThread(child,level+1));
+   (children.get(item.id)||[]).forEach(child=>card.append(renderThread(child,level+1)));
    return card;
   }
   (children.get("root")||[]).forEach(item=>commentsList.append(renderThread(item,0)));
