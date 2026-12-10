@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0877c9">
+<meta name="description" content="Find approved healthcare professionals on Oromo Health.">
+<title>Ogeessota Fayyaa | Oromo Health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.directory-hero{background:linear-gradient(120deg,#f2f8ff,#e5f3ff);padding:62px 0 48px}
+.directory-hero h1{font-size:clamp(30px,4vw,44px);line-height:1.2;color:#143f65;margin:12px 0}
+.directory-hero p{max-width:700px;color:#607991;margin:0}
+.directory-tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0}
+.directory-search{flex:1;min-width:230px;max-width:480px;padding:13px 15px;border:1px solid #dce8f2;border-radius:10px;font:inherit;background:#fff}
+.directory-count{font-size:13px;color:#6c8499}
+.professional-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.professional-card{background:#fff;border:1px solid #e5eef6;border-radius:15px;padding:22px;box-shadow:0 8px 25px #1c50700b}
+.professional-avatar{width:52px;height:52px;border-radius:15px;background:#e9f4ff;color:#1477bd;display:grid;place-items:center;font-size:22px;font-weight:800;margin-bottom:14px}
+.professional-card h2{font-size:17px;color:#204969;margin:0 0 5px}
+.professional-role{font-size:13px;color:#1479bd;font-weight:700;margin:0 0 9px}
+.professional-workplace{font-size:12px;color:#71879a;margin:0}
+.approved-label{display:inline-flex;align-items:center;gap:5px;margin-top:15px;padding:5px 9px;border-radius:20px;background:#e9f8f1;color:#16815e;font-size:10px;font-weight:800}
+.directory-message{padding:26px;border:1px dashed #cbddea;border-radius:14px;text-align:center;color:#688197;background:#fbfdff}
+.directory-note{margin:30px 0 0;padding:15px 17px;border-radius:12px;background:#f2f8fd;color:#617b91;font-size:12px;line-height:1.7}
+@media(max-width:850px){.professional-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.professional-grid{grid-template-columns:1fr}.directory-hero{padding:42px 0 35px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+   <a href="index.html" data-i18n="home">Mana</a>
+   <a href="index.html#articles" data-i18n="articles">Barreeffamoota</a>
+   <a href="professionals.html" data-i18n="directory">Ogeessota Fayyaa</a>
+   <a href="account.html" data-i18n="account">Account</a>
+   <select id="languageSelect" aria-label="Select language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="directory-hero">
+  <div class="container">
+   <span class="eyebrow" data-i18n="eyebrow">NETWORK OGEESSOTA FAYYAA</span>
+   <h1 data-i18n="title">Ogeessota Fayyaa</h1>
+   <p data-i18n="intro">Ogeessota fayyaa OROMO HEALTH keessatti galmeen isaanii Adminiin sakatta'amee ragga'e barbaadi.</p>
+  </div>
+ </section>
+ <section class="section">
+  <div class="container">
+   <div class="directory-tools">
+    <input id="professionalSearch" class="directory-search" type="search" data-i18n-placeholder="search" placeholder="Maqaa, ogummaa ykn bakka hojii barbaadi...">
+    <span class="directory-count" id="directoryCount" aria-live="polite"></span>
+   </div>
+   <div id="professionalGrid" class="professional-grid">
+    <div class="directory-message" data-i18n="loading">Ogeessota fayyaa fe'aa jira...</div>
+   </div>
+   <p class="directory-note" data-i18n="note">Ogeessota galmeen isaanii OROMO HEALTH Adminiin ragga'e qofa asitti agarsiifna. Raggaasuun kun mirkaneessa OROMO HEALTH ti; hayyama mootummaa bakka hin bu'u. Odeeffannoon kun gorsa yaalaa dhuunfaa bakka hin bu'u.</p>
+  </div>
+ </section>
+</main>
+<footer class="site-footer"><div class="container footer-top"><a class="brand footer-brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a><p>Afaan Oromoo • English • አማርኛ</p><div class="footer-links"><a href="index.html" data-i18n="home">Mana</a><a href="account.html" data-i18n="account">Account</a></div></div><div class="container copyright">© <span id="year"></span> Oromo Health.</div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL="https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_KEY="sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const copy={
+ om:{home:"Mana",articles:"Barreeffamoota",directory:"Ogeessota Fayyaa",account:"Account",eyebrow:"NETWORK OGEESSOTA FAYYAA",title:"Ogeessota Fayyaa",intro:"Ogeessota fayyaa OROMO HEALTH keessatti galmeen isaanii Adminiin sakatta'amee ragga'e barbaadi.",search:"Maqaa, ogummaa ykn bakka hojii barbaadi...",loading:"Ogeessota fayyaa fe'aa jira...",empty:"Ammaaf ogeessi ragga'e hin jiru.",count:"Ogeessa ragga'e",work:"Bakka hojii",approved:"Ragga'eera – OROMO HEALTH",note:"Ogeessota galmeen isaanii OROMO HEALTH Adminiin ragga'e qofa asitti agarsiifna. Raggaasuun kun mirkaneessa OROMO HEALTH ti; hayyama mootummaa bakka hin bu'u. Odeeffannoon kun gorsa yaalaa dhuunfaa bakka hin bu'u.",error:"Fuulli ogeessotaa yeroo ammaa odeeffannoo argachuu hin dandeenye. Fuula kana booda irra deebi'ii yaali."},
+ en:{home:"Home",articles:"Articles",directory:"Health Professionals",account:"Account",eyebrow:"HEALTH PROFESSIONAL NETWORK",title:"Health Professionals",intro:"Find healthcare professionals whose OROMO HEALTH profiles have been reviewed and approved by the administrator.",search:"Search by name, profession or workplace...",loading:"Loading health professionals...",empty:"There are no approved professionals yet.",count:"approved professionals",work:"Workplace",approved:"Approved by OROMO HEALTH",note:"Only profiles reviewed and approved by the OROMO HEALTH administrator appear here. This approval is an OROMO HEALTH review, not government licensure verification. This directory does not replace personal medical advice.",error:"The directory could not load right now. Please try again later."},
+ am:{home:"መነሻ",articles:"ጽሑፎች",directory:"የጤና ባለሙያዎች",account:"መለያ",eyebrow:"የጤና ባለሙያዎች ኔትወርክ",title:"የጤና ባለሙያዎች",intro:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ የጤና ባለሙያዎችን ያግኙ።",search:"በስም፣ በሙያ ወይም በሥራ ቦታ ይፈልጉ...",loading:"የጤና ባለሙያዎችን በመጫን ላይ...",empty:"እስካሁን የጸደቀ ባለሙያ የለም።",count:"የጸደቁ ባለሙያዎች",work:"የሥራ ቦታ",approved:"በOROMO HEALTH የጸደቀ",note:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ መገለጫዎች ብቻ እዚህ ይታያሉ። ይህ ማረጋገጫ የOROMO HEALTH ግምገማ ነው፤ የመንግሥት የሙያ ፈቃድ ማረጋገጫን አይተካም። ይህ መረጃ የግል የሕክምና ምክርን አይተካም።",error:"የባለሙያዎች ዝርዝር አሁን መጫን አልቻለም። እባክዎ ቆይተው ይሞክሩ።"}
+};
+let language="om", allProfessionals=[];
+const grid=document.getElementById("professionalGrid"), search=document.getElementById("professionalSearch"), count=document.getElementById("directoryCount");
+function tr(key){return copy[language][key]||copy.om[key]||key}
+function applyLanguage(){
+ document.documentElement.lang=language;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(copy[language][key])el.textContent=copy[language][key]});
+ search.placeholder=tr("search");
+ render();
+}
+function render(){
+ const term=search.value.trim().toLocaleLowerCase();
+ const filtered=allProfessionals.filter(p=>[p.full_name,p.profession,p.workplace].filter(Boolean).join(" ").toLocaleLowerCase().includes(term));
+ count.textContent=allProfessionals.length+" "+tr("count");
+ grid.innerHTML="";
+ if(!filtered.length){const empty=document.createElement("div");empty.className="directory-message";empty.textContent=allProfessionals.length?tr("empty"):tr("empty");grid.appendChild(empty);return;}
+ filtered.forEach(p=>{
+  const card=document.createElement("article");card.className="professional-card";
+  const avatar=document.createElement("div");avatar.className="professional-avatar";avatar.textContent=(p.full_name||"O").trim().charAt(0).toUpperCase();
+  const name=document.createElement("h2");name.textContent=p.full_name||"";
+  const role=document.createElement("p");role.className="professional-role";role.textContent=p.profession||"";
+  card.append(avatar,name,role);
+  if(p.workplace){const workplace=document.createElement("p");workplace.className="professional-workplace";workplace.textContent=tr("work")+": "+p.workplace;card.appendChild(workplace);}
+  const approved=document.createElement("span");approved.className="approved-label";approved.textContent="✓ "+tr("approved");card.appendChild(approved);
+  grid.appendChild(card);
+ });
+}
+async function loadProfessionals(){
+ try{
+  const {data,error}=await db.from("public_professional_directory").select("full_name,profession,workplace").order("full_name",{ascending:true});
+  if(error)throw error;
+  allProfessionals=data||[];render();
+ }catch(err){
+  console.error("Professional directory:",err);
+  grid.innerHTML="";
+  const message=document.createElement("div");message.className="directory-message";message.textContent=tr("error");grid.appendChild(message);
+ }
+}
+search.addEventListener("input",render);
+document.getElementById("languageSelect").addEventListener("change",e=>{language=e.target.value;applyLanguage()});
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.getElementById("mainNav");const opened=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(opened));});
+applyLanguage();loadProfessionals();
+</script>
+</body>
+</html>
