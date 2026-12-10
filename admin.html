@@ -131,6 +131,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p id="articleStatus" role="status"></p>
   <div id="articles"></div>
  </div>
+
+ <div class="panel">
+  <h2>Yaada Dubbistootaa</h2>
+  <p class="meta">Yaada uummataa sakatta'i; raggaasisi ykn didi. Yaada raggaasifame qofa fuula barruu irratti mul'ata.</p>
+  <div class="stats">
+   <div class="stat">Yaada hunda<strong id="commentCount">0</strong></div>
+   <div class="stat">Eeggataa<strong id="commentPending">0</strong></div>
+   <div class="stat">Raggaasifame<strong id="commentApproved">0</strong></div>
+  </div>
+  <div class="actions"><button id="refreshComments" class="secondary">Yaada haaromsi</button></div>
+  <p id="commentStatus" role="status"></p>
+  <div id="comments"></div>
+ </div>
 </section>
 </main>
 
@@ -525,8 +538,29 @@ async function loadArticles(){
  status.textContent=articleRows.length+" barreeffama argame.";
 }
 
+let commentRows=[];
+async function loadComments(){
+ const status=document.getElementById("commentStatus");
+ status.textContent="Yaada fe'aa jira...";
+ const {data,error}=await client.from("article_comments")
+  .select("id,article_id,user_id,comment_text,status,created_at")
+  .order("created_at",{ascending:false});
+ if(error){status.textContent="Yaada fe'uu hin dandeenye: "+error.message;return;}
+ commentRows=data||[];
+ document.getElementById("commentCount").textContent=commentRows.length;
+ document.getElementById("commentPending").textContent=commentRows.filter(x=>x.status==="pending").length;
+ document.getElementById("commentApproved").textContent=commentRows.filter(x=>x.status==="approved").length;
+ const box=document.getElementById("comments");box.replaceChildren();
+ if(!commentRows.length){box.textContent="Yaadni dubbistootaa hin jiru.";status.textContent="";return;}
+ commentRows.forEach(item=>{
+  const meta="Article ID: "+item.article_id+" | User ID: "+item.user_id+" | "+(item.created_at?new Date(item.created_at).toLocaleString():"");
+  box.appendChild(makeReviewCard({title:"Yaada dubbisaa",meta,body:item.comment_text,table:"article_comments",id:item.id,status:item.status}));
+ });
+ status.textContent=commentRows.length+" yaada argame.";
+}
+
 async function loadReviewData(){
- await Promise.all([loadProfessionals(),loadArticles()]);
+ await Promise.all([loadProfessionals(),loadArticles(),loadComments()]);
 }
 
 document.addEventListener("click",async event=>{
@@ -535,8 +569,8 @@ document.addEventListener("click",async event=>{
  const table=button.dataset.reviewTable;
  const id=button.dataset.reviewId;
  const nextStatus=button.dataset.reviewStatus;
- if(!["professional_profiles","article_submissions"].includes(table)||!["approved","rejected"].includes(nextStatus))return;
- const statusEl=document.getElementById(table==="professional_profiles"?"professionalStatus":"articleStatus");
+ if(!["professional_profiles","article_submissions","article_comments"].includes(table)||!["approved","rejected"].includes(nextStatus))return;
+ const statusEl=document.getElementById(table==="professional_profiles"?"professionalStatus":table==="article_submissions"?"articleStatus":"commentStatus");
  button.disabled=true;
  statusEl.textContent="Jijjiirama kuusaa jira...";
  const {data:userData}=await client.auth.getUser();
@@ -556,6 +590,7 @@ document.addEventListener("click",async event=>{
 
 document.getElementById("refreshProfessionals").addEventListener("click",loadProfessionals);
 document.getElementById("refreshArticles").addEventListener("click",loadArticles);
+document.getElementById("refreshComments").addEventListener("click",loadComments);
 
 document.getElementById("refresh").addEventListener("click",loadMessages);
 document.getElementById("search").addEventListener("input",renderMessages);
