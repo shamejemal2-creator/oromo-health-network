@@ -543,23 +543,51 @@ let commentRows=[];
 async function loadComments(){
  const status=document.getElementById("commentStatus");
  status.textContent="Yaada fe'aa jira...";
- const {data,error}=await client.from("article_comments")
-  .select("id,article_id,user_id,comment_text,status,created_at,parent_comment_id")
-  .order("created_at",{ascending:false});
- if(error){status.textContent="Yaada fe'uu hin dandeenye: "+error.message;return;}
- commentRows=data||[];
+ const [commentsResult,articlesResult,profilesResult]=await Promise.all([
+  client.from("article_comments")
+   .select("id,article_id,user_id,comment_text,status,created_at,parent_comment_id")
+   .order("created_at",{ascending:false}),
+  client.from("article_submissions").select("id,title"),
+  client.from("professional_profiles").select("user_id,full_name,profession,workplace")
+ ]);
+ if(commentsResult.error){
+  status.textContent="Yaada fe'uu hin dandeenye: "+commentsResult.error.message;
+  return;
+ }
+ commentRows=commentsResult.data||[];
+ const articleMap=new Map((articlesResult.data||[]).map(x=>[x.id,x]));
+ const profileMap=new Map((profilesResult.data||[]).map(x=>[x.user_id,x]));
+ const commentMap=new Map(commentRows.map(x=>[x.id,x]));
  document.getElementById("commentCount").textContent=commentRows.length;
  document.getElementById("commentPending").textContent=commentRows.filter(x=>x.status==="pending").length;
  document.getElementById("commentApproved").textContent=commentRows.filter(x=>x.status==="approved").length;
  const box=document.getElementById("comments");box.replaceChildren();
  if(!commentRows.length){box.textContent="Yaadni dubbistootaa hin jiru.";status.textContent="";return;}
  commentRows.forEach(item=>{
-  const meta=(item.parent_comment_id?"Deebii comment ID: "+item.parent_comment_id+" | ":"") + "Article ID: "+item.article_id+" | User ID: "+item.user_id+" | "+(item.created_at?new Date(item.created_at).toLocaleString():"");
-  box.appendChild(makeReviewCard({title:item.parent_comment_id?"Deebii comment":"Yaada dubbisaa",meta,body:item.comment_text,table:"article_comments",id:item.id,status:item.status}));
+  const profile=profileMap.get(item.user_id);
+  const article=articleMap.get(item.article_id);
+  const parent=item.parent_comment_id?commentMap.get(item.parent_comment_id):null;
+  const author=profile
+   ? profile.full_name+" ("+profile.profession+")"
+   : "Dubbisaa • ID: "+String(item.user_id||"").slice(0,8);
+  const meta=[
+   "Barreessaa: "+author,
+   "Barruu: "+(article?.title||"Barruu hin argamne"),
+   item.parent_comment_id?"Deebii comment ID: "+String(item.parent_comment_id).slice(0,8):"Comment jalqabaa",
+   item.created_at?new Date(item.created_at).toLocaleString():""
+  ].filter(Boolean).join(" | ");
+  const parentText=parent?"Deebii kennamuuf yaada: "+parent.comment_text+"\n\n":"";
+  box.appendChild(makeReviewCard({
+   title:item.parent_comment_id?"Deebii dubbisaa":"Yaada dubbisaa",
+   meta,
+   body:parentText+item.comment_text,
+   table:"article_comments",
+   id:item.id,
+   status:item.status
+  }));
  });
  status.textContent=commentRows.length+" yaada argame.";
 }
-
 async function loadReviewData(){
  await Promise.all([loadProfessionals(),loadArticles(),loadComments()]);
 }
