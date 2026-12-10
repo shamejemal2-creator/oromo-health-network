@@ -1395,5 +1395,102 @@ if(lang){
 })();
 </script>
 
+
+<!-- Approved professional articles from Supabase -->
+<style>
+.professional-article-label{display:inline-block;margin:0 0 8px;padding:5px 9px;border-radius:20px;background:#e8f4ff;color:#126eac;font-size:11px;font-weight:700}
+.professional-articles-status{grid-column:1/-1;color:#61788b;font-size:14px}
+.professional-article-content{white-space:pre-wrap}
+</style>
+<script>
+(async function loadApprovedProfessionalArticles(){
+  const grid=document.getElementById("articleGrid");
+  if(!grid)return;
+  const SUPABASE_URL="https://iybwlbehonqjohkhrbee.supabase.co";
+  const SUPABASE_KEY="sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+  const status=document.createElement("p");
+  status.className="professional-articles-status";
+  status.id="professionalArticlesStatus";
+  status.textContent="Barreeffamoota ogeeyyii ragga’an fe’aa jirra...";
+  grid.appendChild(status);
+  try{
+    const response=await fetch(SUPABASE_URL+"/rest/v1/article_submissions?select=id,title,category,language,content,created_at&status=eq.approved&order=created_at.desc",{
+      headers:{apikey:SUPABASE_KEY,Authorization:"Bearer "+SUPABASE_KEY}
+    });
+    if(!response.ok)throw new Error("Approved articles could not be loaded ("+response.status+")");
+    const records=await response.json();
+    status.remove();
+    records.forEach(record=>{
+      const card=document.createElement("article");
+      card.className="article-card professional-submitted-article";
+      card.dataset.search=[record.title,record.category,record.content].filter(Boolean).join(" ").toLowerCase();
+      const cover=document.createElement("div");
+      cover.className="article-image image-child";
+      const symbol=document.createElement("span");
+      symbol.textContent="✚";
+      const category=document.createElement("small");
+      category.textContent=record.category||"Health Education";
+      cover.append(symbol,category);
+      const content=document.createElement("div");
+      content.className="article-content";
+      const label=document.createElement("span");
+      label.className="professional-article-label";
+      label.textContent="OROMO HEALTH • APPROVED";
+      const title=document.createElement("h3");
+      title.textContent=record.title||"Health article";
+      const excerpt=document.createElement("p");
+      const plain=(record.content||"").trim();
+      excerpt.textContent=plain.length>180?plain.slice(0,177)+"...":plain;
+      const link=document.createElement("a");
+      link.href="#articles";
+      link.className="read-link";
+      link.textContent=(document.documentElement.lang==="en"?"Read article →":document.documentElement.lang==="am"?"ጽሑፉን ያንብቡ →":"Barreeffama dubbisi →");
+      content.append(label,title,excerpt,link);
+      card.append(cover,content);
+      card.addEventListener("click",event=>{
+        event.preventDefault();
+        const reader=document.getElementById("articleReader");
+        const readerImage=document.getElementById("readerImage");
+        const readerBody=document.getElementById("readerBody");
+        readerImage.style.display="none";
+        readerBody.replaceChildren();
+        const h=document.createElement("h1");
+        h.id="readerTitle";
+        h.textContent=record.title||"Health article";
+        const meta=document.createElement("p");
+        meta.className="professional-article-label";
+        meta.textContent=(record.category||"Health Education")+" • "+(record.language||"");
+        const paragraph=document.createElement("p");
+        paragraph.className="professional-article-content";
+        paragraph.textContent=record.content||"";
+        const note=document.createElement("p");
+        note.className="reader-note";
+        note.textContent=document.documentElement.lang==="en"
+          ?"For health education only. This article does not replace advice or care from a qualified health professional."
+          :document.documentElement.lang==="am"
+          ?"ይህ ጽሑፍ ለጤና ትምህርት ብቻ ነው፤ የጤና ባለሙያ ምክርንና እንክብካቤን አይተካም።"
+          :"Barreeffamni kun barnoota fayyaaf qofa; gorsa fi kunuunsa ogeessa fayyaa hin bakka bu’u.";
+        readerBody.append(h,meta,paragraph,note);
+        reader.classList.add("open");
+        document.body.style.overflow="hidden";
+        reader.scrollTop=0;
+      });
+      grid.appendChild(card);
+    });
+    if(records.length===0){
+      const empty=document.createElement("p");
+      empty.className="professional-articles-status";
+      empty.textContent="Barreeffamni ogeeyyii ragga’e yeroo ammaa hin jiru.";
+      grid.appendChild(empty);
+    }
+  }catch(error){
+    console.error("OROMO HEALTH approved articles:",error);
+    status.textContent="Barreeffamoota ogeeyyii fe’uun yeroo ammaa hin milkoofne.";
+  }
+  const close=document.getElementById("readerClose");
+  if(close)close.addEventListener("click",()=>{document.getElementById("readerImage").style.display="";});
+})();
+</script>
+
 </body>
 </html>
