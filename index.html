@@ -280,6 +280,15 @@ placeholder="Barreeffama barbaadi...">
 </div>
 </div>
 
+<div class="popular-articles-section" id="popularArticlesSection" hidden>
+  <div class="popular-articles-heading">
+    <span class="eyebrow" id="popularArticlesEyebrow">FILATAMOO HAWAASAA</span>
+    <h3 id="popularArticlesTitle">Barreeffamoota Baay'ee Dubbifaman</h3>
+    <p id="popularArticlesDescription">Barreeffamoota dubbistoonni baay'een ilaalan.</p>
+  </div>
+  <div class="article-grid popular-articles-grid" id="popularArticlesGrid"></div>
+</div>
+
 <div class="article-grid" id="articleGrid">
 
 <article class="article-card" data-search="harma hoosisuu breastfeeding infant child">
@@ -1420,6 +1429,15 @@ if(lang){
 <!-- Popular article view counts -->
 <style>
 .popular-article-stats{display:block;margin-top:10px;color:#59758b;font-size:12px;font-weight:700}.popular-article-badge{display:inline-block;margin:0 0 8px;padding:4px 9px;border-radius:20px;background:#fff3d9;color:#865700;font-size:11px;font-weight:800}
+.popular-articles-section{margin:0 0 34px;padding:22px;background:linear-gradient(135deg,#eff8ff,#f8fcff);border:1px solid #dcecf8;border-radius:20px}
+.popular-articles-heading{margin-bottom:18px}
+.popular-articles-heading h3{margin:7px 0;color:#16496d;font-size:clamp(20px,3vw,26px)}
+.popular-articles-heading p{margin:0;color:#59758b;font-size:14px}
+.popular-articles-grid{margin-top:0}
+.popular-articles-grid .article-card{height:100%}
+.popular-article-open{display:inline-block;margin-top:12px;color:#0877c9;font-weight:800;text-decoration:none}
+@media(max-width:600px){.popular-articles-section{padding:15px}}
+
 </style>
 <!-- Approved professional articles from Supabase -->
 <style>
@@ -1526,6 +1544,48 @@ if(lang){
           card.querySelector(".article-content").appendChild(stats);
         });
         submittedCards.sort((a,b)=>Number(b.card.dataset.views)-Number(a.card.dataset.views));
+        const popularSection=document.getElementById("popularArticlesSection");
+        const popularGrid=document.getElementById("popularArticlesGrid");
+        const popularTitle=document.getElementById("popularArticlesTitle");
+        const popularEyebrow=document.getElementById("popularArticlesEyebrow");
+        const popularDescription=document.getElementById("popularArticlesDescription");
+        const topArticles=submittedCards.filter(item=>Number(item.card.dataset.views)>0).slice(0,3);
+        if(popularSection&&popularGrid&&topArticles.length){
+          const selectedLanguage=document.getElementById("languageSelect")?.value||"om";
+          const popularCopy={
+            om:{eyebrow:"FILATAMOO HAWAASAA",title:"Barreeffamoota Baay'ee Dubbifaman",description:"Barreeffamoota dubbistoonni baay'een ilaalan.",open:"Barreeffama dubbisi →"},
+            en:{eyebrow:"READER FAVORITES",title:"Most Read Articles",description:"Health articles receiving the most views.",open:"Read article →"},
+            am:{eyebrow:"የአንባቢያን ተወዳጆች",title:"በብዛት የተነበቡ ጽሑፎች",description:"ብዙ እይታ ያገኙ የጤና ጽሑፎች።",open:"ጽሑፉን ያንብቡ →"}
+          };
+          const copy=popularCopy[selectedLanguage]||popularCopy.om;
+          popularEyebrow.textContent=copy.eyebrow;
+          popularTitle.textContent=copy.title;
+          popularDescription.textContent=copy.description;
+          topArticles.forEach(({record,card})=>{
+            const popularCard=document.createElement("article");
+            popularCard.className="article-card";
+            const popularContent=document.createElement("div");
+            popularContent.className="article-content";
+            const badge=document.createElement("span");
+            badge.className="popular-article-badge";
+            badge.textContent="★ "+(selectedLanguage==="en"?"Most read":selectedLanguage==="am"?"ተወዳጅ":"Baay'ee dubbifame");
+            const heading=document.createElement("h3");
+            heading.textContent=record.title||"Health article";
+            const category=document.createElement("p");
+            category.textContent=record.category||"Health Education";
+            const views=document.createElement("span");
+            views.className="popular-article-stats";
+            views.textContent="👁 "+Number(card.dataset.views).toLocaleString()+" views";
+            const openLink=document.createElement("a");
+            openLink.className="popular-article-open";
+            openLink.href="article.html?id="+encodeURIComponent(record.id);
+            openLink.textContent=copy.open;
+            popularContent.append(badge,heading,category,views,openLink);
+            popularCard.appendChild(popularContent);
+            popularGrid.appendChild(popularCard);
+          });
+          popularSection.hidden=false;
+        }
         submittedCards.forEach(({card},position)=>{
           if(position<3&&Number(card.dataset.views)>0){
             const badge=document.createElement("span");
