@@ -105,6 +105,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p id="status" role="status"></p>
   <div id="messages"></div>
  </div>
+
+ <div class="panel">
+  <h2>Galmee Ogeeyyii Fayyaa</h2>
+  <p class="meta">Galmee ogeeyyii fayyaa mirkaneessi, raggaasisi ykn didi.</p>
+  <div class="stats">
+   <div class="stat">Galmee hunda<strong id="professionalCount">0</strong></div>
+   <div class="stat">Eeggataa<strong id="professionalPending">0</strong></div>
+   <div class="stat">Raggaasifame<strong id="professionalApproved">0</strong></div>
+  </div>
+  <div class="actions"><button id="refreshProfessionals" class="secondary">Galmee haaromsi</button></div>
+  <p id="professionalStatus" role="status"></p>
+  <div id="professionals"></div>
+ </div>
+
+ <div class="panel">
+  <h2>Barreeffamoota Ogeeyyii Fayyaa</h2>
+  <p class="meta">Barreeffamni raggaasifame qofa uummataaf ni mul’ata.</p>
+  <div class="stats">
+   <div class="stat">Barreeffama hunda<strong id="articleCount">0</strong></div>
+   <div class="stat">Eeggataa<strong id="articlePending">0</strong></div>
+   <div class="stat">Maxxanfame<strong id="articleApproved">0</strong></div>
+  </div>
+  <div class="actions"><button id="refreshArticles" class="secondary">Barreeffama haaromsi</button></div>
+  <p id="articleStatus" role="status"></p>
+  <div id="articles"></div>
+ </div>
 </section>
 </main>
 
@@ -410,6 +436,127 @@ document.getElementById("messages").addEventListener("click",async event=>{
  document.getElementById("status").textContent=t("saved");
 });
 
+
+function makeReviewCard({title,meta,body,table,id,status,extraLinks=[]}){
+ const card=document.createElement("article");
+ card.className="message "+(status==="approved"?"read":"unread");
+ const badge=document.createElement("div");
+ badge.className="status";
+ badge.textContent="Haala: "+status;
+ const heading=document.createElement("h3");
+ heading.textContent=title||"(Mata duree hin jiru)";
+ const details=document.createElement("p");
+ details.className="meta";
+ details.textContent=meta;
+ const content=document.createElement("p");
+ content.className="content";
+ content.textContent=body||"";
+ const actions=document.createElement("div");
+ actions.className="actions";
+ extraLinks.forEach(link=>{
+  const a=document.createElement("a");
+  a.className="reply-link";
+  a.href=link.url;
+  a.target="_blank";
+  a.rel="noopener noreferrer";
+  a.textContent=link.label;
+  actions.appendChild(a);
+ });
+ if(status!=="approved"){
+  const approve=document.createElement("button");
+  approve.textContent="Raggaasisi";
+  approve.dataset.reviewTable=table;
+  approve.dataset.reviewId=id;
+  approve.dataset.reviewStatus="approved";
+  const reject=document.createElement("button");
+  reject.textContent="Didi";
+  reject.className="secondary";
+  reject.dataset.reviewTable=table;
+  reject.dataset.reviewId=id;
+  reject.dataset.reviewStatus="rejected";
+  actions.append(approve,reject);
+ }
+ card.append(badge,heading,details,content,actions);
+ return card;
+}
+
+let professionalRows=[];
+let articleRows=[];
+
+async function loadProfessionals(){
+ const status=document.getElementById("professionalStatus");
+ status.textContent="Galmee fe'aa jira...";
+ const {data,error}=await client.from("professional_profiles")
+  .select("id,user_id,full_name,profession,workplace,license_number,credential_proof_url,status,created_at")
+  .order("created_at",{ascending:false});
+ if(error){status.textContent="Galmee fe'uu hin dandeenye: "+error.message;return;}
+ professionalRows=data||[];
+ document.getElementById("professionalCount").textContent=professionalRows.length;
+ document.getElementById("professionalPending").textContent=professionalRows.filter(x=>x.status==="pending").length;
+ document.getElementById("professionalApproved").textContent=professionalRows.filter(x=>x.status==="approved").length;
+ const box=document.getElementById("professionals");box.replaceChildren();
+ if(!professionalRows.length){box.textContent="Galmeen ogeessaa amma hin jiru.";status.textContent="";return;}
+ professionalRows.forEach(p=>{
+  const meta=[p.profession,p.workplace||"Bakki hojii hin ibsamne",p.license_number?"Lakkoofsa hayyamaa: "+p.license_number:"Lakkoofsi hayyamaa hin galmoofne",p.created_at?new Date(p.created_at).toLocaleString():""].join(" | ");
+  const links=p.credential_proof_url?[{url:p.credential_proof_url,label:"Ragaa ilaali"}]:[];
+  box.appendChild(makeReviewCard({title:p.full_name,meta,body:"User ID: "+p.user_id,table:"professional_profiles",id:p.id,status:p.status,extraLinks:links}));
+ });
+ status.textContent=professionalRows.length+" galmee argame.";
+}
+
+async function loadArticles(){
+ const status=document.getElementById("articleStatus");
+ status.textContent="Barreeffamoota fe'aa jira...";
+ const {data,error}=await client.from("article_submissions")
+  .select("id,user_id,title,category,language,content,status,created_at")
+  .order("created_at",{ascending:false});
+ if(error){status.textContent="Barreeffama fe'uu hin dandeenye: "+error.message;return;}
+ articleRows=data||[];
+ document.getElementById("articleCount").textContent=articleRows.length;
+ document.getElementById("articlePending").textContent=articleRows.filter(x=>x.status==="pending").length;
+ document.getElementById("articleApproved").textContent=articleRows.filter(x=>x.status==="approved").length;
+ const box=document.getElementById("articles");box.replaceChildren();
+ if(!articleRows.length){box.textContent="Barreeffamni ogeeyyii irraa hin jiru.";status.textContent="";return;}
+ articleRows.forEach(a=>{
+  const meta=[a.category||"Gosa hin ibsamne",String(a.language||"").toUpperCase(),a.created_at?new Date(a.created_at).toLocaleString():"","User ID: "+a.user_id].join(" | ");
+  const body=(a.content||"").length>1200?(a.content||"").slice(0,1200)+"…":a.content||"";
+  box.appendChild(makeReviewCard({title:a.title,meta,body,table:"article_submissions",id:a.id,status:a.status}));
+ });
+ status.textContent=articleRows.length+" barreeffama argame.";
+}
+
+async function loadReviewData(){
+ await Promise.all([loadProfessionals(),loadArticles()]);
+}
+
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("button[data-review-table]");
+ if(!button)return;
+ const table=button.dataset.reviewTable;
+ const id=button.dataset.reviewId;
+ const nextStatus=button.dataset.reviewStatus;
+ if(!["professional_profiles","article_submissions"].includes(table)||!["approved","rejected"].includes(nextStatus))return;
+ const statusEl=document.getElementById(table==="professional_profiles"?"professionalStatus":"articleStatus");
+ button.disabled=true;
+ statusEl.textContent="Jijjiirama kuusaa jira...";
+ const {data:userData}=await client.auth.getUser();
+ const {error}=await client.from(table).update({
+  status:nextStatus,
+  reviewed_by:userData.user.id,
+  reviewed_at:new Date().toISOString()
+ }).eq("id",id);
+ if(error){
+  statusEl.textContent="Jijjiirama kuusuu hin dandeenye: "+error.message;
+  button.disabled=false;
+  return;
+ }
+ statusEl.textContent=nextStatus==="approved"?"Raggaasifameera.":"Didameera.";
+ await loadReviewData();
+});
+
+document.getElementById("refreshProfessionals").addEventListener("click",loadProfessionals);
+document.getElementById("refreshArticles").addEventListener("click",loadArticles);
+
 document.getElementById("refresh").addEventListener("click",loadMessages);
 document.getElementById("search").addEventListener("input",renderMessages);
 document.getElementById("filter").addEventListener("change",renderMessages);
@@ -431,6 +578,7 @@ async function checkSession(){
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
   await loadMessages();
+  await loadReviewData();
  }
 }
 
