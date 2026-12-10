@@ -30,7 +30,7 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 .comment-item{padding:14px 16px;background:#f4f9fd;border:1px solid #e4edf5;border-radius:10px;margin:10px 0}
 .comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}.comment-author{display:block;color:#174e78;font-size:14px;margin:2px 0 6px}
 .comment-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.comment-status{font-size:13px;color:#39734e}
+.comment-status{font-size:13px;color:#39734e}.comment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}.comment-count{font-size:13px;color:var(--muted);font-weight:700}.comment-refresh{border:0;border-radius:8px;padding:8px 12px;background:#e8f4ff;color:#17699f;font-weight:700;cursor:pointer}
 .comment-reply-button{margin-top:10px;border:0;border-radius:7px;padding:7px 12px;background:#e4f2fc;color:#17699f;font-weight:700;cursor:pointer}.replying-label{font-size:13px;color:#17699f;font-weight:700}
 </style>
 </head>
@@ -96,7 +96,7 @@ async function load(){
  const commentsSection=node("section","comments");
  commentsSection.append(node("h2","","Yaada Dubbistootaa"));
  commentsSection.append(node("p","meta","Yaadni kee dura admin OROMO HEALTH biratti sakatta’ama. Yaada raggaasifame qofa uummataaf mul’ata."));
- const commentsList=node("div","comment-list");
+ const commentToolbar=node("div","comment-toolbar");\n const commentCount=node("span","comment-count","Yaada raggaasifame: 0");\n const refreshCommentButton=node("button","comment-refresh","Yaada haaromsi"); refreshCommentButton.type="button";\n commentToolbar.append(commentCount,refreshCommentButton);\n const commentsList=node("div","comment-list");
  const commentForm=node("form","comment-form");
  const commentInput=node("textarea","");
  commentInput.placeholder="Yaada kee barreessi (jecha 10 hanga 2000)...";
@@ -109,13 +109,13 @@ async function load(){
  cancelReply.type="button"; cancelReply.hidden=true;
  cancelReply.addEventListener("click",()=>{parentCommentId=null;replyingLabel.textContent="";cancelReply.hidden=true;commentSubmit.textContent="Yaada ergi";});
  commentForm.append(replyingLabel,cancelReply,commentInput,commentSubmit);
- commentsSection.append(commentForm,commentStatus,commentsList); root.append(commentsSection);
+ commentsSection.append(commentForm,commentStatus,commentToolbar,commentsList); root.append(commentsSection);
  const commentClient=window.supabase.createClient(URL,KEY);
  async function refreshComments(){
   const {data,error}=await commentClient.from("public_approved_article_comments").select("id,parent_comment_id,comment_text,created_at,author_name,author_profession").eq("article_id",id).order("created_at",{ascending:true});
   commentsList.replaceChildren();
   if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
-  if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
+  commentCount.textContent="Yaada raggaasifame: "+(data||[]).length;\n  if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
   const children=new Map();
   data.forEach(item=>{
    const key=item.parent_comment_id||"root";
@@ -147,7 +147,7 @@ async function load(){
   }
   (children.get("root")||[]).forEach(item=>commentsList.append(renderThread(item,0)));
  }
- async function prepareCommentForm(){
+ refreshCommentButton.addEventListener("click",refreshComments);\n async function prepareCommentForm(){
   const {data}=await commentClient.auth.getSession();
   if(!data.session){
    commentInput.disabled=true;commentSubmit.disabled=true;
