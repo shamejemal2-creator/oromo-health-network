@@ -96,7 +96,11 @@ async function load(){
  const commentsSection=node("section","comments");
  commentsSection.append(node("h2","","Yaada Dubbistootaa"));
  commentsSection.append(node("p","meta","Yaadni kee dura admin OROMO HEALTH biratti sakatta’ama. Yaada raggaasifame qofa uummataaf mul’ata."));
- const commentToolbar=node("div","comment-toolbar");\n const commentCount=node("span","comment-count","Yaada raggaasifame: 0");\n const refreshCommentButton=node("button","comment-refresh","Yaada haaromsi"); refreshCommentButton.type="button";\n commentToolbar.append(commentCount,refreshCommentButton);\n const commentsList=node("div","comment-list");
+ const commentToolbar=node("div","comment-toolbar");
+ const commentCount=node("span","comment-count","Yaada raggaasifame: 0");
+ const refreshCommentButton=node("button","comment-refresh","Yaada haaromsi"); refreshCommentButton.type="button";
+ commentToolbar.append(commentCount,refreshCommentButton);
+ const commentsList=node("div","comment-list");
  const commentForm=node("form","comment-form");
  const commentInput=node("textarea","");
  commentInput.placeholder="Yaada kee barreessi (jecha 10 hanga 2000)...";
@@ -115,7 +119,8 @@ async function load(){
   const {data,error}=await commentClient.from("public_approved_article_comments").select("id,parent_comment_id,comment_text,created_at,author_name,author_profession").eq("article_id",id).order("created_at",{ascending:true});
   commentsList.replaceChildren();
   if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
-  commentCount.textContent="Yaada raggaasifame: "+(data||[]).length;\n  if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
+  commentCount.textContent="Yaada raggaasifame: "+(data||[]).length;
+  if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
   const children=new Map();
   data.forEach(item=>{
    const key=item.parent_comment_id||"root";
@@ -147,7 +152,8 @@ async function load(){
   }
   (children.get("root")||[]).forEach(item=>commentsList.append(renderThread(item,0)));
  }
- refreshCommentButton.addEventListener("click",refreshComments);\n async function prepareCommentForm(){
+ refreshCommentButton.addEventListener("click",refreshComments);
+ async function prepareCommentForm(){
   const {data}=await commentClient.auth.getSession();
   if(!data.session){
    commentInput.disabled=true;commentSubmit.disabled=true;
