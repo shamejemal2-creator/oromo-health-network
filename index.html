@@ -1492,5 +1492,26 @@ if(lang){
 })();
 </script>
 
+
+<script>
+(function(){
+ const reader=document.getElementById("articleReader");
+ const readerImage=document.getElementById("readerImage");
+ if(!reader||!readerImage)return;
+ document.addEventListener("click",function(event){
+   const card=event.target.closest(".article-card");
+   if(card&&!card.classList.contains("professional-submitted-article")){
+     readerImage.style.display="";
+   }
+ });
+ reader.addEventListener("click",function(event){
+   if(event.target===reader)readerImage.style.display="";
+ });
+ document.addEventListener("keydown",function(event){
+   if(event.key==="Escape")readerImage.style.display="";
+ });
+})();
+</script>
+
 </body>
 </html>
