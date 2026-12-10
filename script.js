@@ -44,10 +44,24 @@ const menu=document.getElementById("mainNav"),toggle=document.getElementById("me
 toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",open?"true":"false")});
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
 document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("articleSearch").addEventListener("input",e=>{
- const q=e.target.value.toLowerCase().trim();let shown=0;
- document.querySelectorAll(".article-card").forEach(card=>{const match=(card.innerText+" "+card.dataset.search).toLowerCase().includes(q);card.classList.toggle("hidden",!match);if(match)shown++});
+function filterArticles(){
+ const q=(document.getElementById("articleSearch").value||"").toLowerCase().trim();
+ const category=document.getElementById("articleCategory").value;
+ const language=document.getElementById("articleLanguage").value;
+ let shown=0;
+ document.querySelectorAll(".article-card").forEach(card=>{
+  const text=(card.innerText+" "+(card.dataset.search||"")).toLowerCase();
+  const categoryMatch=category==="all"||card.dataset.category===category;
+  const languageMatch=language==="all"||card.dataset.language==="all"||card.dataset.language===language;
+  const match=text.includes(q)&&categoryMatch&&languageMatch;
+  card.classList.toggle("hidden",!match);
+  if(match)shown++;
+ });
  document.getElementById("noResults").hidden=shown!==0;
+}
+["articleSearch","articleCategory","articleLanguage"].forEach(id=>{
+ const control=document.getElementById(id);
+ if(control){control.addEventListener(id==="articleSearch"?"input":"change",filterArticles);}
 });
 
 document.getElementById("contactForm").addEventListener("submit", async (e) => {
