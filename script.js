@@ -51,7 +51,15 @@ function filterArticles(){
  let shown=0;
  document.querySelectorAll(".article-card").forEach(card=>{
   const text=(card.innerText+" "+(card.dataset.search||"")).toLowerCase();
-  const categoryMatch=category==="all"||card.dataset.category===category;
+  let cardCategory=card.dataset.category||"";
+  if(!cardCategory){
+   if(card.querySelector(".image-mother,.image-pregnancy"))cardCategory="maternal";
+   else if(card.querySelector(".image-child"))cardCategory="child";
+   else if(card.querySelector(".image-food"))cardCategory="nutrition";
+   else if(card.querySelector(".image-water,.image-malaria,.image-health,.image-heart"))cardCategory="prevention";
+   else cardCategory="all";
+  }
+  const categoryMatch=category==="all"||cardCategory===category;
   const languageMatch=language==="all"||card.dataset.language==="all"||card.dataset.language===language;
   const match=text.includes(q)&&categoryMatch&&languageMatch;
   card.classList.toggle("hidden",!match);
