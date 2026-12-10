@@ -28,7 +28,7 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 .comment-form textarea{width:100%;min-height:110px;padding:12px;border:1px solid #d5e2ec;border-radius:10px;font:inherit;resize:vertical}
 .comment-form button{justify-self:start;background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer}
 .comment-item{padding:14px 16px;background:#f4f9fd;border:1px solid #e4edf5;border-radius:10px;margin:10px 0}
-.comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}
+.comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}.comment-author{display:block;color:#174e78;font-size:14px;margin:2px 0 6px}
 .comment-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .comment-status{font-size:13px;color:#39734e}
 .comment-reply-button{margin-top:10px;border:0;border-radius:7px;padding:7px 12px;background:#e4f2fc;color:#17699f;font-weight:700;cursor:pointer}.replying-label{font-size:13px;color:#17699f;font-weight:700}
@@ -112,7 +112,7 @@ async function load(){
  commentsSection.append(commentForm,commentStatus,commentsList); root.append(commentsSection);
  const commentClient=window.supabase.createClient(URL,KEY);
  async function refreshComments(){
-  const {data,error}=await commentClient.from("article_comments").select("id,parent_comment_id,comment_text,created_at").eq("article_id",id).eq("status","approved").order("created_at",{ascending:true});
+  const {data,error}=await commentClient.from("public_approved_article_comments").select("id,parent_comment_id,comment_text,created_at,author_name,author_profession").eq("article_id",id).order("created_at",{ascending:true});
   commentsList.replaceChildren();
   if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
   if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
@@ -127,6 +127,9 @@ async function load(){
    card.style.marginLeft=level?Math.min(level*22,66)+"px":"0";
    card.style.borderLeft=level?"3px solid #8fc5e8":"";
    card.append(node("div","comment-date",new Date(item.created_at).toLocaleString()+(level?" • Deebii":"")));
+   const publicAuthor=item.author_name||"Dubbisaa";
+   const authorLine=publicAuthor+(item.author_profession?" • "+item.author_profession:"");
+   card.append(node("strong","comment-author",authorLine));
    card.append(node("div","comment-text",item.comment_text));
    const reply=node("button","comment-reply-button","Deebii kenni");
    reply.type="button";
