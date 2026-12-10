@@ -43,6 +43,10 @@
  background:#ffffff35;
  border-radius:50%;padding:10px;
 }
+.article-filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.article-filters select{min-height:46px;padding:0 14px;border:1px solid #d8e5ef;border-radius:12px;background:#fff;color:#245577;font:inherit;max-width:100%}
+.article-filters .search-box{flex:1;min-width:220px}
+@media(max-width:700px){.article-filters{width:100%;justify-content:stretch}.article-filters select{flex:1;min-width:140px}.article-filters .search-box{min-width:100%}}
 .topic-card {cursor:pointer}
 html {scroll-behavior:smooth}
 @media(max-width:700px) {
@@ -251,11 +255,28 @@ Odeeffannoo fayyaa jireenya guyyaa guyyaa keessatti si gargaaru.
 <h2 data-i18n="articlesTitle">Barreeffamoota Fayyaa</h2>
 </div>
 
+<div class="article-filters">
 <div class="search-box">
 <span>⌕</span>
 <input id="articleSearch" type="search"
 data-i18n-placeholder="searchPlaceholder"
 placeholder="Barreeffama barbaadi...">
+</div>
+<select id="articleCategory" aria-label="Filter by category">
+<option value="all">Mataduree hunda</option>
+<option value="maternal">Fayyaa Haadhaa</option>
+<option value="child">Fayyaa Daa'immanii</option>
+<option value="prevention">Ittisa Dhukkubaa</option>
+<option value="nutrition">Nyaata Madaalawaa</option>
+<option value="mental">Fayyaa Sammuu</option>
+<option value="community">Fayyaa Hawaasaa</option>
+</select>
+<select id="articleLanguage" aria-label="Filter by article language">
+<option value="all">Afaan hunda</option>
+<option value="om">Afaan Oromoo</option>
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
 </div>
 </div>
 
