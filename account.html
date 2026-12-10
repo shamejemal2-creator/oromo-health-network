@@ -18,6 +18,11 @@ main{max-width:480px;margin:25px auto;padding:20px}
 h2{text-align:center;color:#0755a5}
 h3{color:#0755a5}
 input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font-size:15px}
+textarea,select{font-size:15px}
+#professionalArea{border-top:1px solid #e0e8f2;margin-top:20px;padding-top:8px}
+.submission-item{border:1px solid #dce7f3;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.submission-item strong{color:#0755a5}
+
 button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
 button:hover{background:#063d78}
 .secondary{background:#e8f1fc;color:#0755a5}
@@ -100,6 +105,41 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 
 <input id="profileName" data-p="yourName" placeholder="Maqaa kee">
 <button onclick="updateProfile()" data-t="updateName">Maqaa Jijjiiri</button>
+
+<hr>
+
+<section id="professionalArea">
+<h3>Hirmaannaa Ogeessota Fayyaa</h3>
+<p class="small">Ogeessi fayyaa galmee isaa guutee barreeffama fayyaa uummataaf qooduuf dhiyeessuu danda’a.</p>
+<h3>Galmee Ogeessaa</h3>
+<input id="professionalName" placeholder="Maqaa guutuu *">
+<input id="professionalProfession" placeholder="Ogummaa fayyaa *">
+<input id="professionalWorkplace" placeholder="Bakki hojii (dirqama miti)">
+<input id="professionalLicense" placeholder="Lakkoofsa hayyamaa (dirqama miti)">
+<input id="professionalProof" type="url" placeholder="Linkii ragaa hayyamaa (dirqama miti)">
+<button onclick="saveProfessionalProfile()">Galmee Ogeessaa Ergi / Haaromsi</button>
+<p id="professionalProfileStatus" class="small"></p>
+
+<hr>
+<h3>Barreeffama Fayyaa Dhiyeessi</h3>
+<input id="submissionTitle" placeholder="Mata duree barreeffamaa *">
+<input id="submissionCategory" placeholder="Gosa barreeffamaa (fkn. Fayyaa Haadholii)">
+<select id="submissionLanguage" class="language">
+ <option value="om">Afaan Oromoo</option>
+ <option value="en">English</option>
+ <option value="am">አማርኛ</option>
+</select>
+<textarea id="submissionContent" rows="9" placeholder="Barreeffama kee asitti barreessi..." style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font:15px Arial;resize:vertical"></textarea>
+<button onclick="submitHealthArticle()">Barreeffama Ergi</button>
+<p class="small">Barreeffamni kee Admin erga raggaasisee booda qofa uummataaf ni mul’ata.</p>
+<p id="articleSubmissionStatus" class="small"></p>
+
+<hr>
+<h3>Galmee fi Barreeffamoota Koo</h3>
+<div id="myProfessionalStatus" class="small"></div>
+<div id="myArticleSubmissions"></div>
+<button class="secondary" onclick="loadProfessionalArea()">Haala Galmee Haaromsi</button>
+</section>
 
 <hr>
 
@@ -318,6 +358,7 @@ async function loadAccount(){
   document.getElementById("userEmail").textContent=user.email;
   document.getElementById("profileName").value=
     user.user_metadata?.full_name||"";
+  await loadProfessionalArea();
 
   const avatarPath=user.user_metadata?.avatar_path;
   const avatarPreview=document.getElementById("avatarPreview");
@@ -418,6 +459,121 @@ async function updateProfile(){
   if(error) return showMessage(error.message);
 
   showMessage(t("nameSuccess"));
+}
+
+async function loadProfessionalArea(){
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error||!data.user) return;
+  const user=data.user;
+  const profileBox=document.getElementById("myProfessionalStatus");
+  const {data:profile,error:profileError}=await supabaseClient
+    .from("professional_profiles")
+    .select("full_name,profession,workplace,license_number,credential_proof_url,status")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(profileError){
+    profileBox.textContent="Galmee ogeessaa fe'uu hin dandeenye: "+profileError.message;
+  }else if(profile){
+    document.getElementById("professionalName").value=profile.full_name||"";
+    document.getElementById("professionalProfession").value=profile.profession||"";
+    document.getElementById("professionalWorkplace").value=profile.workplace||"";
+    document.getElementById("professionalLicense").value=profile.license_number||"";
+    document.getElementById("professionalProof").value=profile.credential_proof_url||"";
+    const statusText={pending:"Eeggataa — Admin akka ilaalu eegaa jira.",approved:"Raggaasifameera.",rejected:"Galmeen kee hin raggaasifamne. Odeeffannoo sirreessitee irra deebi'uu dandeessa."};
+    profileBox.textContent="Haala galmee: "+(statusText[profile.status]||profile.status);
+  }else{
+    profileBox.textContent="Galmeen ogeessaa amma hin dhiyaanne.";
+  }
+
+  const list=document.getElementById("myArticleSubmissions");
+  list.replaceChildren();
+  const {data:articles,error:articlesError}=await supabaseClient
+    .from("article_submissions")
+    .select("id,title,category,language,status,created_at")
+    .eq("user_id",user.id)
+    .order("created_at",{ascending:false});
+  if(articlesError){
+    const p=document.createElement("p");
+    p.textContent="Barreeffama kee fe'uu hin dandeenye: "+articlesError.message;
+    list.appendChild(p);
+    return;
+  }
+  if(!articles||articles.length===0){
+    list.textContent="Barreeffamni ati erge amma hin jiru.";
+    return;
+  }
+  articles.forEach(article=>{
+    const item=document.createElement("div");
+    item.className="submission-item";
+    const title=document.createElement("strong");
+    title.textContent=article.title||"(Mata duree hin qabu)";
+    const info=document.createElement("p");
+    info.className="small";
+    const state={pending:"Eeggataa",approved:"Raggaasifame",rejected:"Didame"};
+    info.textContent=(article.category||"")+
+      " | "+String(article.language||"").toUpperCase()+
+      " | Haala: "+(state[article.status]||article.status);
+    item.append(title,info);
+    list.appendChild(item);
+  });
+}
+
+async function saveProfessionalProfile(){
+  const {data,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!data.user) return showMessage("Maaloo jalqaba seeni.");
+  const full_name=document.getElementById("professionalName").value.trim();
+  const profession=document.getElementById("professionalProfession").value.trim();
+  if(!full_name||!profession){
+    document.getElementById("professionalProfileStatus").textContent="Maqaa guutuu fi ogummaa kee galchi.";
+    return;
+  }
+  const workplace=document.getElementById("professionalWorkplace").value.trim();
+  const license_number=document.getElementById("professionalLicense").value.trim();
+  const credential_proof_url=document.getElementById("professionalProof").value.trim();
+  if(credential_proof_url){
+    try{new URL(credential_proof_url);}catch(e){
+      document.getElementById("professionalProfileStatus").textContent="Linkiin ragaa sirrii miti.";
+      return;
+    }
+  }
+  const status=document.getElementById("professionalProfileStatus");
+  status.textContent="Galmee kee kuusaa jira...";
+  const {data:existing,error:lookupError}=await supabaseClient
+    .from("professional_profiles").select("user_id")
+    .eq("user_id",data.user.id).maybeSingle();
+  if(lookupError){status.textContent="Dogoggora: "+lookupError.message;return;}
+  const values={user_id:data.user.id,full_name,profession,
+    workplace:workplace||null,license_number:license_number||null,
+    credential_proof_url:credential_proof_url||null};
+  const result=existing
+    ? await supabaseClient.from("professional_profiles").update(values).eq("user_id",data.user.id)
+    : await supabaseClient.from("professional_profiles").insert(values);
+  if(result.error){status.textContent="Galmee kuusuu hin dandeenye: "+result.error.message;return;}
+  status.textContent="Galmeen kee ergameera. Admin akka ilaalu eegi.";
+  await loadProfessionalArea();
+}
+
+async function submitHealthArticle(){
+  const {data,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!data.user) return showMessage("Maaloo jalqaba seeni.");
+  const title=document.getElementById("submissionTitle").value.trim();
+  const category=document.getElementById("submissionCategory").value.trim();
+  const language=document.getElementById("submissionLanguage").value;
+  const content=document.getElementById("submissionContent").value.trim();
+  const status=document.getElementById("articleSubmissionStatus");
+  if(!title||!content){status.textContent="Mata duree fi barreeffama guuti.";return;}
+  if(content.length<100){status.textContent="Barreeffamni yoo xiqqaate qubee 100 qabaachuu qaba.";return;}
+  status.textContent="Barreeffama ergaa jira...";
+  const {error}=await supabaseClient.from("article_submissions").insert({
+    user_id:data.user.id,title,category:category||null,language,content
+  });
+  if(error){status.textContent="Barreeffama erguu hin dandeenye: "+error.message;return;}
+  document.getElementById("submissionTitle").value="";
+  document.getElementById("submissionCategory").value="";
+  document.getElementById("submissionContent").value="";
+  status.textContent="Barreeffamni kee ergameera. Admin erga raggaasisee booda uummataaf ni mul'ata.";
+  await loadProfessionalArea();
 }
 
 async function changePassword(){
