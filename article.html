@@ -17,7 +17,7 @@ main{max-width:900px;margin:42px auto;padding:0 20px}
 .label{display:inline-block;background:#e8f4ff;color:#126eac;border-radius:30px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.5px}
 h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px 0 12px}
 .meta{color:var(--muted);font-size:13px;margin-bottom:28px}
-.author-card{margin:0 0 28px;padding:15px 18px;background:#f1f8fd;border:1px solid #e0edf7;border-radius:12px;color:#42627b}.views{display:inline-block;margin:0 0 22px;padding:7px 12px;background:#edf7ff;border-radius:20px;color:#17699f;font-size:13px;font-weight:700}.author-name{display:block;color:#174e78;font-size:15px}.author-profession,.author-workplace{font-size:13px;color:#6e8497;margin-top:3px}.content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:#38566e}
+.author-card{margin:0 0 28px;padding:15px 18px;background:#f1f8fd;border:1px solid #e0edf7;border-radius:12px;color:#42627b}.views{display:inline-block;margin:0 0 22px;padding:7px 12px;background:#edf7ff;border-radius:20px;color:#17699f;font-size:13px;font-weight:700}.share-tools{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.share-tools button{border:0;border-radius:9px;padding:11px 16px;font-weight:700;font-size:14px;cursor:pointer}.share-primary{background:#1479bd;color:#fff}.share-secondary{background:#e8f4ff;color:#17699f}.share-status{font-size:12px;color:#39734e;align-self:center}.author-name{display:block;color:#174e78;font-size:15px}.author-profession,.author-workplace{font-size:13px;color:#6e8497;margin-top:3px}.content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;color:#38566e}
 .note{margin-top:35px;padding:16px 18px;background:#f1f8fd;border-left:4px solid #5aa6d7;border-radius:5px;color:#5d7488;font-size:13px}
 .state{text-align:center;padding:45px 20px;color:var(--muted)}footer{text-align:center;color:#8498a9;font-size:12px;padding:30px}
 @media(max-width:620px){header{align-items:flex-start;flex-direction:column}nav a{margin:0 14px 0 0}main{margin:24px auto}.content{font-size:16px}}
@@ -53,6 +53,22 @@ async function load(){
  root.append(node("div","meta",[a.category||"Health Education",a.language||"",date].filter(Boolean).join(" • ")));
  const views=node("div","views","👁 0 views");
  root.append(views);
+ const shareTools=node("div","share-tools");
+ const shareButton=node("button","share-primary","↗ Barruu kana qoodi");
+ shareButton.type="button";
+ shareButton.addEventListener("click",async()=>{
+  const shareData={title:a.title||"OROMO HEALTH",text:"OROMO HEALTH – "+(a.title||"Health article"),url:location.href};
+  if(navigator.share){try{await navigator.share(shareData);}catch(e){if(e.name!=="AbortError")console.warn("Share:",e);}}
+  else{try{await navigator.clipboard.writeText(location.href);shareStatus.textContent="Linkiin waraabbameera. Amma bakka barbaaddetti maxxansi."; }catch(e){shareStatus.textContent="Linkii kana address bar keessaa copy godhi.";}}
+ });
+ const copyButton=node("button","share-secondary","⧉ Linkii copy godhi");
+ copyButton.type="button";
+ const shareStatus=node("span","share-status","");
+ copyButton.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText(location.href);shareStatus.textContent="Linkiin waraabbameera!";}
+  catch(e){shareStatus.textContent="Linkii address bar keessaa copy godhi."}
+ });
+ shareTools.append(shareButton,copyButton,shareStatus);root.append(shareTools);
  try{
   const countResponse=await fetch(URL+"/rest/v1/rpc/increment_article_view",{method:"POST",headers:{apikey:KEY,Authorization:"Bearer "+KEY,"Content-Type":"application/json"},body:JSON.stringify({p_article_id:id})});
   if(!countResponse.ok)throw new Error("View counter unavailable");
