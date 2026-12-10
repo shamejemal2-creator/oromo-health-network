@@ -132,7 +132,8 @@ async function load(){
    reply.type="button";
    reply.addEventListener("click",()=>{
     parentCommentId=item.id;
-    replyingLabel.textContent="Deebii comment kanaaf barreessaa jirta.";
+    const excerpt=String(item.comment_text||"").trim().slice(0,120);
+    replyingLabel.textContent="Deebii yaada kanaaf barreessaa jirta: “"+excerpt+(String(item.comment_text||"").length>120?"…":"")+"”";
     cancelReply.hidden=false;
     commentSubmit.textContent="Deebii ergi";
     commentInput.focus();
