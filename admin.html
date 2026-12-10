@@ -139,8 +139,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <div class="stat">Yaada hunda<strong id="commentCount">0</strong></div>
    <div class="stat">Eeggataa<strong id="commentPending">0</strong></div>
    <div class="stat">Raggaasifame<strong id="commentApproved">0</strong></div>
+   <div class="stat">Didame<strong id="commentRejected">0</strong></div>
   </div>
-  <div class="actions"><button id="refreshComments" class="secondary">Yaada haaromsi</button></div>
+  <div class="tools">
+   <select id="commentFilter" aria-label="Haala yaadaa">
+    <option value="all">Yaada hunda</option>
+    <option value="pending">Eeggataa qofa</option>
+    <option value="approved">Raggaasifame qofa</option>
+    <option value="rejected">Didame qofa</option>
+   </select>
+   <button id="refreshComments" class="secondary">Yaada haaromsi</button>
+  </div>
   <p id="commentStatus" role="status"></p>
   <div id="comments"></div>
  </div>
@@ -476,7 +485,25 @@ function makeReviewCard({title,meta,body,table,id,status,extraLinks=[]}){
   a.textContent=link.label;
   actions.appendChild(a);
  });
- if(status!=="approved"){
+ if(table==="article_comments"){
+  if(status!=="approved"){
+   const approve=document.createElement("button");
+   approve.textContent="Raggaasisi";
+   approve.dataset.reviewTable=table;
+   approve.dataset.reviewId=id;
+   approve.dataset.reviewStatus="approved";
+   actions.appendChild(approve);
+  }
+  if(status!=="rejected"){
+   const reject=document.createElement("button");
+   reject.textContent="Didi";
+   reject.className="secondary";
+   reject.dataset.reviewTable=table;
+   reject.dataset.reviewId=id;
+   reject.dataset.reviewStatus="rejected";
+   actions.appendChild(reject);
+  }
+ }else if(status!=="approved"){
   const approve=document.createElement("button");
   approve.textContent="Raggaasisi";
   approve.dataset.reviewTable=table;
@@ -561,9 +588,13 @@ async function loadComments(){
  document.getElementById("commentCount").textContent=commentRows.length;
  document.getElementById("commentPending").textContent=commentRows.filter(x=>x.status==="pending").length;
  document.getElementById("commentApproved").textContent=commentRows.filter(x=>x.status==="approved").length;
+ document.getElementById("commentRejected").textContent=commentRows.filter(x=>x.status==="rejected").length;
+ const selectedStatus=document.getElementById("commentFilter").value;
+ const visibleComments=selectedStatus==="all"?commentRows:commentRows.filter(x=>x.status===selectedStatus);
  const box=document.getElementById("comments");box.replaceChildren();
  if(!commentRows.length){box.textContent="Yaadni dubbistootaa hin jiru.";status.textContent="";return;}
- commentRows.forEach(item=>{
+ if(!visibleComments.length){box.textContent="Haala kanaan yaadni hin jiru.";status.textContent="";return;}
+ visibleComments.forEach(item=>{
   const profile=profileMap.get(item.user_id);
   const article=articleMap.get(item.article_id);
   const parent=item.parent_comment_id?commentMap.get(item.parent_comment_id):null;
@@ -586,7 +617,7 @@ async function loadComments(){
    status:item.status
   }));
  });
- status.textContent=commentRows.length+" yaada argame.";
+ status.textContent=visibleComments.length+" / "+commentRows.length+" yaada mul'ataa jiru.";
 }
 async function loadReviewData(){
  await Promise.all([loadProfessionals(),loadArticles(),loadComments()]);
@@ -620,6 +651,7 @@ document.addEventListener("click",async event=>{
 document.getElementById("refreshProfessionals").addEventListener("click",loadProfessionals);
 document.getElementById("refreshArticles").addEventListener("click",loadArticles);
 document.getElementById("refreshComments").addEventListener("click",loadComments);
+document.getElementById("commentFilter").addEventListener("change",loadComments);
 
 document.getElementById("refresh").addEventListener("click",loadMessages);
 document.getElementById("search").addEventListener("input",renderMessages);
