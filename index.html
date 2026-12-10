@@ -36,6 +36,9 @@
 .image-pregnancy {
  background-image:linear-gradient(#123b4c22,#123b4c44),url('https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=900');
 }
+.image-child {
+ background-image:linear-gradient(#123b4c22,#123b4c44),url('https://images.unsplash.com/photo-1516624300663-3f6c4c1b1b8b?w=900');
+}
 .article-image>span {
  background:#ffffff35;
  border-radius:50%;padding:10px;
@@ -311,6 +314,15 @@ Nyaata garee garaagaraa irraa filachuun qaamaaf soorata barbaachisaa kenna.
 <a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a>
 </div>
 </article>
+
+<article class="article-card" data-search="fayyaa daa'immanii child health newborn infant vaccination immunization growth">
+<div class="article-image image-child"><span>♡</span><small>Fayyaa Daa'immanii</small></div>
+<div class="article-content">
+<span class="read-time" data-i18n="education">BARNOOTA FAYYAA</span>
+<h3 id="article5Title">Fayyaa Daa'immanii</h3>
+<p id="article5Desc">Nyaata gaarii, talaallii, qulqullinaafi hordoffiin guddinaa fayyaa daa'imaa eeguuf barbaachisu.</p>
+<a href="#contact" class="read-link" data-i18n="learnMore">Dabalata dubbisi →</a>
+</div></article>
 
 </div>
 
@@ -595,6 +607,16 @@ const articles = {
    ],
    note:"Barreeffamni kun barnootaaf qofa. Haala ulfaa dhuunfaa kee irratti gorsa ogeessa fayyaa hordofi; mallattoo balaa keessatti hin turin.",
    image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  ,
+  {title:"Fayyaa Daa'immanii",
+   intro:"Daa'imni fayya qabeessa ta'ee akka guddatuuf nyaata madaalawaa, talaallii, qulqullinaafi hordoffii guddinaa barbaada.",
+   sections:[
+    ["Nyaataafi harma hoosisuu",["Ji'oota jalqabaa ja'a keessatti harma haadhaa qofa kennuun ni gorfama.","Ji'a ja'a booda nyaata dabalataa umurii daa'imaaf mijatu jalqabi; harma hoosisuu itti fufi.","Nyaata qulqulluu, haaraa fi garee garaagaraa irraa qophaa'e kenni."]],
+    ["Talaallii fi hordoffii guddinaa",["Talaallii daa'imaa akka sagantaa biyyaalessaatti hordofi.","Ulfaatinaafi guddina daa'imaa yeroo yeroon dhaabbata fayyaa keessatti madaalchiisi.","Yoo talaallii tokko darbe, ogeessa fayyaa gaafadhu."]],
+    ["Qulqullinaafi mallattoolee balaa",["Harka saamunaan dhiqadhu; meeshaalee nyaataa fi naannoo daa'imaa qulqulleessi.","Daa'imni nyaata fudhachuu dadhabuu, hafuura baafachuu rakkachuu, kufuu ykn ho'a qaamaa cimaa qabaachuu yoo mul'ate hatattamaan tajaajila fayyaa barbaadi.","Daa'imni ji'a sadii gadi ta'e ho'a qaamaa 38°C ykn isaa ol yoo qabaate hatattamaan gara dhaabbata fayyaa deemi."]]
+   ],
+   note:"Barreeffamni kun odeeffannoo waliigalaa qofa. Talaallii, nyaata daa'imaa fi yaala irratti gorsa ogeessa fayyaa hordofi.",
+   image:"https://images.unsplash.com/photo-1516624300663-3f6c4c1b1b8b?w=1000"}
   } ],
  en: [
   {
@@ -695,6 +717,16 @@ const articles = {
    ],
    note:"This article is for education only. Follow advice from your antenatal care provider, and do not delay care if warning signs occur.",
    image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  ,
+  {title:"Child Health",
+   intro:"Healthy growth depends on good nutrition, immunization, hygiene, responsive care and regular growth monitoring.",
+   sections:[
+    ["Nutrition and breastfeeding",["Exclusive breastfeeding is recommended for the first six months of life.","At six months, begin safe, age-appropriate complementary foods while continuing breastfeeding.","Offer clean, freshly prepared foods from a variety of food groups."]],
+    ["Immunization and growth monitoring",["Follow the national childhood immunization schedule.","Have your child's growth and weight checked regularly at a health facility.","If a vaccine visit is missed, ask a health professional how to catch up."]],
+    ["Hygiene and warning signs",["Wash hands with soap and keep feeding utensils and the child's surroundings clean.","Seek urgent care if a child cannot feed, has difficulty breathing, becomes unusually unresponsive or has a high fever.","A baby younger than three months with a temperature of 38°C or higher needs urgent medical assessment."]]
+   ],
+   note:"This article provides general education only. Follow qualified health workers' advice on immunization, feeding and treatment.",
+   image:"https://images.unsplash.com/photo-1516624300663-3f6c4c1b1b8b?w=1000"}
   } ],
  am: [
   {
@@ -795,6 +827,16 @@ const articles = {
    ],
    note:"ይህ ጽሑፍ ለትምህርት ብቻ ነው። የቅድመ ወሊድ ክትትል ባለሙያዎን ምክር ይከተሉ፤ የአደጋ ምልክቶች ሲኖሩ አይዘግዩ።",
    image:"https://images.unsplash.com/photo-1559757175-0eb30cd8c063?w=1000"
+  ,
+  {title:"የሕፃናት ጤና",
+   intro:"የሕፃናት ጤናማ እድገት ጥሩ አመጋገብ፣ ክትባት፣ ንጽህናና መደበኛ የእድገት ክትትል ይፈልጋል።",
+   sections:[
+    ["አመጋገብና ጡት ማጥባት",["በመጀመሪያዎቹ ስድስት ወራት የእናት ጡት ወተት ብቻ መስጠት ይመከራል።","ከስድስት ወር በኋላ ለዕድሜው ተስማሚ የተጨማሪ ምግብ ይጀምሩ፤ ጡት ማጥባትንም ይቀጥሉ።","ንጹህ፣ ትኩስና ከተለያዩ የምግብ ቡድኖች የተዘጋጀ ምግብ ይስጡ።"]],
+    ["ክትባትና የእድገት ክትትል",["በብሔራዊ የሕፃናት ክትባት መርሃ ግብር መሠረት ክትባቶችን ያስከትቡ።","የሕፃኑን ክብደትና እድገት በጤና ተቋም በመደበኛነት ያስመዝኑ።","የክትባት ቀጠሮ ካመለጠ የጤና ባለሙያን ያማክሩ።"]],
+    ["ንጽህናና የአደጋ ምልክቶች",["እጅን በሳሙና ይታጠቡ፤ የምግብ መስጫ ዕቃዎችንና የሕፃኑን አካባቢ ንጹህ ያድርጉ።","ሕፃኑ መመገብ ካልቻለ፣ መተንፈስ ከተቸገረ፣ ምላሽ መስጠት ከቀነሰ ወይም ከፍተኛ ትኩሳት ካለው አስቸኳይ ሕክምና ያግኙ።","ከሦስት ወር በታች ያለ ሕፃን 38°C ወይም ከዚያ በላይ ትኩሳት ካለው ወዲያውኑ ምርመራ ያስፈልገዋል።"]]
+   ],
+   note:"ይህ ጽሑፍ አጠቃላይ የጤና ትምህርት ብቻ ነው። ስለ ክትባት፣ አመጋገብና ሕክምና የጤና ባለሙያዎችን ምክር ይከተሉ።",
+   image:"https://images.unsplash.com/photo-1516624300663-3f6c4c1b1b8b?w=1000"}
   } ]
 };
 
@@ -902,10 +944,25 @@ function updateFourthCard(){
  if(title)title.textContent=t[0];
  if(desc)desc.textContent=t[1];
 }
+const fifthCardText={
+ om:["Fayyaa Daa'immanii","Nyaata gaarii, talaallii, qulqullinaafi hordoffiin guddinaa fayyaa daa'imaa eeguuf barbaachisu."],
+ en:["Child Health","Good nutrition, immunization, hygiene and growth monitoring help protect children's health."],
+ am:["የሕፃናት ጤና","ጥሩ አመጋገብ፣ ክትባት፣ ንጽህናና የእድገት ክትትል የሕፃናትን ጤና ይጠብቃሉ።"]
+};
+function updateFifthCard(){
+ const selected=lang && fifthCardText[lang.value] ? lang.value : "om";
+ const t=fifthCardText[selected];
+ const title=document.getElementById("article5Title");
+ const desc=document.getElementById("article5Desc");
+ if(title)title.textContent=t[0];
+ if(desc)desc.textContent=t[1];
+}
 updateFourthCard();
+updateFifthCard();
 if(lang){
  lang.addEventListener("change",()=>{
   updateFourthCard();
+  updateFifthCard();
   if(reader.classList.contains("open"))showArticle(active);
  });
 }
