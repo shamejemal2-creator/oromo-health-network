@@ -25,6 +25,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .stat{background:#eaf5fc;padding:18px;border-radius:11px;text-align:center;color:#345}
 .stat strong{display:block;font-size:28px;color:#0879bd;margin-top:7px}
 .tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:18px 0}
+.comment-tools{grid-template-columns:2fr 1fr auto}
 .message{border:1px solid #dce5ec;border-radius:11px;padding:18px;margin:14px 0;background:white;overflow-wrap:anywhere}
 .message.unread{border-left:5px solid #0879bd;background:#f7fbff}
 .message.read{border-left:5px solid #91a6b5}
@@ -46,6 +47,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .panel{padding:16px}
  .stats{grid-template-columns:1fr}
  .tools{grid-template-columns:1fr}
+ .comment-tools{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -141,7 +143,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <div class="stat">Raggaasifame<strong id="commentApproved">0</strong></div>
    <div class="stat">Didame<strong id="commentRejected">0</strong></div>
   </div>
-  <div class="tools">
+  <div class="tools comment-tools">
+   <input id="commentSearch" type="search" placeholder="Yaada, maqaa ykn barruu barbaadi..." aria-label="Yaada barbaadi">
    <select id="commentFilter" aria-label="Haala yaadaa">
     <option value="all">Yaada hunda</option>
     <option value="pending">Eeggataa qofa</option>
@@ -608,14 +611,16 @@ async function loadComments(){
    item.created_at?new Date(item.created_at).toLocaleString():""
   ].filter(Boolean).join(" | ");
   const parentText=parent?"Deebii kennamuuf yaada: "+parent.comment_text+"\n\n":"";
-  box.appendChild(makeReviewCard({
+  const reviewCard=makeReviewCard({
    title:item.parent_comment_id?"Deebii dubbisaa":"Yaada dubbisaa",
    meta,
    body:parentText+item.comment_text,
    table:"article_comments",
    id:item.id,
    status:item.status
-  }));
+  });
+  reviewCard.dataset.search=[author,article?.title||"",item.comment_text||"",parentText].join(" ").toLowerCase();
+  box.appendChild(reviewCard);
  });
  status.textContent=visibleComments.length+" / "+commentRows.length+" yaada mul'ataa jiru.";
 }
@@ -652,6 +657,12 @@ document.getElementById("refreshProfessionals").addEventListener("click",loadPro
 document.getElementById("refreshArticles").addEventListener("click",loadArticles);
 document.getElementById("refreshComments").addEventListener("click",loadComments);
 document.getElementById("commentFilter").addEventListener("change",loadComments);
+document.getElementById("commentSearch").addEventListener("input",()=>{
+ const term=document.getElementById("commentSearch").value.toLowerCase().trim();
+ document.querySelectorAll("#comments .message").forEach(card=>{
+  card.classList.toggle("hidden",!card.dataset.search.includes(term));
+ });
+});
 
 document.getElementById("refresh").addEventListener("click",loadMessages);
 document.getElementById("search").addEventListener("input",renderMessages);
