@@ -27,6 +27,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .tools{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin:18px 0}
 .comment-tools{grid-template-columns:2fr 1fr auto}
 .message{border:1px solid #dce5ec;border-radius:11px;padding:18px;margin:14px 0;background:white;overflow-wrap:anywhere}
+.comment-review{transition:margin .15s ease}.comment-review.reply-level-1{margin-left:18px;border-left:4px solid #8fc5e8}.comment-review.reply-level-2{margin-left:36px;border-left:4px solid #6eacd3}.comment-review.reply-level-3{margin-left:54px;border-left:4px solid #438fbe}
+@media(max-width:650px){.comment-review.reply-level-1{margin-left:8px}.comment-review.reply-level-2{margin-left:16px}.comment-review.reply-level-3{margin-left:24px}}
 .message.unread{border-left:5px solid #0879bd;background:#f7fbff}
 .message.read{border-left:5px solid #91a6b5}
 .message h3{margin:9px 0}
@@ -595,10 +597,23 @@ async function loadComments(){
  document.getElementById("commentRejected").textContent=commentRows.filter(x=>x.status==="rejected").length;
  const selectedStatus=document.getElementById("commentFilter").value;
  const visibleComments=selectedStatus==="all"?commentRows:commentRows.filter(x=>x.status===selectedStatus);
+ function getCommentDepth(item){
+  let depth=0;
+  let parentId=item.parent_comment_id;
+  const seen=new Set([item.id]);
+  while(parentId&&commentMap.has(parentId)&&depth<20){
+   if(seen.has(parentId))break;
+   seen.add(parentId);
+   depth++;
+   parentId=commentMap.get(parentId).parent_comment_id;
+  }
+  return Math.min(depth,3);
+ }
  const box=document.getElementById("comments");box.replaceChildren();
  if(!commentRows.length){box.textContent="Yaadni dubbistootaa hin jiru.";status.textContent="";return;}
  if(!visibleComments.length){box.textContent="Haala kanaan yaadni hin jiru.";status.textContent="";return;}
  visibleComments.forEach(item=>{
+  const depth=getCommentDepth(item);
   const profile=profileMap.get(item.user_id);
   const article=articleMap.get(item.article_id);
   const parent=item.parent_comment_id?commentMap.get(item.parent_comment_id):null;
@@ -609,6 +624,7 @@ async function loadComments(){
    "Barreessaa: "+author,
    "Barruu: "+(article?.title||"Barruu hin argamne"),
    item.parent_comment_id?"Deebii comment ID: "+String(item.parent_comment_id).slice(0,8):"Comment jalqabaa",
+   depth?"Sadarkaa deebii: "+depth:"",
    item.created_at?new Date(item.created_at).toLocaleString():""
   ].filter(Boolean).join(" | ");
   const parentText=parent?"Deebii kennamuuf yaada: "+parent.comment_text+"\n\n":"";
@@ -620,6 +636,7 @@ async function loadComments(){
    id:item.id,
    status:item.status
   });
+  reviewCard.classList.add("comment-review","reply-level-"+depth);
   reviewCard.dataset.search=[author,article?.title||"",item.comment_text||"",parentText].join(" ").toLowerCase();
   box.appendChild(reviewCard);
  });
