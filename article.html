@@ -27,7 +27,7 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 .comment-form{display:grid;gap:10px;margin:16px 0 24px}
 .comment-form textarea{width:100%;min-height:110px;padding:12px;border:1px solid #d5e2ec;border-radius:10px;font:inherit;resize:vertical}
 .comment-form button{justify-self:start;background:var(--blue);color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:700;cursor:pointer}
-.comment-item{padding:14px 16px;background:#f4f9fd;border:1px solid #e4edf5;border-radius:10px;margin:10px 0}
+.comment-item{padding:14px 16px;background:#f4f9fd;border:1px solid #e4edf5;border-radius:10px;margin:10px 0;min-width:0}.comment-item.comment-reply{background:#fff;border-color:#cfe3f2;box-shadow:0 3px 12px #214e7008}.comment-item.comment-reply>.comment-date{color:#176fa9;font-weight:700}.comment-item.comment-reply>.comment-reply-button{background:#edf6fc}@media(max-width:620px){.comment-item{padding:12px}.comment-item.comment-reply{padding:11px}}
 .comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}.comment-author{display:block;color:#174e78;font-size:14px;margin:2px 0 6px}
 .comment-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .comment-status{font-size:13px;color:#39734e}.comment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}.comment-count{font-size:13px;color:var(--muted);font-weight:700}.comment-refresh{border:0;border-radius:8px;padding:8px 12px;background:#e8f4ff;color:#17699f;font-weight:700;cursor:pointer}
@@ -128,9 +128,11 @@ async function load(){
    children.get(key).push(item);
   });
   function renderThread(item,level){
-   const card=node("div","comment-item");
-   card.style.marginLeft=level?Math.min(level*22,66)+"px":"0";
-   card.style.borderLeft=level?"3px solid #8fc5e8":"";
+   const card=node("div",level?"comment-item comment-reply":"comment-item");
+   card.style.marginLeft=level?Math.min(level*18,54)+"px":"0";
+   card.style.borderLeft=level?"4px solid #8fc5e8":"";
+   card.style.position="relative";
+   card.setAttribute("aria-label",level?"Deebii yaada duraa":"Yaada jalqabaa");
    card.append(node("div","comment-date",new Date(item.created_at).toLocaleString()+(level?" • Deebii":"")));
    const publicAuthor=item.author_name||"Dubbisaa";
    const authorLine=publicAuthor+(item.author_profession?" • "+item.author_profession:"");
