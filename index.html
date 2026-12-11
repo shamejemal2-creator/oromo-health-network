@@ -1634,5 +1634,59 @@ if(lang){
 })();
 </script>
 
+
+<!-- Article search and filters -->
+<script>
+(function(){
+  const grid=document.getElementById("articleGrid");
+  const search=document.getElementById("articleSearch");
+  const category=document.getElementById("articleCategory");
+  const language=document.getElementById("articleLanguage");
+  const noResults=document.getElementById("noResults");
+  const popular=document.getElementById("popularArticlesSection");
+  if(!grid||!search||!category||!language)return;
+
+  function categoryOf(card){
+    if(card.dataset.category)return card.dataset.category;
+    const words=((card.dataset.search||"")+" "+(card.textContent||"")).toLowerCase();
+    if(/maternal|pregnan|haadh|ulfaa|antenatal|harma hoosis/.test(words))return "maternal";
+    if(/child|daa.?im|vaccin|talaall|newborn|infant/.test(words))return "child";
+    if(/nutrition|nyaata|food|soorata/.test(words))return "nutrition";
+    if(/mental|sammuu|stress|depression/.test(words))return "mental";
+    if(/community|hawaasa|maatii/.test(words))return "community";
+    if(/prevent|disease|ittisa|dhukkub|malaria|busaa|hand washing|qulqullina|blood pressure|diabetes|onnee|stroke/.test(words))return "prevention";
+    return "all";
+  }
+
+  function applyFilters(){
+    const query=search.value.trim().toLocaleLowerCase();
+    const selectedCategory=category.value;
+    const selectedLanguage=language.value;
+    const cards=Array.from(grid.querySelectorAll(".article-card"));
+    let visible=0;
+    cards.forEach(card=>{
+      const searchable=((card.dataset.search||"")+" "+(card.textContent||"")).toLocaleLowerCase();
+      const matchesText=!query||searchable.includes(query);
+      const matchesCategory=selectedCategory==="all"||categoryOf(card)===selectedCategory;
+      const cardLanguage=card.dataset.language||"om";
+      const matchesLanguage=selectedLanguage==="all"||cardLanguage===selectedLanguage;
+      const show=matchesText&&matchesCategory&&matchesLanguage;
+      card.hidden=!show;
+      if(show)visible++;
+    });
+    if(noResults)noResults.hidden=visible!==0;
+    const filtering=Boolean(query)||selectedCategory!=="all"||selectedLanguage!=="all";
+    if(popular)popular.hidden=filtering||!popular.querySelector(".article-card");
+  }
+
+  search.addEventListener("input",applyFilters);
+  category.addEventListener("change",applyFilters);
+  language.addEventListener("change",applyFilters);
+  const observer=new MutationObserver(applyFilters);
+  observer.observe(grid,{childList:true});
+  applyFilters();
+})();
+</script>
+
 </body>
 </html>
