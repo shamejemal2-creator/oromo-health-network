@@ -170,7 +170,8 @@ const OHN_ADMIN_EMAIL = "shamejemal2@gmail.com";
 
 async function verifyAdminSession(){
  const {data,error}=await client.auth.getUser();
- if(error || !data.user || (data.user.email||"").toLowerCase()!==OHN_ADMIN_EMAIL){
+ const signedInEmail=String(data?.user?.email||"").trim().toLowerCase();
+ if(error || !data.user || signedInEmail!==OHN_ADMIN_EMAIL){
   await client.auth.signOut();
   document.getElementById("dashboard").classList.add("hidden");
   document.getElementById("login").classList.remove("hidden");
