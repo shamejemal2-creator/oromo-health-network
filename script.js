@@ -33,13 +33,18 @@ communityTitle:"የጤና ማህበረሰብ",ctaTitle:"የጤና እውቀት�
 getInTouch:"ያግኙን",contactTitle:"አስተያየትዎን ያጋሩን።",contactText:"ለጥያቄ፣ ለአስተያየት ወይም ለትብብር ያግኙን።",emailUs:"ኢሜይል",emailNote:"ይህ ጊዜያዊ ኢሜይል ነው። ከማተምዎ በፊት በእውነተኛ ኢሜይልዎ ይቀይሩት።",yourName:"ስምዎ",yourEmail:"ኢሜይልዎ",yourMessage:"መልዕክትዎ",sendMessage:"መልዕክት ያዘጋጁ →",footerText:"ጤናዎን ይጠብቁ። እውቀትዎን ያሳድጉ።",privacy:"ግላዊነት",rights:"መብቶች በሙሉ የተጠበቁ ናቸው።",footerDisclaimer:"የጤና ትምህርት ምንጭ ነው፤ የባለሙያ እንክብካቤን አይተካም።",formSuccess:"እናመሰግናለን! በኢሜይል መተግበሪያዎ መልዕክት ይዘጋጃል።"
 }};
 function setLanguage(lang){
- const dict=translations[lang]||translations.om;
- document.documentElement.lang=lang;
+ const selected=translations[lang]?lang:"om";
+ const dict=translations[selected];
+ try{localStorage.setItem("oh_language",selected);}catch(error){}
+ document.documentElement.lang=selected;
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.innerHTML=dict[key]});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(dict[key])el.placeholder=dict[key]});
- document.getElementById("languageSelect").value=lang;
+ document.getElementById("languageSelect").value=selected;
 }
 document.getElementById("languageSelect").addEventListener("change",e=>setLanguage(e.target.value));
+let savedLanguage="om";
+try{savedLanguage=localStorage.getItem("oh_language")||"om";}catch(error){}
+setLanguage(savedLanguage);
 const menu=document.getElementById("mainNav"),toggle=document.getElementById("menuToggle");
 toggle.addEventListener("click",()=>{const open=menu.classList.toggle("open");toggle.setAttribute("aria-expanded",open?"true":"false")});
 menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.classList.remove("open");toggle.setAttribute("aria-expanded","false")}));
