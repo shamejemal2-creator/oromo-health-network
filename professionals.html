@@ -76,7 +76,10 @@ const copy={
  en:{home:"Home",articles:"Articles",directory:"Health Professionals",account:"Account",eyebrow:"HEALTH PROFESSIONAL NETWORK",title:"Health Professionals",intro:"Find healthcare professionals whose OROMO HEALTH profiles have been reviewed and approved by the administrator.",search:"Search by name, profession or workplace...",loading:"Loading health professionals...",empty:"There are no approved professionals yet.",noMatch:"No professionals match your search.",count:"approved professionals",work:"Workplace",approved:"Approved by OROMO HEALTH",note:"Only profiles reviewed and approved by the OROMO HEALTH administrator appear here. This approval is an OROMO HEALTH review, not government licensure verification. This directory does not replace personal medical advice.",error:"The directory could not load right now. Please try again later."},
  am:{home:"መነሻ",articles:"ጽሑፎች",directory:"የጤና ባለሙያዎች",account:"መለያ",eyebrow:"የጤና ባለሙያዎች ኔትወርክ",title:"የጤና ባለሙያዎች",intro:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ የጤና ባለሙያዎችን ያግኙ።",search:"በስም፣ በሙያ ወይም በሥራ ቦታ ይፈልጉ...",loading:"የጤና ባለሙያዎችን በመጫን ላይ...",empty:"እስካሁን የጸደቀ ባለሙያ የለም።",noMatch:"ከፍለጋዎ ጋር የሚዛመድ ባለሙያ አልተገኘም።",count:"የጸደቁ ባለሙያዎች",work:"የሥራ ቦታ",approved:"በOROMO HEALTH የጸደቀ",note:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ መገለጫዎች ብቻ እዚህ ይታያሉ። ይህ ማረጋገጫ የOROMO HEALTH ግምገማ ነው፤ የመንግሥት የሙያ ፈቃድ ማረጋገጫን አይተካም። ይህ መረጃ የግል የሕክምና ምክርን አይተካም።",error:"የባለሙያዎች ዝርዝር አሁን መጫን አልቻለም። እባክዎ ቆይተው ይሞክሩ።"}
 };
-let language="om", allProfessionals=[];
+let language="om";
+try{language=localStorage.getItem("oh_language")||"om";}catch(error){}
+if(!copy[language])language="om";
+let allProfessionals=[];
 const grid=document.getElementById("professionalGrid"), search=document.getElementById("professionalSearch"), count=document.getElementById("directoryCount");
 function tr(key){return copy[language][key]||copy.om[key]||key}
 function applyLanguage(){
@@ -114,7 +117,7 @@ async function loadProfessionals(){
  }
 }
 search.addEventListener("input",render);
-document.getElementById("languageSelect").addEventListener("change",e=>{language=e.target.value;applyLanguage()});
+document.getElementById("languageSelect").addEventListener("change",e=>{language=copy[e.target.value]?e.target.value:"om";try{localStorage.setItem("oh_language",language);}catch(error){}applyLanguage()});
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("menuToggle").addEventListener("click",()=>{const nav=document.getElementById("mainNav");const opened=nav.classList.toggle("open");document.getElementById("menuToggle").setAttribute("aria-expanded",String(opened));});
 applyLanguage();loadProfessionals();
