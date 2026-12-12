@@ -1,6 +1,6 @@
 const translations = {
 om:{
-navHome:"Mana",navTopics:"Matadureewwan",navArticles:"Barreeffamoota",navAbout:"Waa'ee Keenya",navContact:"Nu Qunnamaa",
+navHome:"Mana",navTopics:"Matadureewwan",navArticles:"Barreeffamoota",navProfessionals:"Ogeessota Fayyaa",navAccount:"Account Koo",navAbout:"Waa'ee Keenya",navContact:"Nu Qunnamaa",
 eyebrow:"ODEEFFANNOO FAYYAA AMANAMAA",heroTitle:"Fayyaa kee eegi,<br><em>jireenya kee fooyyessi.</em>",heroText:"Odeeffannoo fayyaa salphaa, barnoota fayyaa fi gorsa ittisa dhukkubaa hawaasaaf.",
 readArticles:"Barreeffamoota dubbisi",exploreTopics:"Matadureewwan ilaali",trust:"Barnoota fayyaa • Afaan sadii • Hawaasaaf",healthFirst:"Fayyaa dursi",healthyLife:"Jireenya fayya qabeessa",careTogether:"Waloon haa kunuunsinu",communityHealth:"Fayyaa hawaasaa",
 stat1:"Fayyaa Haadhaa",stat1sub:"Kunuunsa haadhaa",stat2:"Fayyaa Daa'immanii",stat2sub:"Guddina daa'immanii",stat3:"Ittisa Dhukkubaa",stat3sub:"Beekumsa ittisaa",stat4:"Nyaata Madaalawaa",stat4sub:"Nyaata fayya qabeessa",
@@ -11,7 +11,7 @@ communityTitle:"HAWAASA FAYYAA",ctaTitle:"Beekumsa fayyaa waliin haa babal'isnu.
 getInTouch:"NU QUNNAMAA",contactTitle:"Yaada kee nuuf qoodi.",contactText:"Gaaffii, yaada fooyya'iinsaa ykn hojii waliin hojjechuu yoo barbaadde nu qunnami.",emailUs:"Email",emailNote:"Email fakkeenyaati. Dura email kee isa sirrii itti jijjiiri.",yourName:"Maqaa kee",yourEmail:"Email kee",yourMessage:"Ergaa kee",sendMessage:"Ergaa qopheessi →",footerText:"Fayyaa kee eegi. Beekumsa kee guddisi.",privacy:"Iccitii",rights:"Mirgi hundi eegamaadha.",footerDisclaimer:"Madda barnoota fayyaa; bakka ogeessa fayyaa hin bu'u.",formSuccess:"Galatoomi! App email kee keessatti ergaa haaraa qopheessi."
 },
 en:{
-navHome:"Home",navTopics:"Topics",navArticles:"Articles",navAbout:"About Us",navContact:"Contact",
+navHome:"Home",navTopics:"Topics",navArticles:"Articles",navProfessionals:"Health Professionals",navAccount:"My Account",navAbout:"About Us",navContact:"Contact",
 eyebrow:"TRUSTED HEALTH INFORMATION",heroTitle:"Protect your health,<br><em>improve your life.</em>",heroText:"Simple health information, health education and disease-prevention guidance for everyone.",
 readArticles:"Read articles",exploreTopics:"Explore topics",trust:"Health education • Three languages • For everyone",healthFirst:"Put health first",healthyLife:"A healthier life",careTogether:"Let's care together",communityHealth:"Community health",
 stat1:"Maternal Health",stat1sub:"Care for mothers",stat2:"Child Health",stat2sub:"Child development",stat3:"Disease Prevention",stat3sub:"Prevention knowledge",stat4:"Nutrition",stat4sub:"Healthy food choices",
@@ -22,7 +22,7 @@ communityTitle:"HEALTH COMMUNITY",ctaTitle:"Let's share health knowledge togethe
 getInTouch:"GET IN TOUCH",contactTitle:"We would like to hear from you.",contactText:"Contact us with questions, feedback or partnership enquiries.",emailUs:"Email",emailNote:"This is a placeholder email. Replace it with your real contact email before publishing.",yourName:"Your name",yourEmail:"Your email",yourMessage:"Your message",sendMessage:"Prepare message →",footerText:"Protect your health. Grow your knowledge.",privacy:"Privacy",rights:"All rights reserved.",footerDisclaimer:"Health education resource; not a substitute for professional care.",formSuccess:"Thank you! Your email app will open with a prepared message."
 },
 am:{
-navHome:"መነሻ",navTopics:"ርዕሶች",navArticles:"ጽሑፎች",navAbout:"ስለ እኛ",navContact:"ያግኙን",
+navHome:"መነሻ",navTopics:"ርዕሶች",navArticles:"ጽሑፎች",navProfessionals:"የጤና ባለሙያዎች",navAccount:"የእኔ መለያ",navAbout:"ስለ እኛ",navContact:"ያግኙን",
 eyebrow:"አስተማማኝ የጤና መረጃ",heroTitle:"ጤናዎን ይጠብቁ፣<br><em>ሕይወትዎን ያሻሽሉ።</em>",heroText:"ለሁሉም ሰው ቀላል የጤና መረጃ፣ ትምህርት እና የበሽታ መከላከያ መመሪያ።",
 readArticles:"ጽሑፎችን ያንብቡ",exploreTopics:"ርዕሶችን ይመልከቱ",trust:"የጤና ትምህርት • ሶስት ቋንቋዎች • ለሁሉም",healthFirst:"ጤናን ቅድሚያ ይስጡ",healthyLife:"ጤናማ ሕይወት",careTogether:"በጋራ እንንከባከብ",communityHealth:"የማህበረሰብ ጤና",
 stat1:"የእናቶች ጤና",stat1sub:"የእናቶች እንክብካቤ",stat2:"የሕፃናት ጤና",stat2sub:"የሕፃናት እድገት",stat3:"በሽታ መከላከል",stat3sub:"የመከላከያ እውቀት",stat4:"የተመጣጠነ ምግብ",stat4sub:"ጤናማ ምግብ",
