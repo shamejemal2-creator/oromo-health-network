@@ -718,14 +718,17 @@ async function loadVideoAnalytics(){
  videoViewEvents.forEach(e=>{const d=new Date(e.viewed_at);if(!Number.isNaN(d.getTime())){const key=new Date(d.getFullYear(),d.getMonth(),d.getDate()).toLocaleDateString();if(daily.has(key))daily.set(key,daily.get(key)+1);}});
  const max=Math.max(1,...daily.values());box.replaceChildren();
  daily.forEach((count,date)=>{const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:100px 1fr 42px;gap:10px;align-items:center;margin:9px 0";const label=document.createElement("span");label.textContent=date;label.style.fontSize="12px";const track=document.createElement("div");track.style.cssText="height:12px;background:#e2edf6;border-radius:8px;overflow:hidden";const bar=document.createElement("div");bar.style.cssText="height:100%;width:"+Math.round(count/max*100)+"%;background:#2585c5;border-radius:8px";track.append(bar);const value=document.createElement("strong");value.textContent=String(count);value.style.textAlign="right";row.append(label,track,value);box.append(row);});
- status.textContent="Galmee ilaalchaa "+videoViewEvents.length+" | Guyyaa 7 darban: "+[...daily.values()].reduce((a,b)=>a+b,0)+". Galmeen haaraan SQL kana booda uumame qofa jira."; 
+ status.textContent="Galmee haaraa "+videoViewEvents.length+" | Guyyaa 7 darban: "+[...daily.values()].reduce((a,b)=>a+b,0)+". Lakkoofsi waliigalaa durii armaan olii keessatti adda kuufameera; yeroo isaa hin qabnu."; 
 }
 function exportVideoAnalytics(){
- if(!videoViewEvents.length){document.getElementById("videoAnalyticsStatus").textContent="Gabaasa CSV buusuuf galmeen hin jiru.";return;}
+ if(!managedVideoRows.length){document.getElementById("videoAnalyticsStatus").textContent="Viidiyoon gabaasaaf jiru hin jiru. Viidiyoowwan haaromsi.";return;}
  const names=new Map(managedVideoRows.map(v=>[v.id,v.title_om||""]));
- const rows=[["Video ID","Mata duree","Yeroo ilaalame (ISO)"],...videoViewEvents.map(e=>[e.video_id,names.get(e.video_id)||"Viidiyoo",e.viewed_at])];
- const csv="\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const rows=[["Gosa galmee","Video ID","Mata duree","Ilaalcha waliigalaa","Yeroo ilaalame (ISO)","Hubachiisa"]];
+ managedVideoRows.forEach(v=>rows.push(["Waliigala viidiyoo",v.id,v.title_om||"Viidiyoo",Number(v.views||0),"","Lakkoofsa duraan kuufame; guyyaa ilaalchaa durii hin qabu."]));
+ videoViewEvents.forEach(e=>rows.push(["Galmee ilaalchaa haaraa",e.video_id,names.get(e.video_id)||"Viidiyoo","",e.viewed_at,"Galmee yeroo SQL analytics erga jalqabee booda uumame."]));
+ const csv="\\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
  const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ohn-video-analytics.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ document.getElementById("videoAnalyticsStatus").textContent="CSV buufatameera. Lakkoofsi durii fi galmeen yeroo haaraa adda baafamanii jiru.";
 }
 document.getElementById("refreshVideoAnalytics").addEventListener("click",loadVideoAnalytics);
 document.getElementById("exportVideoAnalytics").addEventListener("click",exportVideoAnalytics);
