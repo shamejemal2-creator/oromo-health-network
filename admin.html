@@ -114,7 +114,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="panel" id="siteOverviewPanel">
   <h2>Cuunfaa Waliigalaa Oromo Health Network</h2>
   <p class="meta">Haala hojii website guutuu bakka tokko irraa hordofi. Odeeffannoon kun galmee admin keessatti argamu qofa irratti hundaa'a.</p>
-  <div class="actions"><button id="refreshSiteOverview" type="button">Gabaasa hunda haaromsi</button></div>
+  <div class="actions"><button id="refreshSiteOverview" type="button">Gabaasa hunda haaromsi</button><button id="exportSiteOverview" type="button" class="secondary">Gabaasa waliigalaa CSV buusi</button></div>
   <p id="siteOverviewStatus" class="meta" role="status">Gabaasni waliigalaa fe'amaa jira...</p>
   <div class="stats">
    <div class="stat">Ergaa qunnamtii<strong id="overviewMessages">0</strong></div>
@@ -484,6 +484,33 @@ async function refreshAllDashboardData(){
  updateSiteOverview();
 }
 document.getElementById("refreshSiteOverview").addEventListener("click",refreshAllDashboardData);
+function exportSiteOverview(){
+ const rows=[
+  ["Gosa gabaasaa","Lakkoofsa","Ibsa"],
+  ["Yeroo gabaasaa",new Date().toISOString(),"Yeroo gabaasni buufame"],
+  ["Ergaa qunnamtii",allMessages.length,"Waliigala ergaa"],
+  ["Ergaa hin dubbifamne",allMessages.filter(x=>!x.is_read).length,"Ergaa haaraa"],
+  ["Ergaa dubbifame",allMessages.filter(x=>x.is_read).length,"Ergaa dubbifame"],
+  ["Ogeeyyii waliigalaa",professionalRows.length,"Galmee ogeeyyii fayyaa"],
+  ["Ogeeyyii eeggataa",professionalRows.filter(x=>x.status==="pending").length,"Mirkaneessa eeggataa"],
+  ["Ogeeyyii raggaasifaman",professionalRows.filter(x=>x.status==="approved").length,"Raggaasifame"],
+  ["Ogeeyyii didaman",professionalRows.filter(x=>x.status==="rejected").length,"Didame"],
+  ["Barreeffamoota waliigalaa",articleRows.length,"Galmee barreeffamoota"],
+  ["Barreeffamoota eeggataa",articleRows.filter(x=>x.status==="pending").length,"Mirkaneessa eeggataa"],
+  ["Barreeffamoota raggaasifaman",articleRows.filter(x=>x.status==="approved").length,"Raggaasifame"],
+  ["Yaada waliigalaa",commentRows.length,"Yaada dubbistootaa"],
+  ["Yaada eeggataa",commentRows.filter(x=>x.status==="pending").length,"Mirkaneessa eeggataa"],
+  ["Viidiyoo maxxanfame",managedVideoRows.filter(x=>x.is_published).length,"Uummataaf mul'ata"],
+  ["Ilaalcha viidiyoo waliigalaa",managedVideoRows.reduce((sum,v)=>sum+Number(v.views||0),0),"Lakkoofsa ilaalchaa kuufame"]
+ ];
+ const csv="\\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\\r\\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="oromo-health-overall-report.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const status=document.getElementById("siteOverviewStatus");
+ if(status)status.textContent="Gabaasni waliigalaa CSV buufatameera. Lakkoofsi yeroo ammaa admin keessatti fe'ame qofa of keessaa qaba.";
+}
+document.getElementById("exportSiteOverview").addEventListener("click",exportSiteOverview);
 
 async function loadMessages(){
  document.getElementById("status").textContent=t("loading");
