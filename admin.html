@@ -162,6 +162,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <div class="actions"><button id="saveVideo" type="submit">Viidiyoo kuusi</button><button id="cancelVideoEdit" class="secondary" type="button">Gulaallii dhiisi</button></div>
   </form>
   <p id="videoAdminStatus" role="status"></p>
+  <div class="panel" style="margin:16px 0;background:#f5faff"><h3>Gabaasa Ilaalcha Viidiyoowwanii</h3><p class="meta">Ilaalcha guyyaa 7 darban fi gabaasa CSV.</p><div class="actions"><button id="refreshVideoAnalytics" class="secondary" type="button">Analytics haaromsi</button><button id="exportVideoAnalytics" type="button">CSV buusi</button></div><p id="videoAnalyticsStatus" role="status">Gabaasni hin fe'amne.</p><div id="videoDailyAnalytics"></div></div>
   <div id="managedVideos"></div>
  </div>
  <div class="panel">
@@ -692,6 +693,29 @@ function resetVideoForm(){
  document.getElementById("saveVideo").textContent="Viidiyoo kuusi";
  document.getElementById("cancelVideoEdit").classList.add("hidden");
 }
+let videoViewEvents=[];
+async function loadVideoAnalytics(){
+ const status=document.getElementById("videoAnalyticsStatus"),box=document.getElementById("videoDailyAnalytics");
+ status.textContent="Gabaasa fe'aa jira...";
+ const {data,error}=await client.from("health_video_view_events").select("video_id,viewed_at").order("viewed_at",{ascending:false}).limit(10000);
+ if(error){status.textContent="Gabaasa fe'uu hin dandeenye: "+error.message+" (SQL analytics setup mirkaneessi.)";box.replaceChildren();return;}
+ videoViewEvents=data||[];
+ const today=new Date();today.setHours(0,0,0,0);const daily=new Map();
+ for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);daily.set(d.toLocaleDateString(),0);}
+ videoViewEvents.forEach(e=>{const d=new Date(e.viewed_at);if(!Number.isNaN(d.getTime())){const key=new Date(d.getFullYear(),d.getMonth(),d.getDate()).toLocaleDateString();if(daily.has(key))daily.set(key,daily.get(key)+1);}});
+ const max=Math.max(1,...daily.values());box.replaceChildren();
+ daily.forEach((count,date)=>{const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:100px 1fr 42px;gap:10px;align-items:center;margin:9px 0";const label=document.createElement("span");label.textContent=date;label.style.fontSize="12px";const track=document.createElement("div");track.style.cssText="height:12px;background:#e2edf6;border-radius:8px;overflow:hidden";const bar=document.createElement("div");bar.style.cssText="height:100%;width:"+Math.round(count/max*100)+"%;background:#2585c5;border-radius:8px";track.append(bar);const value=document.createElement("strong");value.textContent=String(count);value.style.textAlign="right";row.append(label,track,value);box.append(row);});
+ status.textContent="Galmee ilaalchaa "+videoViewEvents.length+" | Guyyaa 7 darban: "+[...daily.values()].reduce((a,b)=>a+b,0)+". Galmeen haaraan SQL kana booda uumame qofa jira."; 
+}
+function exportVideoAnalytics(){
+ if(!videoViewEvents.length){document.getElementById("videoAnalyticsStatus").textContent="Gabaasa CSV buusuuf galmeen hin jiru.";return;}
+ const names=new Map(managedVideoRows.map(v=>[v.id,v.title_om||""]));
+ const rows=[["Video ID","Mata duree","Yeroo ilaalame (ISO)"],...videoViewEvents.map(e=>[e.video_id,names.get(e.video_id)||"Viidiyoo",e.viewed_at])];
+ const csv="\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="ohn-video-analytics.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+document.getElementById("refreshVideoAnalytics").addEventListener("click",loadVideoAnalytics);
+document.getElementById("exportVideoAnalytics").addEventListener("click",exportVideoAnalytics);
 async function loadManagedVideos(){
  const status=document.getElementById("videoAdminStatus");
  status.textContent="Viidiyoowwan fe'aa jira...";
@@ -780,6 +804,7 @@ document.getElementById("managedVideos").addEventListener("click",async event=>{
   if(error){document.getElementById("videoAdminStatus").textContent="Haqamuu hin dandeenye: "+error.message;b.disabled=false;return;}
   document.getElementById("videoAdminStatus").textContent="Viidiyoon haqameera.";
   await loadManagedVideos();
+  await loadVideoAnalytics();
  }
 });
 document.getElementById("cancelVideoEdit").addEventListener("click",resetVideoForm);
