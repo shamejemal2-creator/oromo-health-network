@@ -111,6 +111,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="messages"></div>
  </div>
 
+ <div class="panel" id="siteOverviewPanel">
+  <h2>Cuunfaa Waliigalaa Oromo Health Network</h2>
+  <p class="meta">Haala hojii website guutuu bakka tokko irraa hordofi. Odeeffannoon kun galmee admin keessatti argamu qofa irratti hundaa'a.</p>
+  <div class="actions"><button id="refreshSiteOverview" type="button">Gabaasa hunda haaromsi</button></div>
+  <p id="siteOverviewStatus" class="meta" role="status">Gabaasni waliigalaa fe'amaa jira...</p>
+  <div class="stats">
+   <div class="stat">Ergaa qunnamtii<strong id="overviewMessages">0</strong></div>
+   <div class="stat">Ergaa hin dubbifamne<strong id="overviewUnread">0</strong></div>
+   <div class="stat">Galmee ogeeyyii<strong id="overviewProfessionals">0</strong></div>
+   <div class="stat">Barreeffama ogeeyyii<strong id="overviewArticles">0</strong></div>
+   <div class="stat">Yaada dubbistootaa<strong id="overviewComments">0</strong></div>
+   <div class="stat">Yaada eeggataa<strong id="overviewPendingComments">0</strong></div>
+   <div class="stat">Viidiyoo maxxanfame<strong id="overviewVideos">0</strong></div>
+   <div class="stat">Ilaalcha viidiyoo waliigalaa<strong id="overviewViews">0</strong></div>
+  </div>
+  <p class="meta">Hubachiisa: Lakkoofsi kun galmee kuufame irraa shallagama. Lakkoofsa daawwattoota adda addaa (unique visitors) ykn fayyadamtoota account hunda hin bakka bu'u.</p>
+ </div>
+
  <div class="panel">
   <h2>Galmee Ogeeyyii Fayyaa</h2>
   <p class="meta">Galmee ogeeyyii fayyaa mirkaneessi, raggaasisi ykn didi.</p>
@@ -442,6 +460,30 @@ function renderMessages(){
   box.appendChild(article);
  });
 }
+
+function updateSiteOverview(){
+ const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString();};
+ put("overviewMessages",allMessages.length);
+ put("overviewUnread",allMessages.filter(x=>!x.is_read).length);
+ put("overviewProfessionals",professionalRows.length);
+ put("overviewArticles",articleRows.length);
+ put("overviewComments",commentRows.length);
+ put("overviewPendingComments",commentRows.filter(x=>x.status==="pending").length);
+ put("overviewVideos",managedVideoRows.filter(x=>x.is_published).length);
+ put("overviewViews",managedVideoRows.reduce((sum,v)=>sum+Number(v.views||0),0));
+ const status=document.getElementById("siteOverviewStatus");
+ if(status)status.textContent="Cuunfaan haaromfameera. Yeroo: "+new Date().toLocaleString();
+}
+async function refreshAllDashboardData(){
+ const status=document.getElementById("siteOverviewStatus");
+ if(status)status.textContent="Gabaasa website guutuu haaromsaa jira...";
+ await loadMessages();
+ await loadReviewData();
+ await loadManagedVideos();
+ await loadVideoAnalytics();
+ updateSiteOverview();
+}
+document.getElementById("refreshSiteOverview").addEventListener("click",refreshAllDashboardData);
 
 async function loadMessages(){
  document.getElementById("status").textContent=t("loading");
@@ -924,10 +966,7 @@ async function checkSession(){
   if(!await verifyAdminSession()) return;
   document.getElementById("login").classList.add("hidden");
   document.getElementById("dashboard").classList.remove("hidden");
-  await loadMessages();
-  await loadReviewData();
-  await loadManagedVideos();
-  await loadVideoAnalytics();
+  await refreshAllDashboardData();
  }
 }
 
