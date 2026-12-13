@@ -696,7 +696,7 @@ async function loadManagedVideos(){
  const status=document.getElementById("videoAdminStatus");
  status.textContent="Viidiyoowwan fe'aa jira...";
  const {data,error}=await client.from("health_videos")
-  .select("id,title_om,title_en,title_am,description_om,description_en,description_am,video_id,video_language,category,is_published,is_featured,created_at")
+  .select("id,title_om,title_en,title_am,description_om,description_en,description_am,video_id,video_language,category,is_published,is_featured,views,created_at")
   .order("created_at",{ascending:false});
  if(error){status.textContent="Viidiyoowwan fe'uu hin dandeenye: "+error.message+" (Jalqaba SQL setup raawwadhu.)";return;}
  managedVideoRows=data||[];
@@ -706,7 +706,7 @@ async function loadManagedVideos(){
   const card=document.createElement("article");card.className="message";
   const title=document.createElement("h3");title.textContent=v.title_om;
   const meta=document.createElement("p");meta.className="meta";
-  meta.textContent=[v.category,"Afaan viidiyoo: "+v.video_language,v.is_published?"Uummataaf mul'ata":"Dhoksame",new Date(v.created_at).toLocaleString()].join(" | ");
+  meta.textContent=[v.category,"Afaan viidiyoo: "+v.video_language,"Ilaalcha: "+Number(v.views||0).toLocaleString(),v.is_published?"Uummataaf mul'ata":"Dhoksame",new Date(v.created_at).toLocaleString()].join(" | ");
   const desc=document.createElement("p");desc.className="content";desc.textContent=v.description_om;
   const actions=document.createElement("div");actions.className="actions";
   const edit=document.createElement("button");edit.textContent="Gulaali";edit.dataset.videoEdit=v.id;
@@ -714,7 +714,9 @@ async function loadManagedVideos(){
   const del=document.createElement("button");del.className="secondary";del.textContent="Haqi";del.dataset.videoDelete=v.id;
   actions.append(edit,toggle,del);card.append(title,meta,desc,actions);box.append(card);
  });
- status.textContent=managedVideoRows.length+" viidiyoo argame.";
+ const totalViews=managedVideoRows.reduce((sum,v)=>sum+Number(v.views||0),0);
+ const topVideo=[...managedVideoRows].sort((x,y)=>Number(y.views||0)-Number(x.views||0))[0];
+ status.textContent=managedVideoRows.length+" viidiyoo | Ilaalcha waliigalaa: "+totalViews.toLocaleString()+(topVideo?" | Kan ilaalcha baay’ee qabu: "+topVideo.title_om+" ("+Number(topVideo.views||0).toLocaleString()+")":"");
 }
 document.getElementById("videoForm").addEventListener("submit",async event=>{
  event.preventDefault();
