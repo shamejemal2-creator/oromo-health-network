@@ -137,6 +137,32 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="articles"></div>
  </div>
 
+
+ <div class="panel" id="videoManagementPanel">
+  <h2>Bulchiinsa Viidiyoowwanii</h2>
+  <p class="meta">Viidiyoo haaraa galchi, odeeffannoo isaa gulaali, uummataaf maxxansi ykn dhoksi.</p>
+  <form id="videoForm">
+   <input id="videoTitleOm" maxlength="180" placeholder="Mata duree Afaan Oromoo" required>
+   <input id="videoTitleEn" maxlength="180" placeholder="Video title in English" required>
+   <input id="videoTitleAm" maxlength="180" placeholder="የቪዲዮ ርዕስ በአማርኛ" required>
+   <input id="videoDescOm" maxlength="1200" placeholder="Ibsa Afaan Oromoo" required>
+   <input id="videoDescEn" maxlength="1200" placeholder="Description in English" required>
+   <input id="videoDescAm" maxlength="1200" placeholder="መግለጫ በአማርኛ" required>
+   <input id="videoUrl" type="url" placeholder="YouTube URL (https://youtu.be/...)" required>
+   <div class="tools">
+    <select id="videoCategory" required>
+     <option value="maternal">Fayyaa haadhaa</option><option value="child">Fayyaa daa'immanii</option><option value="vaccination">Talaallii</option><option value="malaria">Busaa</option><option value="prevention">Ittisa dhukkubaa</option><option value="nutrition">Nyaata madaalawaa</option><option value="mental">Fayyaa sammuu</option>
+    </select>
+    <select id="videoLanguage" required>
+     <option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">Afaan Amaaraa</option>
+    </select>
+   </div>
+   <label style="display:flex;align-items:center;gap:9px;margin:8px 0 14px"><input id="videoPublished" type="checkbox" style="width:auto;margin:0"> Uummataaf maxxansi</label>
+   <div class="actions"><button id="saveVideo" type="submit">Viidiyoo kuusi</button><button id="cancelVideoEdit" class="secondary" type="button">Gulaallii dhiisi</button></div>
+  </form>
+  <p id="videoAdminStatus" role="status"></p>
+  <div id="managedVideos"></div>
+ </div>
  <div class="panel">
   <h2>Yaada Dubbistootaa</h2>
   <p class="meta">Yaada uummataa sakatta'i; raggaasisi ykn didi. Yaada raggaasifame qofa fuula barruu irratti mul'ata.</p>
@@ -435,6 +461,7 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
  document.getElementById("dashboard").classList.remove("hidden");
  await loadMessages();
  await loadReviewData();
+ await loadManagedVideos();
 });
 
 document.getElementById("messages").addEventListener("click",async event=>{
@@ -643,6 +670,115 @@ async function loadComments(){
  });
  status.textContent=visibleComments.length+" / "+commentRows.length+" yaada mul'ataa jiru.";
 }
+
+let managedVideoRows=[];
+let editingVideoId=null;
+function youtubeId(value){
+ try{
+  const u=new URL(value.trim());
+  if(u.hostname==="youtu.be")return u.pathname.split("/").filter(Boolean)[0]||"";
+  if(["youtube.com","www.youtube.com","m.youtube.com","youtube-nocookie.com","www.youtube-nocookie.com"].includes(u.hostname)){
+   if(u.pathname==="/watch")return u.searchParams.get("v")||"";
+   const parts=u.pathname.split("/").filter(Boolean);
+   if(["embed","shorts","live"].includes(parts[0]))return parts[1]||"";
+  }
+ }catch(e){}
+ return "";
+}
+function resetVideoForm(){
+ editingVideoId=null;
+ document.getElementById("videoForm").reset();
+ document.getElementById("saveVideo").textContent="Viidiyoo kuusi";
+ document.getElementById("cancelVideoEdit").classList.add("hidden");
+}
+async function loadManagedVideos(){
+ const status=document.getElementById("videoAdminStatus");
+ status.textContent="Viidiyoowwan fe'aa jira...";
+ const {data,error}=await client.from("health_videos")
+  .select("id,title_om,title_en,title_am,description_om,description_en,description_am,video_id,video_language,category,is_published,created_at")
+  .order("created_at",{ascending:false});
+ if(error){status.textContent="Viidiyoowwan fe'uu hin dandeenye: "+error.message+" (Jalqaba SQL setup raawwadhu.)";return;}
+ managedVideoRows=data||[];
+ const box=document.getElementById("managedVideos");box.replaceChildren();
+ if(!managedVideoRows.length){box.textContent="Viidiyoon adminiin galmaa'e amma hin jiru.";status.textContent="";return;}
+ managedVideoRows.forEach(v=>{
+  const card=document.createElement("article");card.className="message";
+  const title=document.createElement("h3");title.textContent=v.title_om;
+  const meta=document.createElement("p");meta.className="meta";
+  meta.textContent=[v.category,"Afaan viidiyoo: "+v.video_language,v.is_published?"Uummataaf mul'ata":"Dhoksame",new Date(v.created_at).toLocaleString()].join(" | ");
+  const desc=document.createElement("p");desc.className="content";desc.textContent=v.description_om;
+  const actions=document.createElement("div");actions.className="actions";
+  const edit=document.createElement("button");edit.textContent="Gulaali";edit.dataset.videoEdit=v.id;
+  const toggle=document.createElement("button");toggle.className="secondary";toggle.textContent=v.is_published?"Dhoksi":"Maxxansi";toggle.dataset.videoToggle=v.id;toggle.dataset.published=String(v.is_published);
+  const del=document.createElement("button");del.className="secondary";del.textContent="Haqi";del.dataset.videoDelete=v.id;
+  actions.append(edit,toggle,del);card.append(title,meta,desc,actions);box.append(card);
+ });
+ status.textContent=managedVideoRows.length+" viidiyoo argame.";
+}
+document.getElementById("videoForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ const status=document.getElementById("videoAdminStatus");
+ const url=document.getElementById("videoUrl").value.trim();
+ const id=youtubeId(url);
+ if(!id||! /^[A-Za-z0-9_-]{11}$/.test(id)){status.textContent="YouTube linkii sirrii galchi.";return;}
+ const row={
+  title_om:document.getElementById("videoTitleOm").value.trim(),
+  title_en:document.getElementById("videoTitleEn").value.trim(),
+  title_am:document.getElementById("videoTitleAm").value.trim(),
+  description_om:document.getElementById("videoDescOm").value.trim(),
+  description_en:document.getElementById("videoDescEn").value.trim(),
+  description_am:document.getElementById("videoDescAm").value.trim(),
+  video_id:id,
+  video_language:document.getElementById("videoLanguage").value,
+  category:document.getElementById("videoCategory").value,
+  is_published:document.getElementById("videoPublished").checked
+ };
+ const save=document.getElementById("saveVideo");save.disabled=true;status.textContent="Viidiyoo kuusaa jira...";
+ const result=editingVideoId
+  ? await client.from("health_videos").update(row).eq("id",editingVideoId)
+  : await client.from("health_videos").insert(row);
+ save.disabled=false;
+ if(result.error){status.textContent="Kuusuu hin dandeenye: "+result.error.message;return;}
+ status.textContent="Viidiyoon milkaa'inaan kuufameera.";
+ resetVideoForm();await loadManagedVideos();
+});
+document.getElementById("managedVideos").addEventListener("click",async event=>{
+ const b=event.target.closest("button");if(!b)return;
+ if(b.dataset.videoEdit){
+  const v=managedVideoRows.find(x=>x.id===b.dataset.videoEdit);if(!v)return;
+  editingVideoId=v.id;
+  document.getElementById("videoTitleOm").value=v.title_om;
+  document.getElementById("videoTitleEn").value=v.title_en;
+  document.getElementById("videoTitleAm").value=v.title_am;
+  document.getElementById("videoDescOm").value=v.description_om;
+  document.getElementById("videoDescEn").value=v.description_en;
+  document.getElementById("videoDescAm").value=v.description_am;
+  document.getElementById("videoUrl").value="https://youtu.be/"+v.video_id;
+  document.getElementById("videoLanguage").value=v.video_language;
+  document.getElementById("videoCategory").value=v.category;
+  document.getElementById("videoPublished").checked=v.is_published;
+  document.getElementById("saveVideo").textContent="Jijjiirama kuusi";
+  document.getElementById("cancelVideoEdit").classList.remove("hidden");
+  document.getElementById("videoManagementPanel").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+ if(b.dataset.videoToggle){
+  b.disabled=true;
+  const {error}=await client.from("health_videos").update({is_published:b.dataset.published!=="true"}).eq("id",b.dataset.videoToggle);
+  if(error){document.getElementById("videoAdminStatus").textContent="Jijjiiruu hin dandeenye: "+error.message;b.disabled=false;return;}
+  await loadManagedVideos();return;
+ }
+ if(b.dataset.videoDelete){
+  if(!confirm("Viidiyoo kana haquu barbaaddaa?"))return;
+  b.disabled=true;
+  const {error}=await client.from("health_videos").delete().eq("id",b.dataset.videoDelete);
+  if(error){document.getElementById("videoAdminStatus").textContent="Haqamuu hin dandeenye: "+error.message;b.disabled=false;return;}
+  document.getElementById("videoAdminStatus").textContent="Viidiyoon haqameera.";
+  await loadManagedVideos();
+ }
+});
+document.getElementById("cancelVideoEdit").addEventListener("click",resetVideoForm);
+
 async function loadReviewData(){
  await Promise.all([loadProfessionals(),loadArticles(),loadComments()]);
 }
@@ -705,6 +841,7 @@ async function checkSession(){
   document.getElementById("dashboard").classList.remove("hidden");
   await loadMessages();
   await loadReviewData();
+  await loadManagedVideos();
  }
 }
 
