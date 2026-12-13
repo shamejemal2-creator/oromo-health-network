@@ -175,7 +175,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <p style="margin:8px 0 0;color:#526b7d"><strong>English:</strong> Refresh analytics, click Download CSV, then open <em>ohn-video-analytics.csv</em> from your Downloads folder using Excel or Google Sheets.</p>
  <p style="margin:8px 0 0;color:#526b7d"><strong>አማርኛ:</strong> መጀመሪያ አናሌቲክስን ያድሱ፣ ከዚያ CSV ያውርዱን ይጫኑ። ፋይሉን በDownloads አቃፊ ውስጥ በExcel ወይም Google Sheets ይክፈቱ።</p>
 </div>
-<p id="videoAnalyticsStatus" role="status">Gabaasni hin fe'amne.</p><div id="videoDailyAnalytics"></div></div>
+<p id="videoAnalyticsStatus" role="status">Gabaasni hin fe'amne.</p>
+<div class="stats" style="margin:12px 0">
+ <div class="stat">Ilaalcha waliigalaa<strong id="videoTotalViews">0</strong></div>
+ <div class="stat">Galmee haaraa<strong id="videoEventTotal">0</strong></div>
+ <div class="stat">Viidiyoo maxxanfame<strong id="videoPublishedCount">0</strong></div>
+</div>
+<h4>Viidiyoowwan ilaalcha baay'ee argatan</h4><div id="videoTopAnalytics"></div>
+<h4>Ilaalcha guyyaa 7 darban</h4><div id="videoDailyAnalytics"></div>
+<h4>Ilaalcha torban 8 darban</h4><div id="videoWeeklyAnalytics"></div>
+<h4>Ilaalcha ji'a 12 darban</h4><div id="videoMonthlyAnalytics"></div>
+<p class="meta">Hubachiisa: Sadarkaa viidiyootaa keessatti lakkoofsi waliigalaa durii ni dabalama. Gabaasni guyyaa, torbanii fi ji'aa garuu galmee yeroo SQL analytics jalqabee booda uumame qofa agarsiisa.</p></div>
   <div id="managedVideos"></div>
  </div>
  <div class="panel">
@@ -707,18 +717,47 @@ function resetVideoForm(){
  document.getElementById("cancelVideoEdit").classList.add("hidden");
 }
 let videoViewEvents=[];
+function renderAnalyticsBars(containerId,entries){
+ const box=document.getElementById(containerId);if(!box)return;box.replaceChildren();
+ const max=Math.max(1,...entries.map(x=>x.count));
+ entries.forEach(item=>{
+  const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:minmax(90px,125px) 1fr 38px;gap:9px;align-items:center;margin:9px 0";
+  const label=document.createElement("span");label.textContent=item.label;label.style.fontSize="12px";
+  const track=document.createElement("div");track.style.cssText="height:12px;background:#e2edf6;border-radius:8px;overflow:hidden";
+  const bar=document.createElement("div");bar.style.cssText="height:100%;width:"+Math.round(item.count/max*100)+"%;background:#2585c5;border-radius:8px";
+  const value=document.createElement("strong");value.textContent=String(item.count);value.style.textAlign="right";
+  track.append(bar);row.append(label,track,value);box.append(row);
+ });
+}
 async function loadVideoAnalytics(){
- const status=document.getElementById("videoAnalyticsStatus"),box=document.getElementById("videoDailyAnalytics");
+ const status=document.getElementById("videoAnalyticsStatus");
  status.textContent="Gabaasa fe'aa jira...";
  const {data,error}=await client.from("health_video_view_events").select("video_id,viewed_at").order("viewed_at",{ascending:false}).limit(10000);
- if(error){status.textContent="Gabaasa fe'uu hin dandeenye: "+error.message+" (SQL analytics setup mirkaneessi.)";box.replaceChildren();return;}
+ if(error){status.textContent="Gabaasa fe'uu hin dandeenye: "+error.message+" (SQL analytics setup mirkaneessi.)";return;}
  videoViewEvents=data||[];
- const today=new Date();today.setHours(0,0,0,0);const daily=new Map();
- for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);daily.set(d.toLocaleDateString(),0);}
- videoViewEvents.forEach(e=>{const d=new Date(e.viewed_at);if(!Number.isNaN(d.getTime())){const key=new Date(d.getFullYear(),d.getMonth(),d.getDate()).toLocaleDateString();if(daily.has(key))daily.set(key,daily.get(key)+1);}});
- const max=Math.max(1,...daily.values());box.replaceChildren();
- daily.forEach((count,date)=>{const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:100px 1fr 42px;gap:10px;align-items:center;margin:9px 0";const label=document.createElement("span");label.textContent=date;label.style.fontSize="12px";const track=document.createElement("div");track.style.cssText="height:12px;background:#e2edf6;border-radius:8px;overflow:hidden";const bar=document.createElement("div");bar.style.cssText="height:100%;width:"+Math.round(count/max*100)+"%;background:#2585c5;border-radius:8px";track.append(bar);const value=document.createElement("strong");value.textContent=String(count);value.style.textAlign="right";row.append(label,track,value);box.append(row);});
- status.textContent="Galmee haaraa "+videoViewEvents.length+" | Guyyaa 7 darban: "+[...daily.values()].reduce((a,b)=>a+b,0)+". Lakkoofsi waliigalaa durii armaan olii keessatti adda kuufameera; yeroo isaa hin qabnu."; 
+ const total=managedVideoRows.reduce((sum,v)=>sum+Number(v.views||0),0);
+ document.getElementById("videoTotalViews").textContent=total.toLocaleString();
+ document.getElementById("videoEventTotal").textContent=videoViewEvents.length.toLocaleString();
+ document.getElementById("videoPublishedCount").textContent=managedVideoRows.filter(v=>v.is_published).length.toLocaleString();
+ const top=[...managedVideoRows].sort((a,b)=>Number(b.views||0)-Number(a.views||0)).slice(0,5);
+ const topBox=document.getElementById("videoTopAnalytics");topBox.replaceChildren();
+ if(!top.length)topBox.textContent="Viidiyoon hin jiru.";
+ top.forEach((v,i)=>{const p=document.createElement("p");p.style.cssText="margin:7px 0;padding:8px 10px;background:#fff;border:1px solid #e0ebf3;border-radius:8px";p.textContent=(i+1)+". "+(v.title_om||"Viidiyoo")+" — "+Number(v.views||0).toLocaleString()+" ilaalcha";topBox.append(p);});
+ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const daily=[];for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);daily.push({key:d.toLocaleDateString(),label:d.toLocaleDateString(),count:0});}
+ const weekly=[];for(let i=7;i>=0;i--){const finish=new Date(today);finish.setDate(finish.getDate()-i*7);const begin=new Date(finish);begin.setDate(begin.getDate()-6);weekly.push({begin,end:finish,label:begin.toLocaleDateString()+"–"+finish.toLocaleDateString(),count:0});}
+ const monthly=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);monthly.push({year:d.getFullYear(),month:d.getMonth(),label:d.toLocaleDateString(undefined,{month:"short",year:"2-digit"}),count:0});}
+ videoViewEvents.forEach(e=>{
+  const d=new Date(e.viewed_at);if(Number.isNaN(d.getTime()))return;
+  const dayKey=new Date(d.getFullYear(),d.getMonth(),d.getDate()).toLocaleDateString();
+  const day=daily.find(x=>x.key===dayKey);if(day)day.count++;
+  const week=weekly.find(x=>d>=x.begin&&d<new Date(x.end.getFullYear(),x.end.getMonth(),x.end.getDate()+1));if(week)week.count++;
+  const month=monthly.find(x=>x.year===d.getFullYear()&&x.month===d.getMonth());if(month)month.count++;
+ });
+ renderAnalyticsBars("videoDailyAnalytics",daily);
+ renderAnalyticsBars("videoWeeklyAnalytics",weekly);
+ renderAnalyticsBars("videoMonthlyAnalytics",monthly);
+ status.textContent="Galmee haaraa "+videoViewEvents.length+" | Guyyaa 7: "+daily.reduce((a,b)=>a+b.count,0)+" | Torban 8: "+weekly.reduce((a,b)=>a+b.count,0)+" | Ji'a 12: "+monthly.reduce((a,b)=>a+b.count,0)+". Lakkoofsi durii sadarkaa viidiyoo keessatti ni mul'ata.";
 }
 function exportVideoAnalytics(){
  if(!managedVideoRows.length){document.getElementById("videoAnalyticsStatus").textContent="Viidiyoon gabaasaaf jiru hin jiru. Viidiyoowwan haaromsi.";return;}
