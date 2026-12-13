@@ -31,7 +31,7 @@ h1{color:var(--navy);font-size:clamp(28px,5vw,42px);line-height:1.25;margin:18px
 .comment-date{font-size:12px;color:var(--muted);margin-bottom:5px}.comment-author{display:block;color:#174e78;font-size:14px;margin:2px 0 6px}
 .comment-text{white-space:pre-wrap;overflow-wrap:anywhere}
 .comment-status{font-size:13px;color:#39734e}.comment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0}.comment-count{font-size:13px;color:var(--muted);font-weight:700}.comment-refresh{border:0;border-radius:8px;padding:8px 12px;background:#e8f4ff;color:#17699f;font-weight:700;cursor:pointer}
-.comment-reply-button{margin-top:10px;border:0;border-radius:7px;padding:7px 12px;background:#e4f2fc;color:#17699f;font-weight:700;cursor:pointer}.replying-label{font-size:13px;color:#17699f;font-weight:700}
+.comment-reply-button{margin-top:10px;border:0;border-radius:7px;padding:9px 13px;min-height:40px;background:#e4f2fc;color:#17699f;font-weight:700;cursor:pointer}.replying-label{font-size:13px;color:#17699f;font-weight:700}.share-tools button,.comment-form button,.comment-refresh{min-height:44px}.share-tools button:focus-visible,.comment-form button:focus-visible,.comment-refresh:focus-visible,.comment-reply-button:focus-visible,.comment-form textarea:focus-visible{outline:3px solid #78b9e5;outline-offset:2px}.comment-status,.share-status{overflow-wrap:anywhere}.comment-form textarea{min-height:120px;line-height:1.6}.comment-list{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -50,6 +50,7 @@ const id=params.get("id");
 const root=document.getElementById("article");
 document.getElementById("year").textContent=new Date().getFullYear();
 function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!==undefined)el.textContent=text;return el;}
+async function copyPageLink(){if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(location.href);return true;}const field=node("textarea","");field.value=location.href;field.setAttribute("readonly","");field.style.position="fixed";field.style.opacity="0";document.body.append(field);field.select();let ok=false;try{ok=document.execCommand("copy");}finally{field.remove();}if(!ok)throw new Error("Copy unavailable");return true;}
 const staticTopics={
  breastfeeding:{om:["Faayidaa harma hoosisuu","Harma haadhaa nyaata daa’imaaf barbaachisaa ta’e, bishaan gahaa fi eegumsa dhukkuboota tokko tokko irraa kennu qaba. Ji’oota jalqabaa ja’a keessatti harma qofa hoosisuun ni gorfama; yoo danda’ame waggaa lamaa fi isaa olitti nyaata dabalataa waliin itti fufi.","Daa’ima yeroo barbaadetti harma hoosisi; bishaan ykn nyaata biraa ji’oota jalqabaa ja’a keessatti hin kennin yoo ogeessi fayyaa sababaa addaa hin kennine. Haati nyaata madaalawaa haa nyaattu, bishaan gahaa haa dhugdu. Rakkoon hoosisuu yoo jiraate gorsa ogeessa fayyaa gaafadhu."],en:["Benefits of breastfeeding","Breast milk provides essential nutrition, hydration and protection against some infections. Exclusive breastfeeding is recommended for the first six months, followed by continued breastfeeding alongside suitable complementary foods up to two years or beyond.","Feed your baby responsively. Do not give water or other foods during the first six months unless a qualified health professional advises otherwise. Seek help if feeding is painful or the baby is not gaining weight."],am:["የጡት ማጥባት ጥቅሞች","የእናት ጡት ወተት ለሕፃኑ አስፈላጊ ምግብና ከአንዳንድ በሽታዎች ጥበቃ ይሰጣል። በመጀመሪያዎቹ ስድስት ወራት ጡት ብቻ ማጥባት ይመከራል።","ሕፃኑን በፍላጎቱ መሠረት ያጥቡ። ችግር ካለ ከጤና ባለሙያ ምክር ይጠይቁ።"]},
  cleanwater:{om:["Faayidaa bishaan qulqulluu","Bishaan qulqulluu dhuguun fayyaa maatii eeguuf murteessaa dha. Bishaan faalamaa ta’e garaa kaasaa fi dhukkuboota biroo fiduu danda’a.","Bishaan madda amanamaa irraa fudhadhu; yoo qulqullinni isaa hin mirkanoofne bilcheessi ykn mala qulqulleessuu beekamaa fayyadami. Bishaan meeshaa qulqulluu, haguugame keessatti kuusi; harka saabuunaan dhiqadhu."],en:["Benefits of safe drinking water","Safe drinking water helps protect families from diarrhoeal and other waterborne diseases.","Use a protected water source. If safety is uncertain, boil or properly treat water. Store it in a clean, covered container and wash hands with soap."],am:["የንጹህ ውሃ ጥቅሞች","ንጹህ የመጠጥ ውሃ ቤተሰብን ከተቅማጥና ከሌሎች በውሃ ከሚተላለፉ በሽታዎች ይጠብቃል።","ደህንነቱ የተጠበቀ የውሃ ምንጭ ይጠቀሙ። ካልተረጋገጠ ውሃውን ቀቅለው ወይም በተገቢው መንገድ ያጽዱ።"]},
@@ -93,13 +94,13 @@ async function load(){
  shareButton.addEventListener("click",async()=>{
   const shareData={title:a.title||"OROMO HEALTH",text:"OROMO HEALTH – "+(a.title||"Health article"),url:location.href};
   if(navigator.share){try{await navigator.share(shareData);}catch(e){if(e.name!=="AbortError")console.warn("Share:",e);}}
-  else{try{await navigator.clipboard.writeText(location.href);shareStatus.textContent="Linkiin waraabbameera. Amma bakka barbaaddetti maxxansi."; }catch(e){shareStatus.textContent="Linkii kana address bar keessaa copy godhi.";}}
+  else{try{await copyPageLink();shareStatus.textContent="Linkiin waraabbameera. Amma bakka barbaaddetti maxxansi.";}catch(e){shareStatus.textContent="Linkii kana address bar keessaa copy godhi."; }}
  });
  const copyButton=node("button","share-secondary","⧉ Linkii copy godhi");
  copyButton.type="button";
- const shareStatus=node("span","share-status","");
+ const shareStatus=node("span","share-status","");shareStatus.setAttribute("role","status");shareStatus.setAttribute("aria-live","polite");
  copyButton.addEventListener("click",async()=>{
-  try{await navigator.clipboard.writeText(location.href);shareStatus.textContent="Linkiin waraabbameera!";}
+  try{await copyPageLink();shareStatus.textContent="Linkiin waraabbameera!";}
   catch(e){shareStatus.textContent="Linkii address bar keessaa copy godhi."}
  });
  shareTools.append(shareButton,copyButton,shareStatus);root.append(shareTools);
@@ -125,10 +126,10 @@ async function load(){
  const commentsList=node("div","comment-list");
  const commentForm=node("form","comment-form");
  const commentInput=node("textarea","");
- commentInput.placeholder="Yaada kee barreessi (jecha 10 hanga 2000)...";
+ commentInput.placeholder="Yaada kee barreessi (jecha 10 hanga 2000)...";commentInput.setAttribute("aria-label","Yaada kee barreessi");
  commentInput.required=true; commentInput.minLength=10; commentInput.maxLength=2000;
  const commentSubmit=node("button","","Yaada ergi"); commentSubmit.type="submit";
- const commentStatus=node("p","comment-status","");
+ const commentStatus=node("p","comment-status","");commentStatus.setAttribute("role","status");commentStatus.setAttribute("aria-live","polite");
  let parentCommentId=null;
  const replyingLabel=node("div","replying-label","");
  const cancelReply=node("button","comment-reply-button","Deebii haqi");
@@ -141,7 +142,7 @@ async function load(){
   const {data,error}=await commentClient.from("public_approved_article_comments").select("id,parent_comment_id,comment_text,created_at,author_name,author_profession").eq("article_id",id).order("created_at",{ascending:true});
   commentsList.replaceChildren();
   if(error){commentStatus.textContent="Yaada fe'uu hin dandeenye.";return;}
-  commentCount.textContent="Yaada raggaasifame: "+(data||[]).length;
+  commentCount.textContent="Yaada raggaasifame: "+(data||[]).length;commentCount.setAttribute("aria-live","polite");
   if(!data||!data.length){commentsList.append(node("p","meta","Yaadni raggaasifame amma hin jiru."));return;}
   const children=new Map();
   data.forEach(item=>{
