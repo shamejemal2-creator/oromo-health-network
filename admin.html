@@ -114,7 +114,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="panel" id="siteOverviewPanel">
   <h2>Cuunfaa Waliigalaa Oromo Health Network</h2>
   <p class="meta">Haala hojii website guutuu bakka tokko irraa hordofi. Odeeffannoon kun galmee admin keessatti argamu qofa irratti hundaa'a.</p>
-  <div class="actions"><button id="refreshSiteOverview" type="button">Gabaasa hunda haaromsi</button><button id="exportSiteOverview" type="button" class="secondary">Gabaasa waliigalaa CSV buusi</button></div>
+  <div class="actions"><button id="refreshSiteOverview" type="button">Gabaasa hunda haaromsi</button><button id="exportSiteOverview" type="button" class="secondary">Gabaasa waliigalaa CSV buusi</button><button id="exportPeriodReport" type="button" class="secondary">Gabaasa ji'aa fi waggaa CSV buusi</button></div>
   <p id="siteOverviewStatus" class="meta" role="status">Gabaasni waliigalaa fe'amaa jira...</p>
   <div class="stats">
    <div class="stat">Ergaa qunnamtii<strong id="overviewMessages">0</strong></div>
@@ -511,6 +511,64 @@ function exportSiteOverview(){
  if(status)status.textContent="Gabaasni waliigalaa CSV buufatameera. Lakkoofsi yeroo ammaa admin keessatti fe'ame qofa of keessaa qaba.";
 }
 document.getElementById("exportSiteOverview").addEventListener("click",exportSiteOverview);
+
+function exportPeriodReport(){
+ const sources=[
+  {key:"Ergaa qunnamtii",items:allMessages},
+  {key:"Galmee ogeeyyii",items:professionalRows},
+  {key:"Barreeffamoota ogeeyyii",items:articleRows},
+  {key:"Yaada dubbistootaa",items:commentRows},
+  {key:"Viidiyoo maxxanfame",items:managedVideoRows.filter(v=>v.is_published)}
+ ];
+ const monthly=new Map(),yearly=new Map();
+ function add(map,key,label,metric){
+  if(!map.has(key))map.set(key,{label,counts:{}});
+  map.get(key).counts[metric]=(map.get(key).counts[metric]||0)+1;
+ }
+ let earliest=null;
+ sources.forEach(source=>source.items.forEach(item=>{
+  if(!item.created_at)return;
+  const date=new Date(item.created_at);if(Number.isNaN(date.getTime()))return;
+  if(!earliest||date<earliest)earliest=date;
+  const monthKey=date.getUTCFullYear()+"-"+String(date.getUTCMonth()+1).padStart(2,"0");
+  const yearKey=String(date.getUTCFullYear());
+  add(monthly,monthKey,monthKey,source.key);
+  add(yearly,yearKey,yearKey,source.key);
+ }));
+ videoViewEvents.forEach(event=>{
+  if(!event.viewed_at)return;
+  const date=new Date(event.viewed_at);if(Number.isNaN(date.getTime()))return;
+  if(!earliest||date<earliest)earliest=date;
+  const monthKey=date.getUTCFullYear()+"-"+String(date.getUTCMonth()+1).padStart(2,"0");
+  const yearKey=String(date.getUTCFullYear());
+  add(monthly,monthKey,monthKey,"Ilaalcha viidiyoo haaraa");
+  add(yearly,yearKey,yearKey,"Ilaalcha viidiyoo haaraa");
+ });
+ const rows=[["Gosa gabaasaa","Yeroo","Lakkoofsa","Hubachiisa"]];
+ function append(map,period){
+  [...map.values()].sort((a,b)=>a.label.localeCompare(b.label)).forEach(entry=>{
+   const metrics=["Ergaa qunnamtii","Galmee ogeeyyii","Barreeffamoota ogeeyyii","Yaada dubbistootaa","Viidiyoo maxxanfame","Ilaalcha viidiyoo haaraa"];
+   metrics.forEach(metric=>rows.push([period+" - "+metric,entry.label,entry.counts[metric]||0,metric==="Ilaalcha viidiyoo haaraa"?"Ilaalcha yeroo SQL analytics erga jalqabee galmaa'e qofa.":"Galmee yeroo uumame irratti hundaa'a."]));
+  });
+ }
+ append(monthly,"Ji'aa");
+ append(yearly,"Waggaa");
+ if(rows.length===1){
+  const status=document.getElementById("siteOverviewStatus");
+  if(status)status.textContent="Galmeen yeroo irratti hundaa'e hin jiru. Gabaasa hunda haaromsi.";
+  return;
+ }
+ rows.push(["Hubachiisa","", "", "Ilaalchi viidiyoo duraan kuufame guyyaa hin qabu; kanaaf gabaasa ji'aa fi waggaa keessatti hin qoodamu."]);
+ rows.push(["Hubachiisa","", "", "Yeroo jalqabaa galmee argame: "+(earliest?earliest.toISOString():"Hin jiru")]);
+ const csv="\uFEFF"+rows.map(row=>row.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob([csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");
+ a.href=url;a.download="oromo-health-monthly-yearly-report.csv";document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ const status=document.getElementById("siteOverviewStatus");
+ if(status)status.textContent="Gabaasni ji'aa fi waggaa CSV buufatameera. Daataa yeroo uumame qofa irratti hundaa'a.";
+}
+document.getElementById("exportPeriodReport").addEventListener("click",exportPeriodReport);
+
 
 async function loadMessages(){
  document.getElementById("status").textContent=t("loading");
