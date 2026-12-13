@@ -30,7 +30,7 @@ learnByTopic:"በርዕስ ይማሩ",topicsTitle:"የጤና ርዕሶች",topic
 maternal:"የእናቶች ጤና",maternalDesc:"እርግዝና፣ ወሊድ እና የእናቶች እንክብካቤ።",child:"የሕፃናት ጤና",childDesc:"የሕፃናት እድገት፣ ምግብ እና ክትባት።",prevention:"በሽታ መከላከል",preventionDesc:"ንጽህና፣ መከላከያ እና የበሽታ ግንዛቤ።",nutrition:"የተመጣጠነ ምግብ",nutritionDesc:"የተለያዩ እና ጤናማ ምግቦች።",mental:"የአእምሮ ጤና",mentalDesc:"የአእምሮ ደህንነት እና ራስን መንከባከብ።",community:"የማህበረሰብ ጤና",communityDesc:"የቤተሰብ እና የማህበረሰብ ጤና።",
 freshKnowledge:"አዲስ እውቀት",articlesTitle:"የጤና ጽሑፎች",searchPlaceholder:"ጽሑፍ ይፈልጉ...",education:"የጤና ትምህርት",article1Title:"የጡት ማጥባት ጥቅሞች",article1Desc:"ጡት ማጥባት ለሕፃናት አስፈላጊ ምግብና የመጀመሪያ ጥበቃ ይሰጣል።",article2Title:"ንጹህ ውሃ ለምን አስፈለገ?",article2Desc:"ንጹህ ውሃ መጠቀም በውሃ የሚተላለፉ በሽታዎችን ይቀንሳል።",article3Title:"የተመጣጠነ ምግብ መምረጥ",article3Desc:"ከተለያዩ የምግብ ቡድኖች መመገብ ለሰውነት አስፈላጊ ንጥረ ነገሮችን ይሰጣል።",learnMore:"ተጨማሪ ያንብቡ →",sampleNote:"ማስታወሻ፦ እነዚህ የመጀመሪያ ምሳሌዎች ናቸው። ከማተምዎ በፊት በባለሙያ ያረጋግጡ።",noResults:"ምንም ጽሑፍ አልተገኘም።",
 communityTitle:"የጤና ማህበረሰብ",ctaTitle:"የጤና እውቀትን በጋራ እናስፋፋ።",ctaText:"አስተያየትዎን፣ ጥያቄዎን ወይም ምክርዎን ይላኩልን።",contactUs:"ያግኙን →",aboutLabel:"ስለ OROMO HEALTH",aboutTitle:"ለማህበረሰቡ ቀላል የጤና እውቀት።",aboutText:"Oromo Health በኦሮምኛ፣ በእንግሊዝኛ እና በአማርኛ የጤና መረጃና ትምህርት ለማቅረብ የተዘጋጀ ድረ-ገጽ ነው። ዓላማችን ግልጽና አስተማማኝ የጤና እውቀትን ለማህበረሰቡ ማድረስ ነው።",disclaimer:"በዚህ ድረ-ገጽ ያለው መረጃ ለትምህርት ብቻ ነው። የባለሙያ ምክርን፣ ምርመራን ወይም ሕክምናን አይተካም። አስቸኳይ ሁኔታ ካለ የጤና አገልግሎት ይፈልጉ።",
-getInTouch:"ያግኙን",contactTitle:"አስተያየትዎን ያጋሩን።",contactText:"ለጥያቄ፣ ለአስተያየት ወይም ለትብብር ያግኙን።",emailUs:"ኢሜይል",emailNote:"ይህ ጊዜያዊ ኢሜይል ነው። ከማተምዎ በፊት በእውነተኛ ኢሜይልዎ ይቀይሩት።",yourName:"ስምዎ",yourEmail:"ኢሜይልዎ",yourMessage:"መልዕክትዎ",sendMessage:"መልዕክት ያዘጋጁ →",footerText:"ጤናዎን ይጠብቁ። እውቀትዎን ያሳድጉ።",privacy:"ግላዊነት",rights:"መብቶች በሙሉ የተጠበቁ ናቸው።",footerDisclaimer:"የጤና ትምህርት ምንጭ ነው፤ የባለሙያ እንክብካቤን አይተካም።",formSuccess:"እናመሰግናለን! በኢሜይል መተግበሪያዎ መልዕክት ይዘጋጃል።"
+getInTouch:"ያግኙን",contactTitle:"አስተያየትዎን ያጋሩን።",contactText:"ለጥያቄ፣ ለአስተያየት ወይም ለትብብር ያግኙን።",emailUs:"ኢሜይል",emailNote:"ይህ ጊዜያዊ ኢሜይል ነው። ከማተምዎ በፊት በእውነተኛ ኢሜይልዎ ይቀይሩት።",yourName:"ስምዎ",yourEmail:"ኢሜይልዎ",yourMessage:"መልዕክትዎ",sendMessage:"መልዕክት ያዘጋጁ →",footerText:"ጤናዎን ይጠብቁ። እውቀትዎን ያሳድጉ።",privacy:"ግላዊነት",rights:"መብቶች በሙሉ የተጠበቁ ናቸው።",footerDisclaimer:"የጤና ትምህርት ምንጭ ነው፤ የባለሙያ እንክብካቤን አይተካም።",formSuccess:"እናመሰግናለን! በኢሜይል መተግበሪያዎ መልዕክት ይዘጋጃል።",categoryAll:"ሁሉም ርዕሶች",languageAll:"ሁሉም ቋንቋዎች",article4Title:"የእናቶች ጤና በእርግዝና ወቅት",article4Desc:"በተገቢው ጊዜ የቅድመ ወሊድ ክትትል ማድረግ የእናትንና የሕፃኑን ጤና ይጠብቃል።",article5Title:"የሕፃናት ጤና",article5Desc:"ጥሩ አመጋገብ፣ ክትባት፣ ንጽህና እና የእድገት ክትትል የሕፃናትን ጤና ይጠብቃሉ።"
 }};
 function setLanguage(lang){
  const selected=translations[lang]?lang:"om";
@@ -102,7 +102,7 @@ document.getElementById("contactForm").addEventListener("submit", async (e) => {
   "Content-Type": "application/json",
   "apikey": "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4",
  
-  "Prefer": "return=minimal",categoryAll:"ሁሉም ርዕሶች",languageAll:"ሁሉም ቋንቋዎች",article4Title:"የእናቶች ጤና በእርግዝና ወቅት",article4Desc:"በተገቢው ጊዜ የቅድመ ወሊድ ክትትል ማድረግ የእናትንና የሕፃኑን ጤና ይጠብቃል።",article5Title:"የሕፃናት ጤና",article5Desc:"ጥሩ አመጋገብ፣ ክትባት፣ ንጽህና እና የእድገት ክትትል የሕፃናትን ጤና ይጠብቃሉ။"
+  "Prefer": "return=minimal"
 },
         body: JSON.stringify(payload)
       }
