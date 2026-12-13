@@ -63,7 +63,7 @@ const staticTopics={
  heart:{om:["Ittisa Dhukkuboota Onnee fi Tiraansii","Sochii qaamaa, dhiibbaa dhiigaa to’achuu, tamboo dhiisuu fi nyaata madaalawaan balaa dhukkuba onnee hir’isuuf gargaara.","Fuulli namaa yoo jallate, harki tokko yoo laafe ykn dubbachuun yoo rakkate tiraansii ta’uu danda’a. Hatattamaan gargaarsa fayyaa waami; yeroo hin qisaasin. Mallattoolee onnee akka dhukkubbii qomaatti fudhadhu."],en:["Preventing heart disease and stroke","Physical activity, blood pressure control, avoiding tobacco and a balanced diet can reduce cardiovascular risk.","Sudden face drooping, arm weakness or speech difficulty may indicate a stroke. Seek emergency help immediately. Treat chest pain or breathing difficulty as urgent."],am:["የልብና የስትሮክ በሽታዎችን መከላከል","አካልን ማንቀሳቀስ፣ የደም ግፊትን መቆጣጠርና ትምባሆን ማስወገድ የልብ በሽታ አደጋን ይቀንሳሉ።","ፊት መዛባት፣ ክንድ መድከም ወይም መናገር መቸገር የስትሮክ ምልክት ሊሆን ይችላል። ወዲያውኑ አስቸኳይ እርዳታ ይፈልጉ።"]}
 };
 function loadStaticTopic(){
- const slug=params.get("topic"),lang=localStorage.getItem("oh_language")||"om",entry=staticTopics[slug],copy=entry&&(entry[lang]||entry.om);
+ let lang="om";try{lang=localStorage.getItem("oh_language")||"om"}catch(e){}const slug=params.get("topic"),entry=staticTopics[slug],copy=entry&&(entry[lang]||entry.om);
  if(!copy){document.getElementById("state").textContent="Article not found. Please return to Health Articles.";return;}
  root.replaceChildren();root.append(node("span","label","OROMO HEALTH • HEALTH EDUCATION"));
  root.append(node("h1","",copy[0]));root.append(node("div","meta",lang==="en"?"Health education":lang==="am"?"የጤና ትምህርት":"Barnoota fayyaa"));
