@@ -154,6 +154,7 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 <hr>
 
 <h3 data-t="changePassword">Password Jijjiiri</h3>
+<input id="currentPassword" type="password" data-p="currentPassword" placeholder="Password amma jiru" autocomplete="current-password">
 <input id="newPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
 <input id="confirmNewPassword" type="password" data-p="confirmNewPassword" placeholder="Password haaraa irra deebi'i" autocomplete="new-password">
 <button onclick="changePassword()" data-t="changePassword">Password Jijjiiri</button>
@@ -195,7 +196,7 @@ password:"Password",register:"Galmaa'i",
 forgot:"Password dagatteetta?",resetTitle:"Password Haaromsi",
 sendReset:"Ergaa haaromsaa ergi",myAccount:"Account Koo",
 yourName:"Maqaa kee",updateName:"Maqaa Jijjiiri",
-changePassword:"Password Jijjiiri",confirmNewPassword:"Password haaraa irra deebi'i",logout:"Ba'i",
+changePassword:"Password Jijjiiri",currentPassword:"Password amma jiru",confirmNewPassword:"Password haaraa irra deebi'i",logout:"Ba'i",
 profilePhoto:"Suuraa Profile",uploadPhoto:"Suuraa Olkaa'i",
 newPasswordTitle:"Password Haaraa Uumi",
 savePassword:"Password Haaromsi",
@@ -222,7 +223,7 @@ password:"Password",register:"Create Account",
 forgot:"Forgot your password?",resetTitle:"Reset Password",
 sendReset:"Send Reset Email",myAccount:"My Account",
 yourName:"Your Name",updateName:"Update Name",
-changePassword:"Change Password",confirmNewPassword:"Confirm new password",logout:"Logout",
+changePassword:"Change Password",currentPassword:"Current password",confirmNewPassword:"Confirm new password",logout:"Logout",
 profilePhoto:"Profile Photo",uploadPhoto:"Upload Photo",
 newPasswordTitle:"Create New Password",
 savePassword:"Save New Password",
@@ -253,6 +254,7 @@ sendReset:"የማስተካከያ ኢሜይል ይላኩ",
 myAccount:"የእኔ መለያ",yourName:"ስምዎ",
 updateName:"ስም ያዘምኑ",
 changePassword:"የይለፍ ቃል ይቀይሩ",
+currentPassword:"አሁን ያለው የይለፍ ቃል",
 confirmNewPassword:"አዲሱን የይለፍ ቃል ድጋሚ ያስገቡ",
 logout:"ውጣ",
 profilePhoto:"የመገለጫ ፎቶ",uploadPhoto:"ፎቶ ይስቀሉ",
@@ -633,16 +635,25 @@ async function submitHealthArticle(){
 }
 
 async function changePassword(){
+  const currentPassword=document.getElementById("currentPassword").value;
   const password=document.getElementById("newPassword").value;
   const confirmation=document.getElementById("confirmNewPassword").value;
 
+  if(!currentPassword || !password || !confirmation)
+    return showMessage(t("required"));
   if(password.length<6) return showMessage(t("short"));
   if(password!==confirmation) return showMessage(t("mismatch"));
+  if(currentPassword===password)
+    return showMessage("Password haaraan kan amma jiru irraa adda ta'uu qaba.");
 
-  const {error}=await supabaseClient.auth.updateUser({password});
+  const {error}=await supabaseClient.auth.updateUser({
+    password,
+    current_password:currentPassword
+  });
 
   if(error) return showMessage(error.message);
 
+  document.getElementById("currentPassword").value="";
   document.getElementById("newPassword").value="";
   document.getElementById("confirmNewPassword").value="";
   showMessage(t("passwordSuccess"));
