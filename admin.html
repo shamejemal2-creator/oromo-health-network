@@ -611,9 +611,7 @@ document.getElementById("loginForm").addEventListener("submit",async event=>{
 
  document.getElementById("login").classList.add("hidden");
  document.getElementById("dashboard").classList.remove("hidden");
- await loadMessages();
- await loadReviewData();
- await loadManagedVideos();
+ await refreshAllDashboardData();
 });
 
 document.getElementById("messages").addEventListener("click",async event=>{
