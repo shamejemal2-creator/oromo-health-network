@@ -40,6 +40,7 @@ function setLanguage(lang){
  document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(dict[key])el.innerHTML=dict[key]});
  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const key=el.dataset.i18nPlaceholder;if(dict[key])el.placeholder=dict[key]});
  document.getElementById("languageSelect").value=selected;
+ document.dispatchEvent(new CustomEvent("oh-language-changed"));
 }
 document.getElementById("languageSelect").addEventListener("change",e=>setLanguage(e.target.value));
 let savedLanguage="om";
