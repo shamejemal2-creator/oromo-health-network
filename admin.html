@@ -219,7 +219,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <div class="stat">Ilaalcha waliigalaa<strong id="videoTotalViews">0</strong></div>
  <div class="stat">Galmee haaraa<strong id="videoEventTotal">0</strong></div>
  <div class="stat">Viidiyoo maxxanfame<strong id="videoPublishedCount">0</strong></div>
+ <div class="stat">Ilaalcha durii (tilmaama)<strong id="videoLegacyViews">0</strong></div>
 </div>
+<p class="meta" id="videoAnalyticsExplanation">Ilaalchi waliigalaa galmee durii fi haaraa of keessatti qaba. Gabaasni guyyaa, torbanii fi ji'aa galmee haaraa yeroo isaa qabuu qofa agarsiisa.</p>
 <h4>Viidiyoowwan ilaalcha baay'ee argatan</h4><div id="videoTopAnalytics"></div>
 <h4>Ilaalcha guyyaa 7 darban</h4><div id="videoDailyAnalytics"></div>
 <h4>Ilaalcha torban 8 darban</h4><div id="videoWeeklyAnalytics"></div>
@@ -936,6 +938,11 @@ async function loadVideoAnalytics(){
  document.getElementById("videoTotalViews").textContent=total.toLocaleString();
  document.getElementById("videoEventTotal").textContent=videoViewEvents.length.toLocaleString();
  document.getElementById("videoPublishedCount").textContent=managedVideoRows.filter(v=>v.is_published).length.toLocaleString();
+ const legacy=Math.max(0,total-videoViewEvents.length);
+ const legacyEl=document.getElementById("videoLegacyViews");
+ if(legacyEl)legacyEl.textContent=legacy.toLocaleString();
+ const explanation=document.getElementById("videoAnalyticsExplanation");
+ if(explanation)explanation.textContent="Ilaalcha waliigalaa "+total.toLocaleString()+" = galmee durii tilmaamaan "+legacy.toLocaleString()+" + galmee haaraa "+videoViewEvents.length.toLocaleString()+". Gabaasni guyyaa, torbanii fi ji'aa galmee haaraa yeroo isaa qabuu qofa agarsiisa. Lakkoofsi durii yeroo isaa hin qabneef gabaasa yeroo keessatti hin mul'atu.";
  const top=[...managedVideoRows].sort((a,b)=>Number(b.views||0)-Number(a.views||0)).slice(0,5);
  const topBox=document.getElementById("videoTopAnalytics");topBox.replaceChildren();
  if(!top.length)topBox.textContent="Viidiyoon hin jiru.";
