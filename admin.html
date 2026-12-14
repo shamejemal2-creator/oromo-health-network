@@ -223,6 +223,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 <p class="meta" id="videoAnalyticsExplanation">Ilaalchi waliigalaa galmee durii fi haaraa of keessatti qaba. Gabaasni guyyaa, torbanii fi ji'aa galmee haaraa yeroo isaa qabuu qofa agarsiisa.</p>
 <h4>Viidiyoowwan ilaalcha baay'ee argatan</h4><div id="videoTopAnalytics"></div>
+<h4>Gabaasa viidiyoo tokkoon tokkoon</h4><div id="videoPerItemAnalytics"></div>
+<h4>Galmee ilaalchaa dhiyoo (20)</h4><div id="videoRecentEvents"></div>
 <h4>Ilaalcha guyyaa 7 darban</h4><div id="videoDailyAnalytics"></div>
 <h4>Ilaalcha torban 8 darban</h4><div id="videoWeeklyAnalytics"></div>
 <h4>Ilaalcha ji'a 12 darban</h4><div id="videoMonthlyAnalytics"></div>
@@ -943,6 +945,39 @@ async function loadVideoAnalytics(){
  if(legacyEl)legacyEl.textContent=legacy.toLocaleString();
  const explanation=document.getElementById("videoAnalyticsExplanation");
  if(explanation)explanation.textContent="Ilaalcha waliigalaa "+total.toLocaleString()+" = galmee durii tilmaamaan "+legacy.toLocaleString()+" + galmee haaraa "+videoViewEvents.length.toLocaleString()+". Gabaasni guyyaa, torbanii fi ji'aa galmee haaraa yeroo isaa qabuu qofa agarsiisa. Lakkoofsi durii yeroo isaa hin qabneef gabaasa yeroo keessatti hin mul'atu.";
+ const eventCounts=new Map();
+ videoViewEvents.forEach(e=>eventCounts.set(e.video_id,(eventCounts.get(e.video_id)||0)+1));
+ const perVideo=document.getElementById("videoPerItemAnalytics");
+ if(perVideo){
+  perVideo.replaceChildren();
+  const table=document.createElement("div");
+  managedVideoRows.forEach(v=>{
+   const recorded=eventCounts.get(v.id)||0;
+   const totalViews=Number(v.views||0);
+   const legacyViews=Math.max(0,totalViews-recorded);
+   const row=document.createElement("article");row.className="message";
+   row.style.margin="8px 0";
+   const title=document.createElement("strong");title.textContent=v.title_om||"Viidiyoo";
+   const detail=document.createElement("p");detail.className="meta";
+   detail.textContent="Waliigala: "+totalViews.toLocaleString()+" | Haaraa yeroo qabuu: "+recorded.toLocaleString()+" | Durii tilmaamaan: "+legacyViews.toLocaleString();
+   row.append(title,detail);table.append(row);
+  });
+  if(!managedVideoRows.length)table.textContent="Viidiyoon galmaa'e hin jiru.";
+  perVideo.append(table);
+ }
+ const recentBox=document.getElementById("videoRecentEvents");
+ if(recentBox){
+  recentBox.replaceChildren();
+  const names=new Map(managedVideoRows.map(v=>[v.id,v.title_om||"Viidiyoo"]));
+  videoViewEvents.slice(0,20).forEach((event,index)=>{
+   const row=document.createElement("p");row.className="meta";
+   row.style.cssText="padding:8px 10px;margin:6px 0;background:#fff;border:1px solid #e0ebf3;border-radius:8px";
+   const date=new Date(event.viewed_at);
+   row.textContent=(index+1)+". "+(names.get(event.video_id)||"Viidiyoo hin beekamne")+" — "+(Number.isNaN(date.getTime())?"Yeroo hin beekamne":date.toLocaleString());
+   recentBox.append(row);
+  });
+  if(!videoViewEvents.length)recentBox.textContent="Galmeen ilaalchaa haaraa amma hin jiru.";
+ }
  const top=[...managedVideoRows].sort((a,b)=>Number(b.views||0)-Number(a.views||0)).slice(0,5);
  const topBox=document.getElementById("videoTopAnalytics");topBox.replaceChildren();
  if(!top.length)topBox.textContent="Viidiyoon hin jiru.";
