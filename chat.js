@@ -36,7 +36,7 @@
   async function setup(sessionOverride){
     const session=sessionOverride===undefined?(await client.auth.getSession()).data.session:sessionOverride;
     currentUser=session?.user||null;
-    const loginBox=$("communityChatLogin"),composer=$("communityChatComposer");
+    const loginBox=$("communityChatLogin"),composer=$("communityChatForm");
     if(!currentUser){
       if(channel){await client.removeChannel(channel);channel=null;}
       feed.replaceChildren();
