@@ -52,6 +52,19 @@ button:disabled{opacity:.5;cursor:not-allowed}
  .tools{grid-template-columns:1fr}
  .comment-tools{grid-template-columns:1fr}
 }
+
+.period-chart-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.period-chart-controls select{max-width:180px}
+.period-chart{display:grid;gap:14px;margin-top:14px}
+.period-group{border:1px solid #dbe7f3;border-radius:12px;padding:14px;background:#f8fbff}
+.period-group h3{font-size:16px;margin:0 0 12px;color:#164a78}
+.metric-line{display:grid;grid-template-columns:minmax(125px,190px) 1fr 48px;gap:10px;align-items:center;margin:9px 0}
+.metric-name{font-size:13px;color:#29445c}
+.metric-track{height:12px;background:#e5edf5;border-radius:20px;overflow:hidden}
+.metric-fill{height:100%;min-width:0;background:linear-gradient(90deg,#2583c7,#63b6e8);border-radius:20px}
+.metric-value{font-size:13px;font-weight:700;text-align:right;color:#183b59}
+@media(max-width:600px){.metric-line{grid-template-columns:105px 1fr 36px;gap:6px}.metric-name{font-size:11px}.period-group{padding:10px}}
+
 </style>
 </head>
 <body>
@@ -125,6 +138,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <div class="stat">Yaada eeggataa<strong id="overviewPendingComments">0</strong></div>
    <div class="stat">Viidiyoo maxxanfame<strong id="overviewVideos">0</strong></div>
    <div class="stat">Ilaalcha viidiyoo waliigalaa<strong id="overviewViews">0</strong></div>
+  </div>
+  <div class="panel" id="periodChartPanel" style="margin-top:16px">
+   <h2>Giraafii Sochii Website</h2>
+   <p class="meta">Jijjiirama galmee website ji'aan ykn waggaadhaan wal bira qabuun ilaali.</p>
+   <div class="period-chart-controls"><label for="periodChartMode">Yeroo:</label><select id="periodChartMode"><option value="month">Ji'aa</option><option value="year">Waggaa</option></select></div>
+   <p id="periodChartStatus" class="meta" role="status">Giraafiin qophaa'aa jira...</p>
+   <div id="periodChart" class="period-chart"></div>
+   <p class="meta">Hubachiisa: Ilaalchi viidiyoo haaraa event yeroo taphatame irratti hundaa'a. Lakkoofsi viidiyoo maxxanfame immoo galmee viidiyoo amma maxxanfame irratti hundaa'a.</p>
   </div>
   <p class="meta">Hubachiisa: Lakkoofsi kun galmee kuufame irraa shallagama. Lakkoofsa daawwattoota adda addaa (unique visitors) ykn fayyadamtoota account hunda hin bakka bu'u.</p>
  </div>
@@ -461,6 +482,56 @@ function renderMessages(){
  });
 }
 
+
+function renderPeriodChart(){
+ const mode=document.getElementById("periodChartMode")?.value||"month";
+ const labels=[
+  ["Ergaa qunnamtii",allMessages],
+  ["Galmee ogeeyyii",professionalRows],
+  ["Barreeffamoota ogeeyyii",articleRows],
+  ["Yaada dubbistootaa",commentRows],
+  ["Galmee viidiyoo amma maxxanfame",managedVideoRows.filter(v=>v.is_published)]
+ ];
+ const periods=new Map();
+ const keyFor=date=>mode==="year"?String(date.getUTCFullYear()):date.getUTCFullYear()+"-"+String(date.getUTCMonth()+1).padStart(2,"0");
+ function add(date,label){
+  if(!date)return;
+  const d=new Date(date);if(Number.isNaN(d.getTime()))return;
+  const key=keyFor(d);
+  if(!periods.has(key))periods.set(key,{key,counts:{}});
+  const row=periods.get(key);row.counts[label]=(row.counts[label]||0)+1;
+ }
+ labels.forEach(([label,items])=>items.forEach(item=>add(item.created_at,label)));
+ videoViewEvents.forEach(event=>add(event.viewed_at,"Ilaalcha viidiyoo haaraa"));
+ const names=[...labels.map(x=>x[0]),"Ilaalcha viidiyoo haaraa"];
+ const data=[...periods.values()].sort((a,b)=>a.key.localeCompare(b.key)).slice(-12);
+ const host=document.getElementById("periodChart");
+ const status=document.getElementById("periodChartStatus");
+ if(!host)return;
+ host.replaceChildren();
+ if(!data.length){
+  if(status)status.textContent="Yeroo gabaasaa keessatti galmeen guyyaa qabu hin argamne.";
+  return;
+ }
+ const max=Math.max(1,...data.flatMap(p=>names.map(n=>p.counts[n]||0)));
+ data.forEach(period=>{
+  const group=document.createElement("section");group.className="period-group";
+  const heading=document.createElement("h3");heading.textContent=mode==="year"?"Waggaa "+period.key:"Ji'a "+period.key;group.append(heading);
+  names.forEach(name=>{
+   const value=period.counts[name]||0;
+   const line=document.createElement("div");line.className="metric-line";
+   const label=document.createElement("span");label.className="metric-name";label.textContent=name;
+   const track=document.createElement("div");track.className="metric-track";
+   const fill=document.createElement("div");fill.className="metric-fill";fill.style.width=(value/max*100)+"%";track.append(fill);
+   const number=document.createElement("span");number.className="metric-value";number.textContent=value.toLocaleString();
+   line.append(label,track,number);group.append(line);
+  });
+  host.append(group);
+ });
+ if(status)status.textContent="Yeroo "+data.length+" agarsiisa; yeroo dhiyoo irraa hanga ji'a/waggaa 12.";
+}
+document.getElementById("periodChartMode")?.addEventListener("change",renderPeriodChart);
+
 function updateSiteOverview(){
  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number(value||0).toLocaleString();};
  put("overviewMessages",allMessages.length);
@@ -482,6 +553,7 @@ async function refreshAllDashboardData(){
  await loadManagedVideos();
  await loadVideoAnalytics();
  updateSiteOverview();
+ renderPeriodChart();
 }
 document.getElementById("refreshSiteOverview").addEventListener("click",refreshAllDashboardData);
 function exportSiteOverview(){
