@@ -186,6 +186,38 @@ alt="Healthcare professionals providing health services">
 </div>
 </section>
 
+<section class="section community-chat-section" id="community-chat">
+  <div class="container">
+    <div class="community-chat-heading">
+      <div>
+        <span class="eyebrow">OROMO HEALTH • COMMUNITY</span>
+        <h2>Marii Miseensotaa</h2>
+        <p>Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.</p>
+      </div>
+      <span class="community-chat-live" id="communityChatLive">Live</span>
+    </div>
+    <div class="community-chat-card">
+      <div class="community-chat-topline">
+        <div><strong>💬 Marii Hawaasaa</strong><small id="communityChatStatus" role="status">Marii fe'aa jira...</small></div>
+        <span class="community-chat-members">Miseensota qofa</span>
+      </div>
+      <div class="community-chat-feed" id="communityChatFeed" aria-live="polite">
+        <p class="community-chat-empty">Ergaawwan marii fe'aa jira...</p>
+      </div>
+      <div id="communityChatLogin" class="community-chat-login" hidden>
+        <p>Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.</p>
+        <a class="btn btn-primary" id="communityChatLoginLink" href="account.html">Seeni / Galmaa'i</a>
+      </div>
+      <form id="communityChatForm" class="community-chat-composer" hidden>
+        <label class="sr-only" for="communityChatInput">Ergaa kee</label>
+        <textarea id="communityChatInput" maxlength="1000" rows="2" placeholder="Ergaa kee barreessi..." required></textarea>
+        <button id="communityChatSend" class="btn btn-primary" type="submit">Ergi</button>
+      </form>
+      <p class="community-chat-note">Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="topics">
 <div class="container">
 
@@ -1689,5 +1721,7 @@ if(lang){
 })();
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="chat.js"></script>
 </body>
 </html>
