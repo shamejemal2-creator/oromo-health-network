@@ -1,0 +1,73 @@
+(() => {
+  const URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+  const KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+  const client = window.supabase.createClient(URL, KEY);
+  const $ = id => document.getElementById(id);
+  const feed=$("communityChatFeed"), form=$("communityChatForm"), input=$("communityChatInput");
+  if(!feed||!form||!input)return;
+  let currentUser=null, channel=null, lastSentAt=0;
+  const copy={
+    om:{loading:"Ergaawwan marii fe'aa jira...",login:"Marii keessatti hirmaachuuf account kee seeni.",send:"Ergi",placeholder:"Ergaa kee barreessi...",empty:"Marii jalqabaa ta'i — ergaa kee barreessi!",failed:"Ergaa erguun hin milkoofne. Irra deebi'i.",ready:"Miseensota waliin yeroo dhugaa keessatti mari'adhu.",online:"Live",offline:"Walqunnamtiin citeera",sending:"Ergaa ergaa jira...",limit:"Ergaa itti aanu erguuf xiqqoo eegi.",max:"Ergaan qubee 1000 ol ta'uu hin qabu.",sent:"Ergaan ergameera.",signIn:"Seeni / Galmaa'i",members:"Miseensota qofa",date:""},
+    en:{loading:"Loading chat messages...",login:"Sign in to your account to join the conversation.",send:"Send",placeholder:"Write your message...",empty:"Start the conversation — send the first message!",failed:"Could not send your message. Please try again.",ready:"Chat with members in real time.",online:"Live",offline:"Connection interrupted",sending:"Sending...",limit:"Please wait a moment before sending another message.",max:"Messages must be 1,000 characters or fewer.",sent:"Message sent.",signIn:"Sign in / Register",members:"Members only",date:""},
+    am:{loading:"የውይይት መልዕክቶችን በመጫን ላይ...",login:"ውይይቱን ለመቀላቀል ወደ መለያዎ ይግቡ።",send:"ላክ",placeholder:"መልዕክትዎን ይጻፉ...",empty:"ውይይቱን ይጀምሩ — የመጀመሪያውን መልዕክት ይላኩ!",failed:"መልዕክቱን መላክ አልተቻለም። እንደገና ይሞክሩ።",ready:"ከአባላት ጋር በቀጥታ ይወያዩ።",online:"ቀጥታ",offline:"ግንኙነቱ ተቋርጧል",sending:"በመላክ ላይ...",limit:"ሌላ መልዕክት ከመላክዎ በፊት ትንሽ ይጠብቁ።",max:"መልዕክቱ ከ1,000 ቁምፊዎች መብለጥ የለበትም።",sent:"መልዕክቱ ተልኳል።",signIn:"ግባ / ተመዝገብ",members:"ለአባላት ብቻ",date:""}
+  };
+  const lang=()=>copy[document.documentElement.lang]||copy.om;
+  function setStatus(message,isError=false){const el=$("communityChatStatus");el.textContent=message;el.classList.toggle("chat-error",isError);}
+  function renderMessage(row){
+    if(!row||feed.querySelector('[data-message-id="'+CSS.escape(row.id)+'"]'))return;
+    const empty=$("communityChatEmpty");if(empty)empty.remove();
+    const item=document.createElement("article");item.className="community-chat-message"+(currentUser&&row.sender_id===currentUser.id?" own":"");item.dataset.messageId=row.id;
+    const meta=document.createElement("div");meta.className="community-chat-meta";
+    const name=document.createElement("strong");name.textContent=row.sender_name||"Member";
+    const time=document.createElement("time");time.dateTime=row.created_at;time.textContent=new Date(row.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
+    meta.append(name,time);
+    const body=document.createElement("p");body.textContent=row.message;
+    item.append(meta,body);feed.append(item);
+  }
+  async function loadMessages(){
+    feed.replaceChildren();setStatus(lang().loading);
+    const {data,error}=await client.from("community_chat_messages").select("id,sender_id,sender_name,message,created_at").order("created_at",{ascending:false}).limit(60);
+    if(error){setStatus("Chat: "+error.message,true);return;}
+    if(!data||!data.length){const p=document.createElement("p");p.id="communityChatEmpty";p.className="community-chat-empty";p.textContent=lang().empty;feed.append(p);}
+    else data.reverse().forEach(renderMessage);
+    feed.scrollTop=feed.scrollHeight;setStatus(lang().ready);
+  }
+  async function setup(){
+    const {data}=await client.auth.getSession();currentUser=data.session?.user||null;
+    const loginBox=$("communityChatLogin"),composer=$("communityChatComposer");
+    if(!currentUser){
+      loginBox.hidden=false;composer.hidden=true;setStatus(lang().login);
+      return;
+    }
+    loginBox.hidden=true;composer.hidden=false;
+    await loadMessages();
+    if(channel)await client.removeChannel(channel);
+    channel=client.channel("ohn-community-chat")
+      .on("postgres_changes",{event:"INSERT",schema:"public",table:"community_chat_messages"},payload=>{
+        renderMessage(payload.new);feed.scrollTop=feed.scrollHeight;
+      }).subscribe(status=>{
+        const live=$("communityChatLive");
+        if(live){live.textContent=status==="SUBSCRIBED"?lang().online:lang().offline;live.classList.toggle("is-offline",status!=="SUBSCRIBED");}
+      });
+  }
+  form.addEventListener("submit",async event=>{
+    event.preventDefault();
+    if(!currentUser){setStatus(lang().login,true);return;}
+    const message=input.value.trim();if(!message)return;
+    if(message.length>1000){setStatus(lang().max,true);return;}
+    if(Date.now()-lastSentAt<1200){setStatus(lang().limit,true);return;}
+    lastSentAt=Date.now();
+    const send=$("communityChatSend");send.disabled=true;send.textContent=lang().sending;
+    const {error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message});
+    send.disabled=false;send.textContent=lang().send;
+    if(error){setStatus(lang().failed+" "+error.message,true);return;}
+    input.value="";setStatus(lang().sent);
+  });
+  $("communityChatLoginLink").addEventListener("click",()=>{});
+  client.auth.onAuthStateChange((event,session)=>{
+    if(event==="SIGNED_IN"||event==="SIGNED_OUT"){currentUser=session?.user||null;setup();}
+  });
+  document.addEventListener("oh-language-changed",()=>{if(currentUser)loadMessages();else setStatus(lang().login);input.placeholder=lang().placeholder;$("communityChatSend").textContent=lang().send;});
+  input.placeholder=lang().placeholder;
+  setup();
+})();
