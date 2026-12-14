@@ -38,6 +38,8 @@
     currentUser=session?.user||null;
     const loginBox=$("communityChatLogin"),composer=$("communityChatComposer");
     if(!currentUser){
+      if(channel){await client.removeChannel(channel);channel=null;}
+      feed.replaceChildren();
       loginBox.hidden=false;composer.hidden=true;setStatus(lang().login);
       return;
     }
