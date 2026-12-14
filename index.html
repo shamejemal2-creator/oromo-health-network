@@ -78,6 +78,7 @@ aria-label="Open menu" aria-expanded="false">☰</button>
 <nav id="mainNav">
 <a href="#home" data-i18n="navHome">Mana</a>
 <a href="#topics" data-i18n="navTopics">Matadureewwan</a>
+<a href="#community-chat">Marii Live</a>
 <a href="#articles" data-i18n="navArticles">Barreeffamoota</a>
 <a href="videos.html" data-i18n="navVideos">Viidiyoowwan</a>
 <a href="professionals.html" data-i18n="navProfessionals">Ogeessota Fayyaa</a>
@@ -191,21 +192,21 @@ alt="Healthcare professionals providing health services">
     <div class="community-chat-heading">
       <div>
         <span class="eyebrow">OROMO HEALTH • COMMUNITY</span>
-        <h2>Marii Miseensotaa</h2>
-        <p>Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.</p>
+        <h2 id="communityChatHeading">Marii Miseensotaa</h2>
+        <p id="communityChatSubheading">Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.</p>
       </div>
       <span class="community-chat-live" id="communityChatLive">Live</span>
     </div>
     <div class="community-chat-card">
       <div class="community-chat-topline">
-        <div><strong>💬 Marii Hawaasaa</strong><small id="communityChatStatus" role="status">Marii fe'aa jira...</small></div>
-        <span class="community-chat-members">Miseensota qofa</span>
+        <div><strong id="communityChatTitle">💬 Marii Hawaasaa</strong><small id="communityChatStatus" role="status">Marii fe'aa jira...</small></div>
+        <span class="community-chat-members" id="communityChatMembers">Miseensota qofa</span>
       </div>
       <div class="community-chat-feed" id="communityChatFeed" aria-live="polite">
         <p class="community-chat-empty">Ergaawwan marii fe'aa jira...</p>
       </div>
       <div id="communityChatLogin" class="community-chat-login" hidden>
-        <p>Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.</p>
+        <p id="communityChatLoginPrompt">Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.</p>
         <a class="btn btn-primary" id="communityChatLoginLink" href="account.html">Seeni / Galmaa'i</a>
       </div>
       <form id="communityChatForm" class="community-chat-composer" hidden>
@@ -213,7 +214,7 @@ alt="Healthcare professionals providing health services">
         <textarea id="communityChatInput" maxlength="1000" rows="2" placeholder="Ergaa kee barreessi..." required></textarea>
         <button id="communityChatSend" class="btn btn-primary" type="submit">Ergi</button>
       </form>
-      <p class="community-chat-note">Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.</p>
+      <p class="community-chat-note" id="communityChatNote">Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.</p>
     </div>
   </div>
 </section>
