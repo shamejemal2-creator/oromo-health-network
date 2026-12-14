@@ -33,8 +33,9 @@
     else data.reverse().forEach(renderMessage);
     feed.scrollTop=feed.scrollHeight;setStatus(lang().ready);
   }
-  async function setup(){
-    const {data}=await client.auth.getSession();currentUser=data.session?.user||null;
+  async function setup(sessionOverride){
+    const session=sessionOverride===undefined?(await client.auth.getSession()).data.session:sessionOverride;
+    currentUser=session?.user||null;
     const loginBox=$("communityChatLogin"),composer=$("communityChatComposer");
     if(!currentUser){
       loginBox.hidden=false;composer.hidden=true;setStatus(lang().login);
@@ -66,7 +67,10 @@
   });
   $("communityChatLoginLink").addEventListener("click",()=>{});
   client.auth.onAuthStateChange((event,session)=>{
-    if(event==="SIGNED_IN"||event==="SIGNED_OUT"){currentUser=session?.user||null;setup();}
+    if(event==="SIGNED_IN"||event==="SIGNED_OUT"){
+      // Defer Supabase work until the auth callback releases its internal lock.
+      setTimeout(()=>setup(session),0);
+    }
   });
   document.addEventListener("oh-language-changed",()=>{updateLabels();if(currentUser)loadMessages();else setStatus(lang().login);});
   updateLabels();
