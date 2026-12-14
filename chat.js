@@ -62,9 +62,10 @@
     if(Date.now()-lastSentAt<1200){setStatus(lang().limit,true);return;}
     lastSentAt=Date.now();
     const send=$("communityChatSend");send.disabled=true;send.textContent=lang().sending;
-    const {error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message});
+    const {data:sentRow,error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message}).select("id,sender_id,sender_name,message,created_at").single();
     send.disabled=false;send.textContent=lang().send;
     if(error){setStatus(lang().failed+" "+error.message,true);return;}
+    if(sentRow){renderMessage(sentRow);feed.scrollTop=feed.scrollHeight;}
     input.value="";setStatus(lang().sent);
   });
   $("communityChatLoginLink").addEventListener("click",()=>{});
