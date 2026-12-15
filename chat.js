@@ -6,7 +6,7 @@
   const feed=$("communityChatFeed"), form=$("communityChatForm"), input=$("communityChatInput");
   if(!feed||!form||!input)return;
   let currentUser=null, channel=null, lastSentAt=0, typingTimer=null, typingActive=false;
-  let lastReadAt=0, unreadIds=new Set(), onlineUsers=new Map(), typingUsers=new Set();
+  let lastReadAt=0, unreadIds=new Set(), onlineUsers=new Map(), typingUsers=new Map(), typingTimers=new Map();
   const readKey=()=>currentUser?"ohn-chat-last-read-"+currentUser.id:null;
   const copy={
     om:{heading:"Marii Miseensotaa",subheading:"Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.",chatTitle:"💬 Marii Hawaasaa",loginPrompt:"Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.",note:"Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.",loading:"Ergaawwan marii fe'aa jira...",login:"Marii keessatti hirmaachuuf account kee seeni.",send:"Ergi",placeholder:"Ergaa kee barreessi...",empty:"Marii jalqabaa ta'i — ergaa kee barreessi!",failed:"Ergaa erguun hin milkoofne. Irra deebi'i.",ready:"Miseensota waliin yeroo dhugaa keessatti mari'adhu.",online:"online",offline:"Walqunnamtiin citeera",sending:"Ergaa ergaa jira...",limit:"Ergaa itti aanu erguuf xiqqoo eegi.",max:"Ergaan qubee 1000 ol ta'uu hin qabu.",sent:"Ergaan ergameera.",signIn:"Seeni / Galmaa'i",members:"Miseensota qofa",typing:"barreessaa jira...",new:"haaraa",people:"miseensa online"},
@@ -20,7 +20,7 @@
   function renderUnread(){const badge=$("communityChatUnread");if(!badge)return;badge.hidden=unreadIds.size===0;badge.textContent=unreadIds.size+" "+lang().new;}
   function markRead(){if(!currentUser||document.hidden||!nearBottom())return;unreadIds.clear();lastReadAt=Date.now();try{localStorage.setItem(readKey(),String(lastReadAt));}catch(e){}renderUnread();}
   function renderOnline(){const el=$("communityChatOnline");if(el)el.textContent="● "+onlineUsers.size+" "+lang().people;}
-  function renderTyping(){const el=$("communityChatTyping");if(!el)return;const names=[...typingUsers].filter(n=>n!==currentUser?.id);el.hidden=names.length===0;el.textContent=names.length?((names.length===1?names[0]:"") +" "+lang().typing):"";}
+  function renderTyping(){const el=$("communityChatTyping");if(!el)return;const names=[...typingUsers.values()];el.hidden=names.length===0;el.textContent=names.length?(names.length===1?names[0]+" "+lang().typing:names.length+" "+lang().people+" "+lang().typing):"";}
   function renderMessage(row){
     if(!row||feed.querySelector('[data-message-id="'+CSS.escape(row.id)+'"]'))return;
     const empty=$("communityChatEmpty");if(empty)empty.remove();
@@ -50,7 +50,7 @@
     currentUser=session?.user||null;
     const loginBox=$("communityChatLogin"),composer=$("communityChatForm");
     if(channel){await client.removeChannel(channel);channel=null;}
-    onlineUsers.clear();typingUsers.clear();renderOnline();renderTyping();
+    onlineUsers.clear();typingUsers.clear();typingTimers.forEach(timer=>clearTimeout(timer));typingTimers.clear();renderOnline();renderTyping();
     if(!currentUser){feed.replaceChildren();loginBox.hidden=false;composer.hidden=true;setStatus(lang().login);return;}
     loginBox.hidden=true;composer.hidden=false;
     await loadMessages();
@@ -59,7 +59,7 @@
         const atBottom=nearBottom();renderMessage(payload.new);if(atBottom&&!document.hidden){feed.scrollTop=feed.scrollHeight;markRead();}
       })
       .on("presence",{event:"sync"},()=>{onlineUsers.clear();const state=channel.presenceState();Object.entries(state).forEach(([key,entries])=>{if(entries&&entries.length)onlineUsers.set(key,entries[0].name||"Member");});renderOnline();})
-      .on("broadcast",{event:"typing"},({payload})=>{if(!payload||payload.userId===currentUser.id)return;const name=payload.name||"Member";typingUsers.add(name);renderTyping();setTimeout(()=>{typingUsers.delete(name);renderTyping();},2500);})
+      .on("broadcast",{event:"typing"},({payload})=>{if(!payload||!payload.userId||payload.userId===currentUser.id)return;const userId=payload.userId;typingUsers.set(userId,payload.name||"Member");const oldTimer=typingTimers.get(userId);if(oldTimer)clearTimeout(oldTimer);const timer=setTimeout(()=>{typingUsers.delete(userId);typingTimers.delete(userId);renderTyping();},3000);typingTimers.set(userId,timer);renderTyping();})
       .subscribe(async status=>{
         const live=$("communityChatLive");
         if(live){live.textContent=status==="SUBSCRIBED"?lang().online:"Offline";live.classList.toggle("is-offline",status!=="SUBSCRIBED");}
