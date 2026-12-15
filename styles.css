@@ -547,3 +547,38 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
  .page-admin .stat{padding:13px 8px;font-size:11px}
  .page-admin .metric-line{grid-template-columns:92px minmax(0,1fr) 34px}
 }
+
+
+/* Donation page — refined contribution experience (visual-only) */
+.page-donation{min-height:100vh;background:radial-gradient(ellipse at 12% 5%,#e4f3ff 0%,transparent 38%),linear-gradient(180deg,#f5faff 0%,#edf5fb 100%)}
+.page-donation .wrap{max-width:790px;margin:0 auto;padding:34px 20px 54px}
+.page-donation .brand{display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #dcebf6;border-radius:13px;background:#ffffffc9;box-shadow:0 5px 18px rgba(20,70,112,.045);font-size:14px;letter-spacing:.8px}
+.page-donation .card{position:relative;overflow:hidden;margin-top:19px;padding:clamp(24px,6vw,48px);border-radius:26px;border-color:#dfebf5;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(20,70,112,.11)}
+.page-donation .card:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,#075da5,#1599dc,#9ad8f5)}
+.page-donation .eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 11px;border:1px solid #d9edfb;border-radius:999px;background:#f0f8ff;color:#0878c9;font-size:10px;letter-spacing:1.15px}
+.page-donation .card h1{max-width:580px;margin:18px 0 12px;font-size:clamp(30px,5.4vw,43px);line-height:1.13;letter-spacing:-1.25px}
+.page-donation .intro{max-width:620px;margin:0 0 26px;font-size:14px;line-height:1.9;color:#657f94}
+.page-donation .field{margin:21px 0}
+.page-donation .field>span{display:block;margin-bottom:9px;color:#244d6b;font-size:12px;font-weight:800}
+.page-donation .field input{min-height:50px;padding:13px 15px;border-color:#dce8f2;border-radius:12px;background:#fbfdff;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.page-donation .field input:focus{outline:0;border-color:#72b9e8;box-shadow:0 0 0 4px rgba(91,174,226,.13)}
+.page-donation .amounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.page-donation .amounts button{min-height:48px;padding:10px 7px;border:1px solid #d9e9f5;border-radius:12px;background:#f6faff;color:#28658f;font-size:13px;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.page-donation .amounts button:hover{transform:translateY(-2px);border-color:#83bee5;background:#eef8ff}
+.page-donation .amounts button.active{border-color:#0877c9;background:linear-gradient(135deg,#0b83d2,#075da5);color:#fff;box-shadow:0 8px 19px rgba(7,105,180,.2)}
+.page-donation .submit{min-height:53px;margin-top:8px;border-radius:13px;background:linear-gradient(110deg,#087fc9,#075da5);box-shadow:0 11px 25px rgba(7,105,180,.2);font-size:14px;transition:transform .2s,box-shadow .2s,filter .2s}
+.page-donation .submit:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 15px 30px rgba(7,105,180,.24);filter:brightness(1.03)}
+.page-donation .status{min-height:24px;margin:13px 0 0;padding:0 2px;color:#42647e;font-size:12px}
+.page-donation .note{margin-top:23px;padding:15px 16px;border:1px solid #e0edf6;border-left:3px solid #1687cc;border-radius:0 12px 12px 0;background:#f5faff;color:#6a8295;font-size:11px;line-height:1.85}
+.page-donation .back{display:inline-flex;align-items:center;gap:7px;margin-top:22px;font-size:12px}
+.page-donation .result{padding:18px 19px;border:1px solid #d8eafa;border-left:4px solid #1687cc;border-radius:13px;background:linear-gradient(145deg,#f0f8ff,#f8fcff);color:#245778;font-size:13px;line-height:1.8}
+.page-donation [hidden]{display:none!important}
+@media(max-width:520px){
+ .page-donation .wrap{padding:22px 14px 38px}
+ .page-donation .card{margin-top:14px;padding:25px 19px;border-radius:21px}
+ .page-donation .card h1{font-size:31px}
+ .page-donation .intro{font-size:13px}
+ .page-donation .amounts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .page-donation .amounts button{min-height:46px}
+ .page-donation .field{margin:18px 0}
+}
