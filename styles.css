@@ -408,3 +408,58 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
  .brand strong{font-size:14px}
  .brand-flag{width:27px;height:18px}
 }
+
+
+/* About, contact and footer — refined premium finish */
+.about-section{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f6faff 100%)}
+.about-grid{align-items:center;gap:clamp(38px,7vw,92px)}
+.about-symbol{position:relative;min-height:330px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.about-symbol:before,.about-symbol:after{content:"";position:absolute;border:1px solid #cfe6f8;border-radius:50%;width:260px;height:260px}
+.about-symbol:after{width:320px;height:320px;border-color:#dfedf8}
+.about-symbol .big-cross{position:relative;z-index:1;width:116px;height:116px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e4f3ff);font-size:88px;font-weight:500;line-height:1}
+.about-symbol>span{position:relative;z-index:1;color:#3d7197;font-size:11px;font-weight:800;letter-spacing:3px}
+.about-grid>div:last-child{max-width:590px}
+.about-grid h2{font-size:clamp(30px,3.4vw,42px);line-height:1.2;margin:14px 0 20px}
+.about-grid p{font-size:14px;line-height:1.95}
+.about-grid .disclaimer{margin-top:22px;padding:16px 18px;border-radius:0 13px 13px 0}
+.contact-section{position:relative;overflow:hidden}
+.contact-grid{align-items:start}
+.contact-grid>div:first-child{padding-top:12px}
+.contact-grid h2{font-size:clamp(32px,3.6vw,43px);margin:14px 0 17px}
+.contact-grid>div>p{max-width:430px;font-size:14px}
+.contact-item{display:inline-flex;align-items:center;gap:14px;margin-top:22px;padding:14px 18px;border:1px solid #e0edf7;border-radius:15px;background:#fff;box-shadow:0 9px 25px rgba(20,70,112,.05)}
+.contact-item>span{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#eaf5ff;color:#0878c9;font-size:21px}
+.contact-item small,.contact-item b{display:block}
+.contact-item small{font-size:10px;color:#8298aa;margin-bottom:4px}
+.contact-item b{font-size:13px;color:#245577;overflow-wrap:anywhere}
+.contact-grid .small-note{font-size:10px;color:#9aabb9;margin-top:9px}
+.contact-form{display:grid;gap:17px}
+.contact-form label{display:grid;gap:8px}
+.contact-form input,.contact-form textarea{width:100%;min-height:48px}
+.contact-form textarea{min-height:125px;resize:vertical}
+.contact-form button{justify-self:start;min-width:155px}
+.form-message{min-height:18px;margin:0;font-size:12px}
+.site-footer{position:relative;overflow:hidden}
+.site-footer:before{content:"";position:absolute;width:360px;height:360px;right:-130px;top:-210px;border:1px solid #ffffff16;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff05;pointer-events:none}
+.footer-top{position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:22px 40px}
+.footer-brand{width:max-content}
+.footer-brand>span:nth-child(2){display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px;row-gap:2px}
+.footer-brand>span:nth-child(2)>strong{grid-column:1/-1}
+.footer-brand>span:nth-child(2)>small{grid-column:1;grid-row:2}
+.footer-brand:after{content:"";display:block;width:34px;height:22px;margin-left:-30px;margin-top:24px;background:url("https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ethiopia.svg") center/cover no-repeat;border-radius:2px;box-shadow:0 2px 5px #0002}
+.footer-top>p{justify-self:end;color:#b8ccdc;font-size:13px}
+.footer-links{grid-column:1/-1;padding-top:19px;border-top:1px solid #ffffff18}
+.footer-links a{font-size:11px;color:#c6d8e6}
+.copyright{position:relative;padding-top:20px}
+@media(max-width:680px){
+ .about-symbol{min-height:230px}
+ .about-symbol .big-cross{width:90px;height:90px;font-size:68px}
+ .about-grid{gap:28px}
+ .contact-grid{gap:28px}
+ .contact-item{max-width:100%}
+ .footer-top{grid-template-columns:1fr;gap:15px}
+ .footer-top>p{justify-self:start;margin:0}
+ .footer-links{grid-column:1;gap:15px 20px}
+ .footer-brand:after{margin-left:-27px;width:30px;height:20px}
+ .contact-form button{width:100%}
+}
