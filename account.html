@@ -613,7 +613,7 @@ async function saveProfessionalProfile(){
       return;
     }
   }
-  if(phone && !/^\\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
+  if(phone && !/^\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
     document.getElementById("professionalProfileStatus").textContent="Lakkoofsi bilbilaa sirrii miti.";
     return;
   }
