@@ -3,6 +3,50 @@
 .video-hero{background:linear-gradient(120deg,#eaf6ff,#f7fbff);padding:65px 0 50px}.video-hero h1{font-size:clamp(32px,5vw,48px);color:#163e60;margin:12px 0}.video-hero p{max-width:650px;color:#668096;line-height:1.8}.video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.video-card{background:#fff;border:1px solid #e4edf5;border-radius:16px;overflow:hidden}.video-art{height:155px;display:grid;place-items:center;background:linear-gradient(135deg,#d8edff,#eef8ff);color:#1680c9;font-size:54px}.video-card:nth-child(2) .video-art{background:linear-gradient(135deg,#e1f7ef,#f1fbf6);color:#239c78}.video-card:nth-child(3) .video-art{background:linear-gradient(135deg,#f0eaff,#faf7ff);color:#806ac9}.video-copy{padding:20px}.video-copy h2{font-size:18px;color:#244b69;margin:0 0 8px}.video-copy p{font-size:13px;color:#74899b;line-height:1.7;margin:0}.coming{display:inline-block;margin-top:14px;padding:6px 10px;border-radius:30px;background:#eef6fc;color:#397aa9;font-size:11px;font-weight:700}.video-note{margin-top:28px;padding:18px 20px;background:#f3f8fc;border-left:3px solid #4b9bd2;border-radius:0 10px 10px 0;color:#60798d;font-size:13px;line-height:1.7}@media(max-width:700px){.video-grid{grid-template-columns:1fr}.video-hero{padding:45px 0 35px}}
 
 .video-filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:12px;align-items:end;margin:24px 0}.video-filter-field{display:flex;flex-direction:column;gap:7px}.video-filter-field label{font-size:13px;font-weight:700;color:#365c78}.video-filter-field input,.video-filter-field select{width:100%;min-height:44px;padding:10px 12px;border:1px solid #cbdce9;border-radius:9px;background:#fff;color:#244b69;font:inherit}.video-filter-clear{min-height:44px;padding:10px 16px;border:0;border-radius:9px;background:#eaf4fb;color:#176da8;font-weight:700;cursor:pointer}.video-empty{padding:22px;border:1px dashed #b8cede;border-radius:12px;text-align:center;color:#60798d;background:#f8fbfe}.video-feature[hidden]{display:none!important}@media(max-width:760px){.video-filters{grid-template-columns:1fr 1fr}.video-filter-search{grid-column:1/-1}.video-filter-clear{width:100%}}@media(max-width:420px){.video-filters{grid-template-columns:1fr}}
+
+/* Premium video library presentation */
+body{background:#fbfdff}
+.video-hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(circle at 88% 15%,rgba(75,165,224,.20),transparent 28%),linear-gradient(120deg,#f3f9ff,#e7f4ff 65%,#f7fbff);border-bottom:1px solid #e4eff7}
+.video-hero:after{content:"▶";position:absolute;z-index:-1;right:9%;top:50%;transform:translateY(-50%);width:170px;height:170px;border-radius:42px;display:grid;place-items:center;background:rgba(255,255,255,.42);border:1px solid rgba(74,150,205,.14);color:rgba(31,125,187,.10);font-size:78px}
+.video-hero .eyebrow{display:inline-flex;padding:7px 11px;border:1px solid #d7eafa;border-radius:30px;background:rgba(255,255,255,.75);letter-spacing:1.3px}
+.video-hero h1{letter-spacing:-1.5px;line-height:1.15}
+.video-hero p{font-size:15px}
+.video-filters{padding:17px;background:#fff;border:1px solid #e5eef6;border-radius:15px;box-shadow:0 8px 25px rgba(25,73,108,.05)}
+.video-filter-field label{font-size:11px;letter-spacing:.2px;color:#456781}
+.video-filter-field input,.video-filter-field select{min-height:47px;border-color:#dce8f1;border-radius:10px;outline:none;transition:border-color .2s,box-shadow .2s}
+.video-filter-field input:focus,.video-filter-field select:focus{border-color:#65aadd;box-shadow:0 0 0 4px rgba(36,137,204,.10)}
+.video-filter-clear{border-radius:10px;transition:background .2s,transform .2s}
+.video-filter-clear:hover{background:#dceefa;transform:translateY(-1px)}
+.video-feature{box-shadow:0 9px 28px rgba(23,68,101,.06);border-color:#e3edf5!important;transition:box-shadow .2s,border-color .2s}
+.video-feature:hover{box-shadow:0 14px 34px rgba(23,68,101,.10);border-color:#cfe4f4!important}
+.video-feature>div:first-child{padding:23px 25px 15px!important}
+.video-feature h2{font-size:20px;line-height:1.4}
+.video-feature iframe{display:block}
+.video-feature>div:last-child{background:#fbfdff;border-top:1px solid #edf2f6}
+.video-feature a{transition:color .2s}
+.video-feature a:hover{color:#075d9f!important;text-decoration:underline}
+.video-grid{gap:19px}
+.video-card{border-radius:16px;box-shadow:0 7px 24px rgba(25,73,108,.05);transition:transform .22s,box-shadow .22s,border-color .22s}
+.video-card:hover{transform:translateY(-4px);box-shadow:0 15px 32px rgba(25,73,108,.10);border-color:#cfe4f4}
+.video-art{height:165px}
+.video-copy{padding:22px}
+.video-copy h2{line-height:1.4}
+.coming{letter-spacing:.15px}
+.video-empty{margin:18px 0;padding:28px 20px;background:#f7fbff;border-color:#c9ddeb;border-radius:14px}
+.video-note{margin-top:30px;border:1px solid #e4eff7;border-left:3px solid #4b9bd2;background:#f4f9fd;border-radius:0 12px 12px 0}
+@media(max-width:760px){
+ .video-hero{padding:45px 0 36px}
+ .video-hero h1{font-size:35px}
+ .video-hero p{font-size:13px}
+ .video-hero:after{right:-45px;opacity:.6}
+ .video-filters{gap:10px;padding:13px}
+ .video-feature>div:first-child{padding:18px 17px 12px!important}
+ .video-feature h2{font-size:17px}
+ .video-feature>div:last-child{padding:13px 16px!important;gap:12px!important}
+ .video-card{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){.video-card,.video-feature,.video-filter-clear,.video-feature a{transition:none}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button><nav id="mainNav"><a href="index.html" data-t="home">Mana</a><a href="index.html#topics" data-t="topics">Matadureewwan</a><a href="index.html#articles" data-t="articles">Barreeffamoota</a><a href="videos.html" data-t="videos">Viidiyoowwan</a><a href="professionals.html" data-t="professionals">Ogeessota Fayyaa</a><a href="account.html" data-t="account">Account Koo</a><select id="languageSelect" aria-label="Select language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select></nav></div></header>
 <main><section class="video-hero"><div class="container"><span class="eyebrow" data-t="eyebrow">BARNOOTA FAYYAA VIIDIYOODHAAN</span><h1 data-t="title">Viidiyoowwan Barnoota Fayyaa</h1><p data-t="intro">Barnoota fayyaa gabaabaa fi salphaa Afaan Oromoo, English fi Afaan Amaaraatiin argachuuf qophiirra jirra.</p></div></section>
