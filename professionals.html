@@ -155,7 +155,7 @@ function render(){
   if(p.bio){const bio=document.createElement("p");bio.className="professional-bio";bio.textContent=p.bio;card.appendChild(bio);}
   if(p.phone){
    const phone=String(p.phone).trim();
-   if(/^\\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
+   if(/^\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
     const contact=document.createElement("a");contact.className="professional-contact";
     contact.href="tel:"+phone.replace(/[^+0-9]/g,"");contact.textContent="☎ "+tr("call");
     card.appendChild(contact);
