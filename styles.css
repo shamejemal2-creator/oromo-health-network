@@ -370,3 +370,41 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
  .page-donation .wrap{margin:22px auto}
  .page-article main{margin:22px auto}
 }
+
+
+/* Oromo Health — finishing polish (visual-only; functionality unchanged) */
+.site-header{position:sticky;top:0;z-index:100}
+.brand{min-width:max-content}
+.brand>span:nth-child(2){display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px;row-gap:2px}
+.brand>span:nth-child(2)>strong{grid-column:1/-1}
+.brand>span:nth-child(2)>small{grid-column:1;align-self:center}
+.brand-flag{grid-column:2;grid-row:2;width:34px;height:22px;margin:0 0 0 2px;object-fit:cover;vertical-align:middle}
+.hero-photo{transition:transform .55s ease,box-shadow .35s ease}
+.hero-art:hover .hero-photo{transform:scale(1.012);box-shadow:0 32px 72px rgba(18,68,108,.24)}
+.health-card{transition:transform .25s ease}
+.hero-art:hover .card-top{transform:translateY(-3px)}
+.hero-art:hover .card-bottom{transform:translateY(3px)}
+.section-heading h2{position:relative;display:inline-block;padding-bottom:12px}
+.section-heading h2:after{content:"";position:absolute;left:0;bottom:0;width:54px;height:3px;border-radius:5px;background:linear-gradient(90deg,#0878c9,#70c4ef)}
+.stats-grid>div{position:relative}
+.stats-grid>div+div:before{content:"";position:absolute;left:-11px;top:12%;height:76%;width:1px;background:#e8f0f6}
+.topic-card,.article-card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.article-image{overflow:hidden}
+.article-image:before{transition:transform .55s ease}
+.article-card:hover .article-image:before{transform:scale(1.06)}
+.read-link{font-weight:800;font-size:12px}
+.contact-form{backdrop-filter:blur(10px)}
+.site-footer a:hover{color:#8ed0ff}
+@media(max-width:680px){
+ .brand>span:nth-child(2){column-gap:7px}
+ .brand strong{font-size:15px}
+ .brand small{font-size:7px;letter-spacing:1.15px}
+ .brand-flag{width:30px;height:20px}
+ .stats-grid>div:nth-child(3):before{display:none}
+ .stats-grid>div{padding:8px 5px}
+}
+@media(max-width:390px){
+ .brand-mark{width:38px;height:38px}
+ .brand strong{font-size:14px}
+ .brand-flag{width:27px;height:18px}
+}
