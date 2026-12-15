@@ -463,7 +463,39 @@ async function uploadAvatar(){
     document.getElementById("avatarPreview").src=photoData.signedUrl;
   }
 
-  message.textContent="Suuraan profile milkaa'inaan olkaa'ameera!";
+  // Publish a separate, consented copy for the public Health Professionals directory.
+  const publicPath=user.id+"/avatar."+extension;
+  const {error:publicUploadError}=await supabaseClient.storage
+    .from("professional-avatars")
+    .upload(publicPath,file,{
+      upsert:true,
+      contentType:file.type
+    });
+
+  if(publicUploadError){
+    message.textContent="Suuraan account keessatti kuufameera; garuu suuraa uummataaf mul'atu qopheessuun hin milkoofne. Bucket professional-avatars qopheessi: "+publicUploadError.message;
+    return;
+  }
+
+  const {data:publicUrlData}=supabaseClient.storage
+    .from("professional-avatars")
+    .getPublicUrl(publicPath);
+  const publicAvatarUrl=publicUrlData?.publicUrl;
+
+  if(publicAvatarUrl){
+    const {error:directoryError}=await supabaseClient
+      .from("professional_profiles")
+      .update({avatar_url:publicAvatarUrl})
+      .eq("user_id",user.id);
+
+    if(directoryError){
+      message.textContent="Suuraan uummataaf qophaa'eera; garuu galmee ogeessaa irratti walqabsiisuun hin milkoofne: "+directoryError.message;
+      return;
+    }
+  }
+
+  message.textContent="Suuraan account kee fi Health Professionals irratti olkaa'ameera. Fuula ogeessotaa haaromsi.";
+
 }
 
 async function updateProfile(){
