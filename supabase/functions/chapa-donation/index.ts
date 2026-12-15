@@ -1,9 +1,12 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
-  "Access-Control-Allow-Origin": "https://oromohealthwebsitevercel.app",
+  // Public donation form: allow browser requests from the deployed site and
+  // alternate Vercel preview/custom domains. No cookies are used.
+  "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 
 const json = (body: unknown, status = 200) =>
