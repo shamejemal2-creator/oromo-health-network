@@ -121,6 +121,9 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 <input id="professionalWorkplace" placeholder="Bakki hojii (dirqama miti)">
 <input id="professionalLicense" placeholder="Lakkoofsa hayyamaa (dirqama miti)">
 <input id="professionalProof" type="url" placeholder="Linkii ragaa hayyamaa (dirqama miti)">
+<input id="professionalAvatarUrl" type="url" placeholder="Linkii suuraa profile (dirqama miti)">
+<textarea id="professionalBio" rows="4" maxlength="500" placeholder="Ibsa gabaabaa waa'ee ogummaa kee (dirqama miti)" style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font:15px Arial;resize:vertical"></textarea>
+<input id="professionalPhone" type="tel" maxlength="25" placeholder="Lakkoofsa bilbilaa uummataaf mul'atu (dirqama miti)">
 <button onclick="saveProfessionalProfile()">Galmee Ogeessaa Ergi / Haaromsi</button>
 <p id="professionalProfileStatus" class="small"></p>
 
@@ -484,7 +487,7 @@ async function loadProfessionalArea(){
   const profileBox=document.getElementById("myProfessionalStatus");
   const {data:profile,error:profileError}=await supabaseClient
     .from("professional_profiles")
-    .select("full_name,profession,workplace,license_number,credential_proof_url,status")
+    .select("full_name,profession,workplace,license_number,credential_proof_url,avatar_url,bio,phone,status")
     .eq("user_id",user.id)
     .maybeSingle();
 
@@ -496,6 +499,9 @@ async function loadProfessionalArea(){
     document.getElementById("professionalWorkplace").value=profile.workplace||"";
     document.getElementById("professionalLicense").value=profile.license_number||"";
     document.getElementById("professionalProof").value=profile.credential_proof_url||"";
+    document.getElementById("professionalAvatarUrl").value=profile.avatar_url||"";
+    document.getElementById("professionalBio").value=profile.bio||"";
+    document.getElementById("professionalPhone").value=profile.phone||"";
     const statusText={pending:"Eeggataa — Admin akka ilaalu eegaa jira.",approved:"Raggaasifameera.",rejected:"Galmeen kee hin raggaasifamne. Odeeffannoo sirreessitee irra deebi'uu dandeessa."};
     profileBox.textContent="Haala galmee: "+(statusText[profile.status]||profile.status);
   }else{
@@ -590,11 +596,30 @@ async function saveProfessionalProfile(){
   const workplace=document.getElementById("professionalWorkplace").value.trim();
   const license_number=document.getElementById("professionalLicense").value.trim();
   const credential_proof_url=document.getElementById("professionalProof").value.trim();
+  const avatar_url=document.getElementById("professionalAvatarUrl").value.trim();
+  const bio=document.getElementById("professionalBio").value.trim();
+  const phone=document.getElementById("professionalPhone").value.trim();
   if(credential_proof_url){
-    try{new URL(credential_proof_url);}catch(e){
+    try{const u=new URL(credential_proof_url);if(!["http:","https:"].includes(u.protocol))throw new Error();}
+    catch(e){
       document.getElementById("professionalProfileStatus").textContent="Linkiin ragaa sirrii miti.";
       return;
     }
+  }
+  if(avatar_url){
+    try{const u=new URL(avatar_url);if(!["http:","https:"].includes(u.protocol))throw new Error();}
+    catch(e){
+      document.getElementById("professionalProfileStatus").textContent="Linkiin suuraa sirrii miti.";
+      return;
+    }
+  }
+  if(phone && !/^\\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
+    document.getElementById("professionalProfileStatus").textContent="Lakkoofsi bilbilaa sirrii miti.";
+    return;
+  }
+  if(bio.length>500){
+    document.getElementById("professionalProfileStatus").textContent="Ibsi gabaabaan qubee 500 caaluu hin qabu.";
+    return;
   }
   const status=document.getElementById("professionalProfileStatus");
   status.textContent="Galmee kee kuusaa jira...";
@@ -604,7 +629,8 @@ async function saveProfessionalProfile(){
   if(lookupError){status.textContent="Dogoggora: "+lookupError.message;return;}
   const values={user_id:data.user.id,full_name,profession,
     workplace:workplace||null,license_number:license_number||null,
-    credential_proof_url:credential_proof_url||null};
+    credential_proof_url:credential_proof_url||null,
+    avatar_url:avatar_url||null,bio:bio||null,phone:phone||null};
   const result=existing
     ? await supabaseClient.from("professional_profiles").update(values).eq("user_id",data.user.id)
     : await supabaseClient.from("professional_profiles").insert(values);
