@@ -23,6 +23,10 @@
 .professional-card h2{font-size:17px;color:#204969;margin:0 0 5px}
 .professional-role{font-size:13px;color:#1479bd;font-weight:700;margin:0 0 9px}
 .professional-workplace{font-size:12px;color:#71879a;margin:0}
+.professional-bio{font-size:13px;line-height:1.7;color:#526f86;margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.professional-contact{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:9px 13px;border-radius:9px;background:#0877c9;color:#fff;text-decoration:none;font-size:12px;font-weight:700}
+.professional-contact:hover{background:#075fa1}
+.professional-avatar.photo{display:block;object-fit:cover}
 .approved-label{display:inline-flex;align-items:center;gap:5px;margin-top:15px;padding:5px 9px;border-radius:20px;background:#e9f8f1;color:#16815e;font-size:10px;font-weight:800}
 .directory-message{padding:26px;border:1px dashed #cbddea;border-radius:14px;text-align:center;color:#688197;background:#fbfdff}
 .directory-note{margin:30px 0 0;padding:15px 17px;border-radius:12px;background:#f2f8fd;color:#617b91;font-size:12px;line-height:1.7}
@@ -110,9 +114,9 @@ const SUPABASE_URL="https://iybwlbehonqjohkhrbee.supabase.co";
 const SUPABASE_KEY="sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const copy={
- om:{home:"Mana",articles:"Barreeffamoota",directory:"Ogeessota Fayyaa",account:"Account",eyebrow:"NETWORK OGEESSOTA FAYYAA",title:"Ogeessota Fayyaa",intro:"Ogeessota fayyaa OROMO HEALTH keessatti galmeen isaanii Adminiin sakatta'amee ragga'e barbaadi.",search:"Maqaa, ogummaa ykn bakka hojii barbaadi...",loading:"Ogeessota fayyaa fe'aa jira...",empty:"Ammaaf ogeessi ragga'e hin jiru.",noMatch:"Maqaa ykn ogummaa kanaan ogeessi hin argamne.",count:"Ogeessa ragga'e",work:"Bakka hojii",approved:"Ragga'eera – OROMO HEALTH",note:"Ogeessota galmeen isaanii OROMO HEALTH Adminiin ragga'e qofa asitti agarsiifna. Raggaasuun kun mirkaneessa OROMO HEALTH ti; hayyama mootummaa bakka hin bu'u. Odeeffannoon kun gorsa yaalaa dhuunfaa bakka hin bu'u.",error:"Fuulli ogeessotaa yeroo ammaa odeeffannoo argachuu hin dandeenye. Fuula kana booda irra deebi'ii yaali."},
- en:{home:"Home",articles:"Articles",directory:"Health Professionals",account:"Account",eyebrow:"HEALTH PROFESSIONAL NETWORK",title:"Health Professionals",intro:"Find healthcare professionals whose OROMO HEALTH profiles have been reviewed and approved by the administrator.",search:"Search by name, profession or workplace...",loading:"Loading health professionals...",empty:"There are no approved professionals yet.",noMatch:"No professionals match your search.",count:"approved professionals",work:"Workplace",approved:"Approved by OROMO HEALTH",note:"Only profiles reviewed and approved by the OROMO HEALTH administrator appear here. This approval is an OROMO HEALTH review, not government licensure verification. This directory does not replace personal medical advice.",error:"The directory could not load right now. Please try again later."},
- am:{home:"መነሻ",articles:"ጽሑፎች",directory:"የጤና ባለሙያዎች",account:"መለያ",eyebrow:"የጤና ባለሙያዎች ኔትወርክ",title:"የጤና ባለሙያዎች",intro:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ የጤና ባለሙያዎችን ያግኙ።",search:"በስም፣ በሙያ ወይም በሥራ ቦታ ይፈልጉ...",loading:"የጤና ባለሙያዎችን በመጫን ላይ...",empty:"እስካሁን የጸደቀ ባለሙያ የለም።",noMatch:"ከፍለጋዎ ጋር የሚዛመድ ባለሙያ አልተገኘም።",count:"የጸደቁ ባለሙያዎች",work:"የሥራ ቦታ",approved:"በOROMO HEALTH የጸደቀ",note:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ መገለጫዎች ብቻ እዚህ ይታያሉ። ይህ ማረጋገጫ የOROMO HEALTH ግምገማ ነው፤ የመንግሥት የሙያ ፈቃድ ማረጋገጫን አይተካም። ይህ መረጃ የግል የሕክምና ምክርን አይተካም።",error:"የባለሙያዎች ዝርዝር አሁን መጫን አልቻለም። እባክዎ ቆይተው ይሞክሩ።"}
+ om:{home:"Mana",articles:"Barreeffamoota",directory:"Ogeessota Fayyaa",account:"Account",eyebrow:"NETWORK OGEESSOTA FAYYAA",title:"Ogeessota Fayyaa",intro:"Ogeessota fayyaa OROMO HEALTH keessatti galmeen isaanii Adminiin sakatta'amee ragga'e barbaadi.",search:"Maqaa, ogummaa ykn bakka hojii barbaadi...",loading:"Ogeessota fayyaa fe'aa jira...",empty:"Ammaaf ogeessi ragga'e hin jiru.",noMatch:"Maqaa ykn ogummaa kanaan ogeessi hin argamne.",count:"Ogeessa ragga'e",work:"Bakka hojii",bio:"Waa'ee ogeessaa",call:"Bilbili",approved:"Ragga'eera – OROMO HEALTH",note:"Ogeessota galmeen isaanii OROMO HEALTH Adminiin ragga'e qofa asitti agarsiifna. Raggaasuun kun mirkaneessa OROMO HEALTH ti; hayyama mootummaa bakka hin bu'u. Odeeffannoon kun gorsa yaalaa dhuunfaa bakka hin bu'u.",error:"Fuulli ogeessotaa yeroo ammaa odeeffannoo argachuu hin dandeenye. Fuula kana booda irra deebi'ii yaali."},
+ en:{home:"Home",articles:"Articles",directory:"Health Professionals",account:"Account",eyebrow:"HEALTH PROFESSIONAL NETWORK",title:"Health Professionals",intro:"Find healthcare professionals whose OROMO HEALTH profiles have been reviewed and approved by the administrator.",search:"Search by name, profession or workplace...",loading:"Loading health professionals...",empty:"There are no approved professionals yet.",noMatch:"No professionals match your search.",count:"approved professionals",work:"Workplace",bio:"About",call:"Call",approved:"Approved by OROMO HEALTH",note:"Only profiles reviewed and approved by the OROMO HEALTH administrator appear here. This approval is an OROMO HEALTH review, not government licensure verification. This directory does not replace personal medical advice.",error:"The directory could not load right now. Please try again later."},
+ am:{home:"መነሻ",articles:"ጽሑፎች",directory:"የጤና ባለሙያዎች",account:"መለያ",eyebrow:"የጤና ባለሙያዎች ኔትወርክ",title:"የጤና ባለሙያዎች",intro:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ የጤና ባለሙያዎችን ያግኙ።",search:"በስም፣ በሙያ ወይም በሥራ ቦታ ይፈልጉ...",loading:"የጤና ባለሙያዎችን በመጫን ላይ...",empty:"እስካሁን የጸደቀ ባለሙያ የለም።",noMatch:"ከፍለጋዎ ጋር የሚዛመድ ባለሙያ አልተገኘም።",count:"የጸደቁ ባለሙያዎች",work:"የሥራ ቦታ",bio:"ስለ ባለሙያው",call:"ይደውሉ",approved:"በOROMO HEALTH የጸደቀ",note:"በOROMO HEALTH አስተዳዳሪ የተመረመሩና የጸደቁ መገለጫዎች ብቻ እዚህ ይታያሉ። ይህ ማረጋገጫ የOROMO HEALTH ግምገማ ነው፤ የመንግሥት የሙያ ፈቃድ ማረጋገጫን አይተካም። ይህ መረጃ የግል የሕክምና ምክርን አይተካም።",error:"የባለሙያዎች ዝርዝር አሁን መጫን አልቻለም። እባክዎ ቆይተው ይሞክሩ።"}
 };
 let language="om";
 try{language=localStorage.getItem("oh_language")||"om";}catch(error){}
@@ -134,18 +138,36 @@ function render(){
  if(!filtered.length){const empty=document.createElement("div");empty.className="directory-message";empty.textContent=allProfessionals.length?tr("noMatch"):tr("empty");grid.appendChild(empty);return;}
  filtered.forEach(p=>{
   const card=document.createElement("article");card.className="professional-card";
-  const avatar=document.createElement("div");avatar.className="professional-avatar";avatar.textContent=(p.full_name||"O").trim().charAt(0).toUpperCase();
+  let avatar;
+  if(p.avatar_url && /^https?:\\/\\//i.test(p.avatar_url)){
+   avatar=document.createElement("img");avatar.className="professional-avatar photo";
+   avatar.src=p.avatar_url;avatar.alt=(p.full_name||"")+" profile photo";
+   avatar.loading="lazy";avatar.referrerPolicy="no-referrer";
+   avatar.onerror=()=>{const fallback=document.createElement("div");fallback.className="professional-avatar";fallback.textContent=(p.full_name||"O").trim().charAt(0).toUpperCase();avatar.replaceWith(fallback);};
+  }else{
+   avatar=document.createElement("div");avatar.className="professional-avatar";
+   avatar.textContent=(p.full_name||"O").trim().charAt(0).toUpperCase();
+  }
   const name=document.createElement("h2");name.textContent=p.full_name||"";
   const role=document.createElement("p");role.className="professional-role";role.textContent=p.profession||"";
   card.append(avatar,name,role);
   if(p.workplace){const workplace=document.createElement("p");workplace.className="professional-workplace";workplace.textContent=tr("work")+": "+p.workplace;card.appendChild(workplace);}
+  if(p.bio){const bio=document.createElement("p");bio.className="professional-bio";bio.textContent=p.bio;card.appendChild(bio);}
+  if(p.phone){
+   const phone=String(p.phone).trim();
+   if(/^\\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
+    const contact=document.createElement("a");contact.className="professional-contact";
+    contact.href="tel:"+phone.replace(/[^+0-9]/g,"");contact.textContent="☎ "+tr("call");
+    card.appendChild(contact);
+   }
+  }
   const approved=document.createElement("span");approved.className="approved-label";approved.textContent="✓ "+tr("approved");card.appendChild(approved);
   grid.appendChild(card);
  });
 }
 async function loadProfessionals(){
  try{
-  const {data,error}=await db.from("public_professional_directory").select("full_name,profession,workplace").order("full_name",{ascending:true});
+  const {data,error}=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone").order("full_name",{ascending:true});
   if(error)throw error;
   allProfessionals=data||[];render();
  }catch(err){
