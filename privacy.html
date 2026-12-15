@@ -19,6 +19,41 @@
 .policy-language{border:1px solid #dce8f2;border-radius:9px;padding:10px 12px;background:#f8fbff;color:#24577e;font:inherit}
 .policy-section[hidden]{display:none}
 @media(max-width:600px){.policy-wrap{margin:20px auto}.policy-card{padding:20px}.policy-card p,.policy-card li{font-size:13px}}
+
+/* Premium privacy policy layout */
+body{background:linear-gradient(180deg,#f4f9fe 0,#fbfdff 420px,#fbfdff 100%)}
+.policy-wrap{max-width:920px;margin:34px auto 64px}
+.policy-card{position:relative;overflow:hidden;border:1px solid #e1edf6;border-radius:20px;box-shadow:0 16px 44px rgba(24,70,104,.075)}
+.policy-card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#0877c9,#5ab5e8,#a6dcf6)}
+.policy-top{padding-bottom:18px;border-bottom:1px solid #edf2f7}
+.policy-top>a{display:inline-flex;align-items:center;gap:8px;letter-spacing:.7px;font-size:13px}
+.policy-top>a:before{content:"✓";width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:#eaf6ff;color:#1479bd}
+.policy-language{min-height:42px;border-color:#d8e7f2;border-radius:10px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.policy-language:focus{outline:none;border-color:#65aadd;box-shadow:0 0 0 4px rgba(36,137,204,.11)}
+.policy-card h1{letter-spacing:-1px;line-height:1.2;margin-top:8px}
+.policy-date{display:inline-block;margin:0 0 14px;padding:6px 10px;border-radius:30px;background:#eff7fd;color:#527b99}
+.policy-card h2{display:flex;align-items:center;gap:10px;padding-top:5px;font-size:18px;letter-spacing:-.2px}
+.policy-card h2:before{content:"";width:4px;height:19px;flex:0 0 4px;border-radius:4px;background:linear-gradient(#1686cb,#79c3e9)}
+.policy-card p,.policy-card li{font-size:14px;line-height:1.9}
+.policy-card ul{padding-left:23px;margin:12px 0 18px}
+.policy-card li{padding:3px 0 3px 3px}
+.policy-card li::marker{color:#3b91c7}
+.policy-card strong{color:#244e6e}
+.policy-card section>p:last-child{margin-top:22px;padding:14px 16px;border:1px solid #e4eff7;border-radius:12px;background:#f6faff}
+.site-header{box-shadow:0 5px 24px rgba(20,65,100,.045)}
+.site-footer{margin-top:0}
+.site-footer .container{padding-top:28px;padding-bottom:28px}
+@media(max-width:600px){
+ .policy-wrap{margin:17px auto 38px;padding:0 13px}
+ .policy-card{padding:22px 18px;border-radius:16px}
+ .policy-top{align-items:flex-start}
+ .policy-card h1{font-size:27px}
+ .policy-card h2{font-size:16px;margin-top:23px}
+ .policy-card p,.policy-card li{font-size:13px;line-height:1.85}
+ .policy-language{max-width:155px}
+}
+@media(prefers-reduced-motion:reduce){.policy-language{transition:none}}
+
 </style>
 </head>
 <body>
