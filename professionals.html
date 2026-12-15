@@ -139,7 +139,7 @@ function render(){
  filtered.forEach(p=>{
   const card=document.createElement("article");card.className="professional-card";
   let avatar;
-  if(p.avatar_url && /^https?:\\/\\//i.test(p.avatar_url)){
+  if(p.avatar_url && (p.avatar_url.startsWith("https://") || p.avatar_url.startsWith("http://"))){
    avatar=document.createElement("img");avatar.className="professional-avatar photo";
    avatar.src=p.avatar_url;avatar.alt=(p.full_name||"")+" profile photo";
    avatar.loading="lazy";avatar.referrerPolicy="no-referrer";
@@ -167,9 +167,14 @@ function render(){
 }
 async function loadProfessionals(){
  try{
-  const {data,error}=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone").order("full_name",{ascending:true});
-  if(error)throw error;
-  allProfessionals=data||[];render();
+  let result=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone").order("full_name",{ascending:true});
+  // Backward-compatible fallback while PostgREST refreshes its view schema cache.
+  if(result.error){
+   console.warn("Extended directory fields unavailable; loading basic approved profiles:",result.error);
+   result=await db.from("public_professional_directory").select("full_name,profession,workplace").order("full_name",{ascending:true});
+  }
+  if(result.error)throw result.error;
+  allProfessionals=result.data||[];render();
  }catch(err){
   console.error("Professional directory:",err);
   grid.innerHTML="";
