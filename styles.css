@@ -582,3 +582,50 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
  .page-donation .amounts button{min-height:46px}
  .page-donation .field{margin:18px 0}
 }
+
+
+/* Health article reading page — editorial finish (visual-only) */
+.page-article{background:linear-gradient(180deg,#f4f9fd 0%,#f8fbfe 55%,#fff 100%)}
+.page-article>header{position:sticky;top:0;z-index:50;padding:15px max(20px,calc((100% - 1160px)/2));backdrop-filter:blur(14px)}
+.page-article .brand{font-size:17px;letter-spacing:.65px}
+.page-article .brand small{margin-top:3px;font-size:8px;letter-spacing:1.7px}
+.page-article nav{display:flex;align-items:center;gap:22px}
+.page-article nav a{margin:0;font-size:12px;transition:color .2s}
+.page-article nav a:hover{color:#0878c9}
+.page-article main{max-width:960px;margin:38px auto 55px}
+.page-article .back{display:inline-flex;align-items:center;gap:7px;margin:0 0 18px;padding:9px 13px;border:1px solid #e0edf6;border-radius:10px;background:#ffffffc9;font-size:12px;transition:background .2s,transform .2s}
+.page-article .back:hover{background:#edf7ff;transform:translateX(-2px)}
+.page-article .article{position:relative;overflow:hidden;border-color:#e2edf6;background:#fff;box-shadow:0 22px 65px rgba(20,70,112,.075)}
+.page-article .article:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0878c9,#78c8ee)}
+.page-article .label{padding:7px 12px;border:1px solid #dceefa;background:#f0f8ff;font-size:10px;letter-spacing:.7px}
+.page-article h1{max-width:780px;margin:19px 0 13px;font-size:clamp(30px,5vw,46px);line-height:1.17;letter-spacing:-1.25px}
+.page-article .meta{margin-bottom:22px;font-size:12px;line-height:1.8}
+.page-article .author-card{display:flex;flex-direction:column;gap:3px;margin-bottom:22px;padding:16px 18px;border:1px solid #e1edf6;border-radius:14px;background:linear-gradient(120deg,#f5faff,#eef7fd);font-size:12px;line-height:1.7}
+.page-article .author-name{font-size:14px;font-weight:800}
+.page-article .views{padding:7px 12px;border:1px solid #dceefa;background:#f3f9fe;font-size:11px}
+.page-article .share-tools{align-items:center;padding-bottom:22px;border-bottom:1px solid #edf2f7}
+.page-article .share-tools button,.page-article .comment-form button{padding:11px 16px;font-size:12px;transition:transform .2s,filter .2s}
+.page-article .share-tools button:hover,.page-article .comment-form button:hover{transform:translateY(-1px);filter:brightness(.97)}
+.page-article .content{font-size:16px;line-height:2;color:#38566e;overflow-wrap:anywhere}
+.page-article .note{margin-top:32px;padding:17px 19px;border:1px solid #e0edf6;border-left:4px solid #1687cc;border-radius:0 13px 13px 0;background:#f5faff;line-height:1.85}
+.page-article .comments{margin-top:36px;padding-top:29px;border-color:#e6eef5}
+.page-article .comments h2{font-size:23px;letter-spacing:-.5px}
+.page-article .comment-form textarea{min-height:125px;padding:14px;border-radius:12px;background:#fbfdff;font-size:14px;transition:border-color .2s,box-shadow .2s}
+.page-article .comment-form textarea:focus{outline:0;border-color:#72b9e8;box-shadow:0 0 0 4px rgba(91,174,226,.13)}
+.page-article .comment-item{padding:16px;border-color:#e2edf5;border-radius:13px;background:#f8fbfe;line-height:1.75}
+.page-article .comment-author{font-weight:800}
+.page-article .comment-refresh,.page-article .comment-reply-button{transition:background .2s,transform .2s}
+.page-article .comment-refresh:hover,.page-article .comment-reply-button:hover{transform:translateY(-1px);background:#dceefa}
+.page-article footer{border-top:1px solid #e8f0f6;background:#fff;line-height:1.8}
+@media(max-width:620px){
+ .page-article>header{padding:13px 18px;gap:10px}
+ .page-article nav{gap:13px;flex-wrap:wrap}
+ .page-article nav a{font-size:11px}
+ .page-article main{margin:22px auto 35px;padding:0 14px}
+ .page-article .article{padding:25px 19px}
+ .page-article h1{font-size:30px;letter-spacing:-.7px}
+ .page-article .content{font-size:15px;line-height:1.9}
+ .page-article .share-tools{gap:8px}
+ .page-article .share-tools button{flex:1 1 42%;padding:10px 8px}
+ .page-article .comment-form button{width:100%;justify-self:stretch}
+}
