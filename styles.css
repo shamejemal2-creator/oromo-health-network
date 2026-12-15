@@ -307,3 +307,66 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Premium treatment for standalone account, admin, donation and article pages */
+.page-account,.page-admin,.page-donation,.page-article{background:#f3f8fd;color:#173b58}
+.page-account header,.page-admin header{
+  background:linear-gradient(120deg,#0b4779,#087fc9);
+  box-shadow:0 10px 30px rgba(12,69,111,.16)
+}
+.page-account main{max-width:520px;margin:32px auto;padding:20px}
+.page-account .card,.page-admin .panel,.page-donation .card,.page-article .article{
+  border:1px solid #e1edf6;border-radius:22px;
+  box-shadow:0 18px 48px rgba(20,70,112,.09)
+}
+.page-account .card{padding:clamp(22px,5vw,32px)}
+.page-account h2,.page-account h3{color:#124b78}
+.page-account input,.page-account textarea,.page-account select,
+.page-admin input,.page-admin textarea,.page-admin select,
+.page-donation input,.page-article textarea{
+  border:1px solid #d7e5f0;border-radius:11px;
+  background:#fcfdff;color:#234a67
+}
+.page-account input:focus,.page-account textarea:focus,
+.page-admin input:focus,.page-admin textarea:focus,
+.page-donation input:focus,.page-article textarea:focus{
+  outline:0;border-color:#72b9e8;box-shadow:0 0 0 4px rgba(91,174,226,.13)
+}
+.page-account button,.page-admin button,.page-donation .submit{
+  border-radius:11px;background:linear-gradient(135deg,#0b83d2,#075da5);
+  box-shadow:0 8px 20px rgba(7,105,180,.16);font-weight:700
+}
+.page-account button:hover,.page-admin button:hover,.page-donation .submit:hover{filter:brightness(.96);transform:translateY(-1px)}
+.page-account button.secondary,.page-admin button.secondary{background:#eaf4fc;color:#17699f;box-shadow:none}
+.page-account .profile-photo{border:4px solid #d8edff;box-shadow:0 8px 22px rgba(21,92,145,.12)}
+.page-admin main{max-width:1180px}
+.page-admin .panel{padding:24px}
+.page-admin .stat{border:1px solid #dcecf8;background:linear-gradient(145deg,#f5faff,#eaf5ff);border-radius:15px}
+.page-admin .stat strong{color:#0878c9}
+.page-admin .message{border-radius:15px;border-color:#e2edf5;box-shadow:0 5px 18px rgba(20,70,112,.035)}
+.page-admin .message-details{background:#f2f8fd}
+.page-donation .wrap{max-width:800px;margin:48px auto}
+.page-donation .card{border-radius:24px;box-shadow:0 22px 60px rgba(20,70,112,.1)}
+.page-donation .brand{display:inline-flex;align-items:center;gap:8px;font-size:16px}
+.page-donation .card h1{color:#123d5e;letter-spacing:-1.2px}
+.page-donation .amounts button{border-radius:12px;transition:.2s}
+.page-donation .amounts button.active{background:linear-gradient(135deg,#0b83d2,#075da5)}
+.page-donation .result{border:1px solid #dcecf8;border-radius:14px;background:#f0f8ff}
+.page-article header{
+  background:rgba(255,255,255,.96);border-bottom:1px solid #e3edf6;
+  box-shadow:0 5px 22px rgba(20,70,112,.04)
+}
+.page-article .article{border-radius:22px;padding:clamp(22px,5vw,55px)}
+.page-article h1{color:#123d5e;letter-spacing:-1px}
+.page-article .author-card,.page-article .note{border-radius:14px;background:#eff7fe}
+.page-article .share-tools button,.page-article .comment-form button{border-radius:11px}
+.page-article .share-primary,.page-article .comment-form button{background:linear-gradient(135deg,#0b83d2,#075da5)}
+@media(max-width:680px){
+ .page-account main{margin:20px auto;padding:16px}
+ .page-admin header{padding:20px 16px}
+ .page-admin main{padding:0 12px}
+ .page-admin .panel{padding:17px}
+ .page-donation .wrap{margin:22px auto}
+ .page-article main{margin:22px auto}
+}
