@@ -1,8 +1,6 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 
 const corsHeaders = {
-  // Public donation form: allow browser requests from the deployed site and
-  // alternate Vercel preview/custom domains. No cookies are used.
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
@@ -10,7 +8,10 @@ const corsHeaders = {
 };
 
 const json = (body: unknown, status = 200) =>
-  new Response(JSON.stringify(body), { status, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, "Content-Type": "application/json" },
+  });
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
@@ -19,7 +20,9 @@ Deno.serve(async (req) => {
   const chapaKey = Deno.env.get("CHAPA_SECRET_KEY");
   const supabaseUrl = Deno.env.get("SUPABASE_URL");
   const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
-  if (!chapaKey || !supabaseUrl || !serviceKey) return json({ error: "Payment service is not configured." }, 500);
+  if (!chapaKey || !supabaseUrl || !serviceKey) {
+    return json({ error: "Payment service is not configured." }, 500);
+  }
 
   const db = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
 
@@ -31,15 +34,19 @@ Deno.serve(async (req) => {
       const donorName = String(body.name || "").trim().replace(/\s+/g, " ");
       const donorEmail = String(body.email || "").trim().toLowerCase();
       const amountEtb = Number(body.amount);
+
       if (donorName.length < 2 || donorName.length > 100) return json({ error: "Maqaa sirrii galchi." }, 400);
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorEmail) || donorEmail.length > 254) return json({ error: "Email sirrii galchi." }, 400);
-      if (!Number.isFinite(amountEtb) || !Number.isInteger(amountEtb) || amountEtb < 1 || amountEtb > 1000000) return json({ error: "Donation amount must be a whole ETB amount between 1 and 1,000,000." }, 400);
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(donorEmail) || donorEmail.length > 254) {
+        return json({ error: "Email sirrii galchi." }, 400);
+      }
+      if (!Number.isFinite(amountEtb) || !Number.isInteger(amountEtb) || amountEtb < 1 || amountEtb > 1000000) {
+        return json({ error: "Donation amount must be a whole ETB amount between 1 and 1,000,000." }, 400);
+      }
 
       const merchantReference = "OH" + crypto.randomUUID().replaceAll("-", "").slice(0, 18);
-      const amountCents = amountEtb * 100;
       const nameParts = donorName.split(" ");
-      const firstName = nameParts.shift() || "Oromo";
-      const lastName = nameParts.join(" ") || "Health Supporter";
+      const firstName = (nameParts.shift() || "Oromo").slice(0, 35);
+      const lastName = (nameParts.join(" ") || "Health Supporter").slice(0, 35);
 
       const { error: insertError } = await db.from("donations").insert({
         merchant_reference: merchantReference,
@@ -51,70 +58,89 @@ Deno.serve(async (req) => {
       });
       if (insertError) throw insertError;
 
-      const chapaResponse = await fetch("https://api.chapa.global/v2/payments/hosted", {
+      // Chapa's documented transaction initialization API uses ETB units,
+      // tx_ref, and separate first_name/last_name/email fields.
+      const chapaResponse = await fetch("https://api.chapa.co/v1/transaction/initialize", {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${chapaKey}`,
           "Content-Type": "application/json",
-          "Idempotency-Key": merchantReference,
         },
         body: JSON.stringify({
-          amount: amountCents,
+          amount: String(amountEtb),
           currency: "ETB",
-          merchant_reference: merchantReference,
-          customer: { first_name: firstName, last_name: lastName, email: donorEmail },
+          email: donorEmail,
+          first_name: firstName,
+          last_name: lastName,
+          tx_ref: merchantReference,
           return_url: `https://oromohealthwebsitevercel.vercel.app/donation.html?reference=${merchantReference}`,
-          meta: { purpose: "Oromo Health community donation" },
+          customization: {
+            title: "Oromo Health",
+            description: "Community health education donation",
+          },
+          meta: { payment_reason: "Oromo Health community donation" },
         }),
       });
+
       const chapaData = await chapaResponse.json().catch(() => ({}));
       const checkoutUrl = chapaData?.data?.checkout_url;
-      if (!chapaResponse.ok || chapaData?.status !== "success" || typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
+      if (!chapaResponse.ok || chapaData?.status !== "success" ||
+          typeof checkoutUrl !== "string" || !checkoutUrl.startsWith("https://")) {
+        console.error("Chapa initialize failed:", chapaResponse.status, chapaData);
         await db.from("donations").update({ status: "failed" }).eq("merchant_reference", merchantReference);
         return json({ error: chapaData?.message || "Chapa could not initialize this payment." }, 502);
       }
 
-      await db.from("donations").update({ chapa_checkout_url: checkoutUrl }).eq("merchant_reference", merchantReference);
+      const { error: updateError } = await db.from("donations")
+        .update({ chapa_checkout_url: checkoutUrl })
+        .eq("merchant_reference", merchantReference);
+      if (updateError) throw updateError;
+
       return json({ checkout_url: checkoutUrl });
     }
 
     if (action === "verify") {
       const reference = String(body.reference || "");
       if (!/^OH[a-f0-9]{18}$/.test(reference)) return json({ error: "Invalid donation reference." }, 400);
+
       const { data: donation, error: lookupError } = await db.from("donations")
         .select("merchant_reference,amount_etb,currency,status")
-        .eq("merchant_reference", reference).maybeSingle();
+        .eq("merchant_reference", reference)
+        .maybeSingle();
       if (lookupError) throw lookupError;
       if (!donation) return json({ error: "Donation record not found." }, 404);
       if (donation.status === "paid") return json({ status: "paid" });
 
-      const verifyResponse = await fetch(`https://api.chapa.global/v2/payments/${encodeURIComponent(reference)}/verify`, {
-        headers: { "Authorization": `Bearer ${chapaKey}` },
-      });
+      const verifyResponse = await fetch(
+        `https://api.chapa.co/v1/transaction/verify/${encodeURIComponent(reference)}`,
+        { headers: { "Authorization": `Bearer ${chapaKey}` } },
+      );
       const verifyPayload = await verifyResponse.json().catch(() => ({}));
       const payment = verifyPayload?.data;
-      const expectedCents = Number(donation.amount_etb) * 100;
+
       const verified = verifyResponse.ok &&
-        payment?.status === "SUCCESS" &&
-        Number(payment?.amount) === expectedCents &&
+        verifyPayload?.status === "success" &&
+        String(payment?.status || "").toLowerCase() === "success" &&
+        Number(payment?.amount) === Number(donation.amount_etb) &&
         payment?.currency === donation.currency &&
-        payment?.merchant_reference === reference;
+        payment?.tx_ref === reference;
 
       if (verified) {
         const { error: updateError } = await db.from("donations").update({
           status: "paid",
-          chapa_reference: payment.chapa_reference || null,
-          payment_method: payment.payment_method || null,
+          chapa_reference: payment.reference || null,
+          payment_method: payment.method || null,
           paid_at: new Date().toISOString(),
         }).eq("merchant_reference", reference);
         if (updateError) throw updateError;
         return json({ status: "paid" });
       }
 
-      if (["FAILED", "CANCELLED", "BLOCKED"].includes(String(payment?.status))) {
+      if (["failed", "cancelled", "blocked"].includes(String(payment?.status || "").toLowerCase())) {
         await db.from("donations").update({ status: "failed" }).eq("merchant_reference", reference);
         return json({ status: "failed" });
       }
+
       return json({ status: "pending" });
     }
 
