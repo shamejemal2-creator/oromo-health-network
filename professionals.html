@@ -161,13 +161,14 @@ function render(){
     card.appendChild(contact);
    }
   }
+  const details=document.createElement("a");details.className="professional-contact";details.href="professional.html?id="+encodeURIComponent(p.id||"");details.textContent=language==="en"?"View profile":language==="am"?"መገለጫ ይመልከቱ":"Odeeffannoo guutuu ilaali";details.style.marginRight="8px";if(!p.id){details.hidden=true;}card.appendChild(details);
   const approved=document.createElement("span");approved.className="approved-label";approved.textContent="✓ "+tr("approved");card.appendChild(approved);
   grid.appendChild(card);
  });
 }
 async function loadProfessionals(){
  try{
-  let result=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone").order("full_name",{ascending:true});
+  let result=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone,id").order("full_name",{ascending:true});
   // Backward-compatible fallback while PostgREST refreshes its view schema cache.
   if(result.error){
    console.warn("Extended directory fields unavailable; loading basic approved profiles:",result.error);
