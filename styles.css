@@ -463,3 +463,39 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
  .footer-brand:after{margin-left:-27px;width:30px;height:20px}
  .contact-form button{width:100%}
 }
+
+
+/* Account page — refined member experience (visual-only) */
+.page-account>header{position:relative;overflow:hidden;padding:30px 18px 27px}
+.page-account>header:after{content:"";position:absolute;width:250px;height:250px;right:-75px;top:-170px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff08;pointer-events:none}
+.page-account>header h1{position:relative;z-index:1;font-size:clamp(23px,4vw,30px);letter-spacing:1.4px;font-weight:800}
+.page-account>header p{position:relative;z-index:1;color:#d9efff;font-size:13px;letter-spacing:.25px}
+.page-account .language{min-height:47px;padding:12px 14px;box-shadow:0 5px 16px rgba(20,70,112,.045)}
+.page-account main{position:relative;z-index:1}
+.page-account .card{overflow:hidden}
+.page-account .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px;margin:0 0 25px;border:1px solid #e4eef7;border-radius:15px;background:#f4f9fe}
+.page-account .tabs button{min-height:43px;margin:0;padding:9px 5px;border-radius:10px;background:transparent;color:#55738c;box-shadow:none;font-size:12px;line-height:1.35;transition:background .2s,color .2s,box-shadow .2s}
+.page-account .tabs button:hover{background:#e6f3fd;color:#075da5;transform:none}
+.page-account .tabs button:focus{outline:2px solid #8bc8ed;outline-offset:1px}
+.page-account section h2{margin:8px 0 20px;font-size:25px;letter-spacing:-.5px}
+.page-account section h3{margin:19px 0 9px;font-size:16px}
+.page-account input,.page-account select,.page-account textarea{min-height:47px;padding:12px 14px;font:14px Arial,sans-serif;transition:border-color .2s,box-shadow .2s}
+.page-account input[type=file]{padding:10px;background:#f7fbff;font-size:12px}
+.page-account button{min-height:46px;transition:transform .2s,filter .2s,box-shadow .2s}
+.page-account .small{line-height:1.7}
+.page-account .profile-photo{width:126px;height:126px;margin:17px auto 13px}
+.page-account #avatarMessage{min-height:18px}
+.page-account #professionalArea{margin-top:27px;padding:19px 0 0;border-top:1px solid #e4eef7}
+.page-account #professionalArea>p.small{padding:10px 12px;border-radius:11px;background:#f2f8fd;text-align:left}
+.page-account #professionalArea hr{margin:23px 0;border-color:#e8f0f6}
+.page-account #professionalArea textarea{min-height:170px;line-height:1.65}
+.page-account .submission-item,.page-account .comment-item{border-radius:13px;padding:15px;background:#fbfdff}
+.page-account #message{border:1px solid #d5eafa;background:#edf7ff;color:#17547f;line-height:1.65}
+.page-account footer{line-height:1.9}
+@media(max-width:480px){
+ .page-account .card{padding:19px 16px}
+ .page-account .tabs{gap:5px;padding:5px}
+ .page-account .tabs button{font-size:11px;min-height:42px}
+ .page-account section h2{font-size:22px}
+ .page-account #professionalArea{padding-top:14px}
+}
