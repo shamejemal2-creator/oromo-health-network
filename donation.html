@@ -42,7 +42,7 @@ const SUPABASE_KEY="sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 const form=document.getElementById("donationForm"), amountInput=document.getElementById("amount"), statusEl=document.getElementById("status"), button=document.getElementById("submitButton");
 document.querySelectorAll("[data-amount]").forEach(btn=>btn.addEventListener("click",()=>{amountInput.value=btn.dataset.amount;document.querySelectorAll("[data-amount]").forEach(b=>b.classList.toggle("active",b===btn));}));
 async function callDonation(payload){
- const response=await fetch(SUPABASE_URL+"/functions/v1/chapa-donation",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify(payload)});
+ const response=await fetch(SUPABASE_URL+"/functions/v1/chapa-donation",{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY},body:JSON.stringify(payload)});
  const data=await response.json().catch(()=>({}));
  if(!response.ok)throw new Error(data.error||"Tajaajilli kaffaltii yeroo ammaa hin hojjenne.");
  return data;
