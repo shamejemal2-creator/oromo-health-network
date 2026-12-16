@@ -104,8 +104,9 @@
     const room="OromoHealth-"+Array.from(randomBytes,b=>b.toString(16).padStart(2,"0")).join("");
     const videoMuted=mode==="voice";
     const url="https://meet.jit.si/"+room+"#config.startWithVideoMuted="+videoMuted+"&config.startWithAudioMuted=false&config.prejoinPageEnabled=true";
-    const callWindow=window.open(url,"_blank","noopener,noreferrer");
+    const callWindow=window.open(url,"_blank");
     if(!callWindow){setStatus("Browser popup blocked the call. Allow popups and try again.",true);return;}
+    callWindow.opener=null;
     const t=lang();
     const invite=(mode==="voice"?t.voiceInvite:t.videoInvite)+"\n"+url;
     const {data:inviteRow,error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message:invite}).select("id,sender_id,sender_name,message,created_at").single();
