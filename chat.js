@@ -30,7 +30,7 @@
     const time=document.createElement("time");time.dateTime=row.created_at;time.textContent=new Date(row.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
     meta.append(name,time);
     const body=document.createElement("p");
-    const callLink=String(row.message||"").match(/https:\/\/meet\.jit\.si\/[A-Za-z0-9_-]+(?:#[^\\s]*)?/);
+    const callLink=String(row.message||"").match(/https:\/\/meet\.jit\.si\/[A-Za-z0-9_-]+(?:#[^\s]*)?/);
     if(callLink){
       const before=String(row.message).slice(0,callLink.index).trim();
       if(before)body.append(document.createTextNode(before+" "));
@@ -107,7 +107,7 @@
     const callWindow=window.open(url,"_blank","noopener,noreferrer");
     if(!callWindow){setStatus("Browser popup blocked the call. Allow popups and try again.",true);return;}
     const t=lang();
-    const invite=(mode==="voice"?t.voiceInvite:t.videoInvite)+"\\n"+url;
+    const invite=(mode==="voice"?t.voiceInvite:t.videoInvite)+"\n"+url;
     const {data:inviteRow,error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message:invite}).select("id,sender_id,sender_name,message,created_at").single();
     if(error){
       setStatus("Call opened, but the invite could not be shared: "+error.message,true);
