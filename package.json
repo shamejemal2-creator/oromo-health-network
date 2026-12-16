@@ -4,8 +4,10 @@
   "private": true,
   "description": "Android application wrapper for the Oromo Health website",
   "scripts": {
-    "android:sync": "cap sync android",
-    "android:open": "cap open android"
+    "android:sync": "npm run prepare:web && cap sync android",
+    "android:open": "cap open android",
+    "prepare:web": "node scripts/prepare-web.mjs",
+    "android:add": "npm run prepare:web && cap add android"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
