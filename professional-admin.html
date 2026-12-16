@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Oromo Health | Professional Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f6fc;color:#183653;font-family:Arial,sans-serif}
+header{background:linear-gradient(120deg,#0755a5,#168bd2);color:#fff;padding:22px;text-align:center}
+header h1{margin:0}header p{margin:7px 0 0}
+main{max-width:1100px;margin:24px auto;padding:0 16px}
+.panel{background:#fff;border-radius:14px;padding:20px;margin:16px 0;box-shadow:0 5px 20px #17345c12}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#edf5ff;border-radius:10px;padding:16px;text-align:center}
+.stat strong{display:block;font-size:28px;color:#0755a5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap}
+input,select{padding:12px;border:1px solid #cbd8e8;border-radius:8px;font-size:15px}
+#search{flex:1;min-width:200px}
+button{border:0;border-radius:8px;padding:11px 15px;cursor:pointer;font-weight:600}
+.primary{background:#0755a5;color:#fff}.approve{background:#e3f6e9;color:#176b35}.reject{background:#fff0ef;color:#a52b25}.neutral{background:#eaf1f9;color:#174b7d}
+.member{border:1px solid #dce7f3;border-radius:10px;padding:16px;margin:12px 0}
+.member h3{margin:0 0 8px;color:#0755a5}.meta{color:#536b84;line-height:1.65;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{width:auto}
+.status{display:inline-block;border-radius:20px;padding:4px 10px;font-size:12px;background:#edf2f7}
+.status.pending{background:#fff5d9;color:#815d00}.status.approved{background:#e3f6e9;color:#176b35}.status.rejected{background:#fff0ef;color:#a52b25}
+#message{padding:12px;border-radius:8px;background:#edf5ff;margin-top:12px;display:none;overflow-wrap:anywhere}
+.hidden{display:none!important}.small{font-size:13px;color:#64788d}
+@media(max-width:600px){.stats{grid-template-columns:1fr}.toolbar input,.toolbar select{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>OROMO HEALTH</h1><p>Professional Verification Admin</p></header>
+<main>
+<section id="loginPanel" class="panel">
+<h2>Admin sign in</h2>
+<p class="small">Only the authorized Oromo Health administrator can access this page.</p>
+<input id="email" type="email" placeholder="Admin email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button class="primary" id="loginButton">Sign in</button>
+<div id="loginMessage" class="small"></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel">
+<div class="toolbar" style="justify-content:space-between;align-items:center">
+<div><h2 style="margin:0">Professional Members</h2><span id="adminEmail" class="small"></span></div>
+<div><button class="neutral" id="refreshButton">Refresh</button> <button class="neutral" id="logoutButton">Sign out</button></div>
+</div>
+<div class="stats" style="margin-top:18px">
+<div class="stat"><strong id="pendingCount">0</strong>Pending</div>
+<div class="stat"><strong id="approvedCount">0</strong>Approved</div>
+<div class="stat"><strong id="rejectedCount">0</strong>Rejected</div>
+</div>
+</div>
+<div class="panel">
+<div class="toolbar">
+<input id="search" type="search" placeholder="Search name, profession, workplace or license">
+<select id="statusFilter"><option value="all">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="rejected">Rejected</option></select>
+</div>
+<div id="message" role="status"></div>
+<div id="members"><p class="small">Loading professional records...</p></div>
+</div>
+</section>
+</main>
+<script>
+const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+let records = [];
+
+function message(text){
+  const box=$("message"); box.textContent=text; box.style.display="block";
+}
+function showLogin(text=""){
+  $("loginPanel").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+  $("loginMessage").textContent=text;
+}
+async function isAuthorized(){
+  const {data,error}=await db.auth.getUser();
+  if(error||!data.user) return false;
+  const {data:allowed,error:checkError}=await db.rpc("ohn_is_admin");
+  if(checkError||allowed!==true) return false;
+  $("adminEmail").textContent=data.user.email||"Authorized administrator";
+  return true;
+}
+async function enterDashboard(){
+  const ok=await isAuthorized();
+  if(!ok){
+    await db.auth.signOut();
+    showLogin("Access denied. This account is not an authorized administrator.");
+    return;
+  }
+  $("loginPanel").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  await loadMembers();
+}
+async function signIn(){
+  $("loginMessage").textContent="Signing in...";
+  const {error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),password:$("password").value
+  });
+  if(error){$("loginMessage").textContent=error.message;return;}
+  await enterDashboard();
+}
+function safeLink(url,label){
+  if(!url) return null;
+  try{
+    const parsed=new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol)) return null;
+    const a=document.createElement("a");a.href=parsed.href;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;return a;
+  }catch(e){return null;}
+}
+function makeMember(p){
+  const card=document.createElement("article");card.className="member";
+  const title=document.createElement("h3");title.textContent=p.full_name||"Unnamed professional";
+  const badge=document.createElement("span");badge.className="status "+(p.status||"");badge.textContent=p.status||"unknown";
+  const meta=document.createElement("div");meta.className="meta";
+  const lines=[
+    "Profession: "+(p.profession||"—"),
+    "Workplace: "+(p.workplace||"—"),
+    "License: "+(p.license_number||"Not provided"),
+    "Phone: "+(p.phone||"—"),
+    "Bio: "+(p.bio||"—"),
+    "Submitted: "+(p.created_at?new Date(p.created_at).toLocaleString():"—")
+  ];
+  lines.forEach(line=>{const d=document.createElement("div");d.textContent=line;meta.appendChild(d);});
+  card.append(title,badge,meta);
+  const proof=safeLink(p.credential_proof_url,"Open credential evidence");
+  if(proof){const wrap=document.createElement("p");wrap.append(proof);card.appendChild(wrap);}
+  else{const no=document.createElement("p");no.className="small";no.textContent="No credential evidence link provided.";card.appendChild(no);}
+  const actions=document.createElement("div");actions.className="actions";
+  if(p.status!=="approved"){
+    const yes=document.createElement("button");yes.className="approve";yes.textContent="Approve";yes.addEventListener("click",()=>setStatus(p.id,"approved"));actions.appendChild(yes);
+  }
+  if(p.status!=="rejected"){
+    const no=document.createElement("button");no.className="reject";no.textContent="Reject";no.addEventListener("click",()=>setStatus(p.id,"rejected"));actions.appendChild(no);
+  }
+  if(p.status!=="pending"){
+    const pending=document.createElement("button");pending.className="neutral";pending.textContent="Return to pending";pending.addEventListener("click",()=>setStatus(p.id,"pending"));actions.appendChild(pending);
+  }
+  card.appendChild(actions);return card;
+}
+function renderMembers(){
+  const query=$("search").value.trim().toLowerCase();
+  const filter=$("statusFilter").value;
+  const target=$("members");target.replaceChildren();
+  const filtered=records.filter(p=>{
+    const matchesStatus=filter==="all"||p.status===filter;
+    const hay=[p.full_name,p.profession,p.workplace,p.license_number].join(" ").toLowerCase();
+    return matchesStatus&&hay.includes(query);
+  });
+  if(!filtered.length){const p=document.createElement("p");p.className="small";p.textContent="No professional records match this filter.";target.appendChild(p);return;}
+  filtered.forEach(p=>target.appendChild(makeMember(p)));
+}
+async function loadMembers(){
+  message("Loading professional records...");
+  const ok=await isAuthorized();
+  if(!ok){showLogin("Your admin session is no longer authorized. Please sign in again.");return;}
+  const {data,error}=await db.from("professional_profiles")
+    .select("id,user_id,full_name,profession,workplace,license_number,credential_proof_url,avatar_url,bio,phone,status,created_at")
+    .order("created_at",{ascending:false});
+  if(error){message("Could not load records: "+error.message);return;}
+  records=data||[];
+  $("pendingCount").textContent=records.filter(x=>x.status==="pending").length;
+  $("approvedCount").textContent=records.filter(x=>x.status==="approved").length;
+  $("rejectedCount").textContent=records.filter(x=>x.status==="rejected").length;
+  $("message").style.display="none";
+  renderMembers();
+}
+async function setStatus(id,status){
+  if(!["pending","approved","rejected"].includes(status)) return;
+  const ok=await isAuthorized();
+  if(!ok){showLogin("Admin authorization required.");return;}
+  const {data:userData}=await db.auth.getUser();
+  const {error}=await db.from("professional_profiles").update({
+    status,reviewed_at:status==="pending"?null:new Date().toISOString(),
+    reviewed_by:status==="pending"?null:userData.user.id
+  }).eq("id",id);
+  if(error){message("Update failed: "+error.message);return;}
+  message("Professional status updated to "+status+".");
+  await loadMembers();
+}
+$("loginButton").addEventListener("click",signIn);
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")signIn();});
+$("refreshButton").addEventListener("click",loadMembers);
+$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();showLogin("Signed out.");});
+$("search").addEventListener("input",renderMembers);
+$("statusFilter").addEventListener("change",renderMembers);
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT") showLogin();
+});
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session) await enterDashboard();
+  else showLogin();
+})();
+</script>
+</body>
+</html>
