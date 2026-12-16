@@ -31,7 +31,7 @@
 <body>
 <header class="site-header"><div class="container nav-wrap">
 <a class="brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a>
-<a href="professionals.html" style="color:#1477bd;font-weight:700;text-decoration:none">← <span id="backText">Ogeessota Fayyaa</span></a>
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><a href="professionals.html" style="color:#1477bd;font-weight:700;text-decoration:none">← <span id="backText">Ogeessota Fayyaa</span></a><select id="languageSelect" aria-label="Select language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select></div>
 </div></header>
 <main class="profile-wrap">
 <div id="profileStatus" class="status">Odeeffannoo ogeessaa fe'aa jira...</div>
@@ -57,22 +57,33 @@ const text={
  am:{back:"የጤና ባለሙያዎች",loading:"የባለሙያውን መገለጫ በመጫን ላይ...",missing:"ይህ ባለሙያ አልተገኘም ወይም መገለጫው አልጸደቀም።",error:"መገለጫውን መጫን አልተቻለም። እባክዎ ቆይተው ይሞክሩ።",work:"የሥራ ቦታ",bio:"ስለ ባለሙያው",call:"ይደውሉ",approved:"በOROMO HEALTH የጸደቀ"}
 };
 let lang="om";try{lang=localStorage.getItem("oh_language")||"om"}catch(e){}if(!text[lang])lang="om";
-const t=text[lang];
-document.documentElement.lang=lang;
-document.getElementById("backText").textContent=t.back;
-document.getElementById("approvedLabel").textContent="✓ "+t.approved;
-document.getElementById("workHeading").textContent=t.work;
-document.getElementById("bioHeading").textContent=t.bio;
-document.getElementById("profileStatus").textContent=t.loading;
+let t=text[lang];
+function applyLanguage(){
+ t=text[lang];document.documentElement.lang=lang;
+ document.getElementById("languageSelect").value=lang;
+ document.getElementById("backText").textContent=t.back;
+ document.getElementById("approvedLabel").textContent="✓ "+t.approved;
+ document.getElementById("workHeading").textContent=t.work;
+ document.getElementById("bioHeading").textContent=t.bio;
+ const status=document.getElementById("profileStatus");
+ if(!document.getElementById("profilePanel").hidden) status.hidden=true;
+ else if(!status.dataset.failed) status.textContent=t.loading;
+}
+document.getElementById("languageSelect").addEventListener("change",e=>{
+ lang=text[e.target.value]?e.target.value:"om";
+ try{localStorage.setItem("oh_language",lang)}catch(error){}
+ applyLanguage();
+});
+applyLanguage();
 document.getElementById("year").textContent=new Date().getFullYear();
 async function loadProfile(){
  const id=new URLSearchParams(location.search).get("id");
  const status=document.getElementById("profileStatus");
- if(!id){status.textContent=t.missing;return;}
+ if(!id){status.textContent=t.missing;status.dataset.failed="true";return;}
  try{
   const {data,error}=await db.from("public_professional_directory").select("full_name,profession,workplace,avatar_url,bio,phone,id").eq("id",id).maybeSingle();
   if(error)throw error;
-  if(!data){status.textContent=t.missing;return;}
+  if(!data){status.textContent=t.missing;status.dataset.failed="true";return;}
   document.getElementById("profileName").textContent=data.full_name||"";
   document.getElementById("profileProfession").textContent=data.profession||"";
   const photo=document.getElementById("profilePhoto");
@@ -86,7 +97,7 @@ async function loadProfile(){
   }
   const back=document.createElement("a");back.className="profile-btn secondary";back.href="professionals.html";back.textContent="← "+t.back;actions.appendChild(back);
   document.getElementById("profilePanel").hidden=false;status.hidden=true;
- }catch(err){console.error(err);status.textContent=t.error;}
+ }catch(err){console.error(err);status.textContent=t.error;status.dataset.failed="true";}
 }
 loadProfile();
 </script>
