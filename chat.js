@@ -9,13 +9,13 @@
   let lastReadAt=0, unreadIds=new Set(), onlineUsers=new Map(), typingUsers=new Map(), typingTimers=new Map();
   const readKey=()=>currentUser?"ohn-chat-last-read-"+currentUser.id:null;
   const copy={
-    om:{heading:"Marii Miseensotaa",subheading:"Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.",chatTitle:"💬 Marii Hawaasaa",loginPrompt:"Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.",note:"Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.",loading:"Ergaawwan marii fe'aa jira...",login:"Marii keessatti hirmaachuuf account kee seeni.",send:"Ergi",placeholder:"Ergaa kee barreessi...",empty:"Marii jalqabaa ta'i — ergaa kee barreessi!",failed:"Ergaa erguun hin milkoofne. Irra deebi'i.",ready:"Miseensota waliin yeroo dhugaa keessatti mari'adhu.",online:"online",offline:"Walqunnamtiin citeera",sending:"Ergaa ergaa jira...",limit:"Ergaa itti aanu erguuf xiqqoo eegi.",max:"Ergaan qubee 1000 ol ta'uu hin qabu.",sent:"Ergaan ergameera.",signIn:"Seeni / Galmaa'i",members:"Miseensota qofa",typing:"barreessaa jira...",new:"haaraa",people:"miseensa online"},
-    en:{heading:"Members Live Chat",subheading:"Talk with Oromo Health members in real time.",chatTitle:"💬 Community Chat",loginPrompt:"Sign in or create an account to join the conversation.",note:"Only your account name is shown. Do not share private information or another person's confidential health information.",loading:"Loading chat messages...",login:"Sign in to your account to join the conversation.",send:"Send",placeholder:"Write your message...",empty:"Start the conversation — send the first message!",failed:"Could not send your message. Please try again.",ready:"Chat with members in real time.",online:"online",offline:"Connection interrupted",sending:"Sending...",limit:"Please wait a moment before sending another message.",max:"Messages must be 1,000 characters or fewer.",sent:"Message sent.",signIn:"Sign in / Register",members:"Members only",typing:"is typing...",new:"new",people:"members online"},
-    am:{heading:"የአባላት ቀጥታ ውይይት",subheading:"ከOromo Health አባላት ጋር በቀጥታ ይወያዩ።",chatTitle:"💬 የማህበረሰብ ውይይት",loginPrompt:"ውይይቱን ለመቀላቀል ይግቡ ወይም አዲስ መለያ ይፍጠሩ።",note:"የመለያዎ ስም ብቻ ይታያል። የግል መረጃ ወይም የሌላ ሰው ሚስጥራዊ የጤና መረጃ አያጋሩ።",loading:"የውይይት መልዕክቶችን በመጫን ላይ...",login:"ውይይቱን ለመቀላቀል ወደ መለያዎ ይግቡ።",send:"ላክ",placeholder:"መልዕክትዎን ይጻፉ...",empty:"ውይይቱን ይጀምሩ — የመጀመሪያውን መልዕክት ይላኩ!",failed:"መልዕክቱን መላክ አልተቻለም። እንደገና ይሞክሩ።",ready:"ከአባላት ጋር በቀጥታ ይወያዩ።",online:"በመስመር ላይ",offline:"ግንኙነቱ ተቋርጧል",sending:"በመላክ ላይ...",limit:"ሌላ መልዕክት ከመላክዎ በፊት ትንሽ ይጠብቁ።",max:"መልዕክቱ ከ1,000 ቁምፊዎች መብለጥ የለበትም።",sent:"መልዕክቱ ተልኳል።",signIn:"ግባ / ተመዝገብ",members:"ለአባላት ብቻ",typing:"እየጻፈ ነው...",new:"አዲስ",people:"አባላት በመስመር ላይ"}
+    om:{heading:"Marii Miseensotaa",subheading:"Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.",chatTitle:"💬 Marii Hawaasaa",loginPrompt:"Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.",note:"Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.",loading:"Ergaawwan marii fe'aa jira...",login:"Marii keessatti hirmaachuuf account kee seeni.",send:"Ergi",placeholder:"Ergaa kee barreessi...",empty:"Marii jalqabaa ta'i — ergaa kee barreessi!",failed:"Ergaa erguun hin milkoofne. Irra deebi'i.",ready:"Miseensota waliin yeroo dhugaa keessatti mari'adhu.",online:"online",offline:"Walqunnamtiin citeera",sending:"Ergaa ergaa jira...",limit:"Ergaa itti aanu erguuf xiqqoo eegi.",max:"Ergaan qubee 1000 ol ta'uu hin qabu.",sent:"Ergaan ergameera.",signIn:"Seeni / Galmaa'i",members:"Miseensota qofa",typing:"barreessaa jira...",new:"haaraa",people:"miseensa online",voiceCall:"📞 Bilbila Sagalee",videoCall:"📹 Bilbila Viidiyoo",callHelp:"Waamichi Jitsi Meet irratti banama; linkiin waamichaa marii kana keessatti miseensotaaf qoodama.",voiceInvite:"📞 Waamichi sagalee Oromo Health. Seenuuf linkii kana cuqaasi:",videoInvite:"📹 Waamichi viidiyoo Oromo Health. Seenuuf linkii kana cuqaasi:",joinCall:"Waamicha seeni",callStarted:"Linkiin waamichaa marii keessatti qoodameera."},
+    en:{heading:"Members Live Chat",subheading:"Talk with Oromo Health members in real time.",chatTitle:"💬 Community Chat",loginPrompt:"Sign in or create an account to join the conversation.",note:"Only your account name is shown. Do not share private information or another person's confidential health information.",loading:"Loading chat messages...",login:"Sign in to your account to join the conversation.",send:"Send",placeholder:"Write your message...",empty:"Start the conversation — send the first message!",failed:"Could not send your message. Please try again.",ready:"Chat with members in real time.",online:"online",offline:"Connection interrupted",sending:"Sending...",limit:"Please wait a moment before sending another message.",max:"Messages must be 1,000 characters or fewer.",sent:"Message sent.",signIn:"Sign in / Register",members:"Members only",typing:"is typing...",new:"new",people:"members online",voiceCall:"📞 Voice Call",videoCall:"📹 Video Call",callHelp:"The call opens in Jitsi Meet; its invite link is shared with members in this chat.",voiceInvite:"📞 Oromo Health voice call. Tap this link to join:",videoInvite:"📹 Oromo Health video call. Tap this link to join:",joinCall:"Join call",callStarted:"The call invitation has been shared in the chat."},
+    am:{heading:"የአባላት ቀጥታ ውይይት",subheading:"ከOromo Health አባላት ጋር በቀጥታ ይወያዩ።",chatTitle:"💬 የማህበረሰብ ውይይት",loginPrompt:"ውይይቱን ለመቀላቀል ይግቡ ወይም አዲስ መለያ ይፍጠሩ።",note:"የመለያዎ ስም ብቻ ይታያል። የግል መረጃ ወይም የሌላ ሰው ሚስጥራዊ የጤና መረጃ አያጋሩ።",loading:"የውይይት መልዕክቶችን በመጫን ላይ...",login:"ውይይቱን ለመቀላቀል ወደ መለያዎ ይግቡ።",send:"ላክ",placeholder:"መልዕክትዎን ይጻፉ...",empty:"ውይይቱን ይጀምሩ — የመጀመሪያውን መልዕክት ይላኩ!",failed:"መልዕክቱን መላክ አልተቻለም። እንደገና ይሞክሩ።",ready:"ከአባላት ጋር በቀጥታ ይወያዩ።",online:"በመስመር ላይ",offline:"ግንኙነቱ ተቋርጧል",sending:"በመላክ ላይ...",limit:"ሌላ መልዕክት ከመላክዎ በፊት ትንሽ ይጠብቁ።",max:"መልዕክቱ ከ1,000 ቁምፊዎች መብለጥ የለበትም።",sent:"መልዕክቱ ተልኳል።",signIn:"ግባ / ተመዝገብ",members:"ለአባላት ብቻ",typing:"እየጻፈ ነው...",new:"አዲስ",people:"አባላት በመስመር ላይ",voiceCall:"📞 የድምፅ ጥሪ",videoCall:"📹 የቪዲዮ ጥሪ",callHelp:"ጥሪው በJitsi Meet ይከፈታል፤ የመጋበዣ አገናኙ በዚህ ውይይት ውስጥ ለአባላት ይጋራል።",voiceInvite:"📞 የOromo Health የድምፅ ጥሪ። ለመቀላቀል ይህን አገናኝ ይጫኑ:",videoInvite:"📹 የOromo Health የቪዲዮ ጥሪ። ለመቀላቀል ይህን አገናኝ ይጫኑ:",joinCall:"ጥሪውን ይቀላቀሉ",callStarted:"የጥሪ ግብዣው በውይይቱ ተጋርቷል."}
   };
   const lang=()=>copy[document.documentElement.lang]||copy.om;
   function setStatus(message,isError=false){const el=$("communityChatStatus");if(el){el.textContent=message;el.classList.toggle("chat-error",isError);}}
-  function updateLabels(){const t=lang();$("communityChatHeading").textContent=t.heading;$("communityChatSubheading").textContent=t.subheading;$("communityChatTitle").textContent=t.chatTitle;$("communityChatLoginPrompt").textContent=t.loginPrompt;$("communityChatNote").textContent=t.note;$("communityChatLoginLink").textContent=t.signIn;$("communityChatMembers").textContent=t.members;input.placeholder=t.placeholder;$("communityChatSend").textContent=t.send;const empty=$("communityChatEmpty");if(empty)empty.textContent=t.empty;renderOnline();renderTyping();renderUnread();}
+  function updateLabels(){const t=lang();$("communityChatHeading").textContent=t.heading;$("communityChatSubheading").textContent=t.subheading;$("communityChatTitle").textContent=t.chatTitle;$("communityChatLoginPrompt").textContent=t.loginPrompt;$("communityChatNote").textContent=t.note;$("communityChatLoginLink").textContent=t.signIn;$("communityChatMembers").textContent=t.members;input.placeholder=t.placeholder;$("communityChatSend").textContent=t.send;const voice=$("communityVoiceCall");const video=$("communityVideoCall");const callHelp=$("communityCallHelp");if(voice)voice.textContent=t.voiceCall;if(video)video.textContent=t.videoCall;if(callHelp)callHelp.textContent=t.callHelp;const empty=$("communityChatEmpty");if(empty)empty.textContent=t.empty;renderOnline();renderTyping();renderUnread();}
   function nearBottom(){return feed.scrollHeight-feed.scrollTop-feed.clientHeight<55;}
   function renderUnread(){const badge=$("communityChatUnread");if(!badge)return;badge.hidden=unreadIds.size===0;badge.textContent=unreadIds.size+" "+lang().new;}
   function markRead(){if(!currentUser||document.hidden||!nearBottom())return;unreadIds.clear();lastReadAt=Date.now();try{localStorage.setItem(readKey(),String(lastReadAt));}catch(e){}renderUnread();}
@@ -29,7 +29,13 @@
     const name=document.createElement("strong");name.textContent=row.sender_name||"Member";
     const time=document.createElement("time");time.dateTime=row.created_at;time.textContent=new Date(row.created_at).toLocaleString(undefined,{dateStyle:"medium",timeStyle:"short"});
     meta.append(name,time);
-    const body=document.createElement("p");body.textContent=row.message;
+    const body=document.createElement("p");
+    const callLink=String(row.message||"").match(/https:\/\/meet\.jit\.si\/[A-Za-z0-9_-]+(?:#[^\\s]*)?/);
+    if(callLink){
+      const before=String(row.message).slice(0,callLink.index).trim();
+      if(before)body.append(document.createTextNode(before+" "));
+      const link=document.createElement("a");link.href=callLink[0];link.target="_blank";link.rel="noopener noreferrer";link.textContent=lang().joinCall;body.append(link);
+    }else body.textContent=row.message;
     item.append(meta,body);feed.append(item);
     if(currentUser&&row.sender_id!==currentUser.id&&(document.hidden||!nearBottom())){unreadIds.add(row.id);renderUnread();}
   }
@@ -51,8 +57,9 @@
     const loginBox=$("communityChatLogin"),composer=$("communityChatForm");
     if(channel){await client.removeChannel(channel);channel=null;}
     onlineUsers.clear();typingUsers.clear();typingTimers.forEach(timer=>clearTimeout(timer));typingTimers.clear();renderOnline();renderTyping();
-    if(!currentUser){feed.replaceChildren();loginBox.hidden=false;composer.hidden=true;setStatus(lang().login);return;}
+    if(!currentUser){feed.replaceChildren();loginBox.hidden=false;composer.hidden=true;const calls=$("communityChatCalls");if(calls)calls.hidden=true;setStatus(lang().login);return;}
     loginBox.hidden=true;composer.hidden=false;
+    const calls=$("communityChatCalls");if(calls)calls.hidden=false;
     await loadMessages();
     channel=client.channel("ohn-community-chat",{config:{presence:{key:currentUser.id},broadcast:{self:false}}})
       .on("postgres_changes",{event:"INSERT",schema:"public",table:"community_chat_messages"},payload=>{
@@ -88,6 +95,30 @@
     if(sentRow){renderMessage(sentRow);feed.scrollTop=feed.scrollHeight;markRead();}
     input.value="";setStatus(lang().sent);
   });
+
+  async function startCommunityCall(mode){
+    if(!currentUser){setStatus(lang().login,true);return;}
+    const randomBytes=new Uint8Array(18);
+    if(window.crypto&&window.crypto.getRandomValues)window.crypto.getRandomValues(randomBytes);
+    else for(let i=0;i<randomBytes.length;i++)randomBytes[i]=Math.floor(Math.random()*256);
+    const room="OromoHealth-"+Array.from(randomBytes,b=>b.toString(16).padStart(2,"0")).join("");
+    const videoMuted=mode==="voice";
+    const url="https://meet.jit.si/"+room+"#config.startWithVideoMuted="+videoMuted+"&config.startWithAudioMuted=false&config.prejoinPageEnabled=true";
+    const callWindow=window.open(url,"_blank","noopener,noreferrer");
+    if(!callWindow){setStatus("Browser popup blocked the call. Allow popups and try again.",true);return;}
+    const t=lang();
+    const invite=(mode==="voice"?t.voiceInvite:t.videoInvite)+"\\n"+url;
+    const {data:inviteRow,error}=await client.from("community_chat_messages").insert({sender_id:currentUser.id,message:invite}).select("id,sender_id,sender_name,message,created_at").single();
+    if(error){
+      setStatus("Call opened, but the invite could not be shared: "+error.message,true);
+      try{await navigator.clipboard.writeText(url);}catch(e){}
+      return;
+    }
+    if(inviteRow){renderMessage(inviteRow);feed.scrollTop=feed.scrollHeight;markRead();}
+    setStatus(t.callStarted);
+  }
+  $("communityVoiceCall")?.addEventListener("click",()=>startCommunityCall("voice"));
+  $("communityVideoCall")?.addEventListener("click",()=>startCommunityCall("video"));
   client.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"||event==="SIGNED_OUT")setTimeout(()=>setup(session),0);});
   document.addEventListener("oh-language-changed",()=>{updateLabels();if(currentUser)loadMessages();else setStatus(lang().login);});
   updateLabels();setup();
