@@ -207,8 +207,64 @@
     document.head.appendChild(style);
   }
 
+
+  const themeWords = {
+    om: { light: "Ifa", dark: "Dukkanaa", switchToLight: "Gara Light Mode jijjiiri", switchToDark: "Gara Dark Mode jijjiiri" },
+    en: { light: "Light", dark: "Dark", switchToLight: "Switch to Light Mode", switchToDark: "Switch to Dark Mode" },
+    am: { light: "ብርሃን", dark: "ጨለማ", switchToLight: "ወደ ብርሃን ሁነታ ቀይር", switchToDark: "ወደ ጨለማ ሁነታ ቀይር" }
+  };
+
+  function addThemeStylesheet() {
+    if (document.getElementById("ohn-theme-stylesheet")) return;
+    const link = document.createElement("link");
+    link.id = "ohn-theme-stylesheet";
+    link.rel = "stylesheet";
+    link.href = "theme.css";
+    document.head.appendChild(link);
+  }
+
+  function getTheme() {
+    try {
+      const saved = localStorage.getItem("ohn_theme");
+      return saved === "dark" ? "dark" : "light";
+    } catch (error) { return "light"; }
+  }
+
+  function applyTheme(theme) {
+    const selected = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-ohn-theme", selected);
+    const button = document.getElementById("ohnThemeButton");
+    const language = words[getSavedLanguage()] ? getSavedLanguage() : "om";
+    const labels = themeWords[language] || themeWords.om;
+    if (button) {
+      button.textContent = (selected === "dark" ? "☀ " + labels.light : "☾ " + labels.dark);
+      button.setAttribute("aria-label", selected === "dark" ? labels.switchToLight : labels.switchToDark);
+      button.setAttribute("title", selected === "dark" ? labels.switchToLight : labels.switchToDark);
+      button.setAttribute("aria-pressed", String(selected === "dark"));
+    }
+  }
+
+  function addThemeButton() {
+    if (document.getElementById("ohnThemeButton")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "ohnThemeButton";
+    button.addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-ohn-theme") === "dark" ? "light" : "dark";
+      try { localStorage.setItem("ohn_theme", next); } catch (error) {}
+      applyTheme(next);
+    });
+    document.body.appendChild(button);
+    applyTheme(getTheme());
+  }
+
+  window.addEventListener("storage", event => {
+    if (event.key === "ohn_theme") applyTheme(event.newValue === "dark" ? "dark" : "light");
+  });
+
   function init() {
     addStyles();
+    addThemeStylesheet();
 
     const pageName = window.location.pathname.split("/").filter(Boolean).pop() || "index.html";
     const homeHref = (pageName === "index.html" || pageName === "") ? "#home" : "index.html#home";
@@ -221,6 +277,8 @@
       home.innerHTML = '<span aria-hidden="true">⌂</span><span data-ohn-home-label>Gara Fuula Jalqabaatti</span>';
       document.body.appendChild(home);
     }
+
+    addThemeButton();
 
     const language = getSavedLanguage();
     const selector = makeLanguageSelector();
