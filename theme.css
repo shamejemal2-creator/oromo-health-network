@@ -1,0 +1,97 @@
+/* Oromo Health Network — Medical Blue + Deep Teal theme */
+:root {
+  color-scheme: light dark;
+  --ohn-bg:#f3f8fa;
+  --ohn-surface:#ffffff;
+  --ohn-surface-soft:#eaf3f5;
+  --ohn-text:#18313f;
+  --ohn-heading:#123b5d;
+  --ohn-muted:#617987;
+  --ohn-primary:#123b5d;
+  --ohn-accent:#087f8c;
+  --ohn-accent-hover:#066b76;
+  --ohn-line:#dce8eb;
+  --ohn-shadow:0 14px 38px rgba(18,59,93,.09);
+}
+:root[data-ohn-theme="light"] { color-scheme:light; }
+:root[data-ohn-theme="dark"] {
+  color-scheme:dark;
+  --ohn-bg:#101f2b;
+  --ohn-surface:#1d3340;
+  --ohn-surface-soft:#172a36;
+  --ohn-text:#e7f0f3;
+  --ohn-heading:#f4f8fa;
+  --ohn-muted:#b2c3cb;
+  --ohn-primary:#d8edf2;
+  --ohn-accent:#39aab8;
+  --ohn-accent-hover:#58c6b0;
+  --ohn-line:#304956;
+  --ohn-shadow:0 14px 38px rgba(0,0,0,.24);
+}
+html,body { background-color:var(--ohn-bg); color:var(--ohn-text); }
+body { transition:background-color .2s ease,color .2s ease; }
+h1,h2,h3,h4,h5,h6,.section-heading h2,.about-grid h2,.contact-grid h2,
+.community-chat-heading h2 { color:var(--ohn-heading); }
+p,small,label,li,figcaption { }
+a { color:var(--ohn-accent); }
+.site-header,header:not(.site-header),nav.open,.community-chat-topline,
+.policy-card,.article,.contact-form,.topic-card,.article-card,.community-chat-card,
+.community-chat-message,.contact-form,.panel,.card,.metric-card,.stat-card,
+.video-card,.policy-card,.professional-card,.profile-card,.document-card {
+  background-color:var(--ohn-surface);
+  color:var(--ohn-text);
+  border-color:var(--ohn-line);
+}
+.site-header { background:var(--ohn-surface)!important; border-color:var(--ohn-line)!important; }
+nav a,.brand,.brand strong,.topic-card h3,.article-content h3,
+.community-chat-topline strong,.community-chat-message p,.contact-item b { color:var(--ohn-text); }
+.brand small,.topic-card p,.article-content p,.section-heading>p,
+.hero-copy>p,.about-grid p,.contact-grid>div>p,.community-chat-heading p,
+.community-chat-topline small,.community-chat-meta time,.community-chat-note { color:var(--ohn-muted); }
+.hero,.articles-section,.contact-section,.community-chat-section,.video-hero,
+.page-donation,.page-article { background:var(--ohn-bg)!important; }
+.hero { background:linear-gradient(120deg,var(--ohn-surface-soft),var(--ohn-bg))!important; }
+.hero h1,.hero h2 { color:var(--ohn-heading); }
+.btn-primary,.submit,.community-call-button.video { background:var(--ohn-accent)!important; color:#fff!important; }
+.btn-primary:hover,.submit:hover { background:var(--ohn-accent-hover)!important; }
+.btn-light,.search-box,.contact-form input,.contact-form textarea,
+input,textarea,select,.community-chat-composer textarea {
+  background:var(--ohn-surface)!important; color:var(--ohn-text)!important;
+  border-color:var(--ohn-line)!important;
+}
+input::placeholder,textarea::placeholder { color:var(--ohn-muted)!important; }
+.topic-icon,.stat-icon,.mini-icon,.health-card,.about-symbol,.big-cross,
+.community-chat-topline,.community-chat-members,.community-chat-message,
+.community-chat-message.own,.community-chat-login,.community-chat-composer,
+.page-article .author-card,.page-article .comment-item,.page-article .note,
+.page-donation .note,.page-donation .result {
+  background-color:var(--ohn-surface-soft);
+  border-color:var(--ohn-line);
+}
+.health-card b,.article-content h3,.page-article h1,.page-article .content,
+.page-donation .card h1,.page-donation .field>span { color:var(--ohn-text); }
+.site-footer { background:#102f4a!important; color:#e5eff5; }
+#ohnHomeButton { background:var(--ohn-accent)!important; }
+#ohnThemeButton {
+  position:fixed;left:max(14px,env(safe-area-inset-left));
+  bottom:max(18px,env(safe-area-inset-bottom));z-index:10021;
+  display:inline-flex;align-items:center;gap:8px;padding:11px 15px;
+  border:1px solid var(--ohn-line);border-radius:999px;
+  background:var(--ohn-surface);color:var(--ohn-text);
+  box-shadow:var(--ohn-shadow);font:700 12px/1.2 Arial,sans-serif;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+#ohnThemeButton:hover { border-color:var(--ohn-accent); }
+#ohnThemeButton:focus-visible { outline:3px solid var(--ohn-accent);outline-offset:3px; }
+:root[data-ohn-theme="dark"] .art-glow { background:#203d4c;box-shadow:0 0 0 28px #1b3543,0 0 0 58px #172e3b; }
+:root[data-ohn-theme="dark"] .doctor-body,
+:root[data-ohn-theme="dark"] .doctor-head { filter:brightness(.92); }
+:root[data-ohn-theme="dark"] .site-footer { background:#0b1821!important; }
+:root[data-ohn-theme="dark"] .community-chat-message.own { background:#244653; }
+:root[data-ohn-theme="dark"] .community-chat-message { background:#172a36; }
+:root[data-ohn-theme="dark"] .community-chat-meta strong,
+:root[data-ohn-theme="dark"] .read-link { color:#58c6d0; }
+@media(max-width:520px) {
+ #ohnThemeButton { left:10px;bottom:max(14px,env(safe-area-inset-bottom));padding:10px 12px;font-size:11px; }
+}
+@media(prefers-reduced-motion:reduce) { body {transition:none} }
