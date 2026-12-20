@@ -128,6 +128,7 @@
 
     const homeLabel = document.querySelector("#ohnHomeButton [data-ohn-home-label]");
     if (homeLabel) homeLabel.textContent = dictionary.home;
+    applyTheme(document.documentElement.getAttribute("data-ohn-theme") || getTheme());
   }
 
   function makeLanguageSelector() {
