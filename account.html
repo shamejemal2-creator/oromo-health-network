@@ -46,25 +46,29 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
   width:100%;height:100%;object-fit:cover;display:block;
 }
 
-/* OHN Coin wallet and Telegram linking */
-.ohn-coin-card{margin:22px 0;padding:20px;border:1px solid #d9eafa;border-radius:16px;background:linear-gradient(145deg,#f3f9ff,#fff);box-shadow:0 10px 28px #145b9c10}
+/* OHN Coin wallet and referral cards */
+.ohn-coin-card{margin:22px 0;padding:18px;border:1px solid #d9eafa;border-radius:16px;background:linear-gradient(145deg,#f3f9ff,#fff);box-shadow:0 10px 28px #145b9c10}
 .ohn-coin-card h3{margin:5px 0 8px;color:#0755a5}
 .ohn-coin-card p{color:#617991;font-size:13px;line-height:1.55}
 .ohn-wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
-.ohn-wallet-stat{padding:13px 10px;background:#fff;border:1px solid #e1edf7;border-radius:11px;text-align:center;min-width:0}
+.ohn-wallet-stat{padding:13px 8px;background:#fff;border:1px solid #e1edf7;border-radius:11px;text-align:center;min-width:0}
 .ohn-wallet-stat strong{display:block;color:#0755a5;font-size:20px;overflow-wrap:anywhere}
 .ohn-wallet-stat span{display:block;color:#71869a;font-size:11px;margin-top:4px}
 .ohn-code-panel{margin-top:12px;padding:14px;border:1px dashed #8dbde2;background:#fff;border-radius:11px}
-.ohn-code-panel code{display:block;padding:12px;margin:9px 0;background:#f1f7fd;border-radius:8px;color:#0755a5;font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.ohn-code-panel code{display:block;padding:12px;margin:9px 0;background:#f1f7fd;border-radius:8px;color:#0755a5;font-size:14px;font-weight:700;overflow-wrap:anywhere}
 .ohn-transaction{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8eff6;font-size:12px}
 .ohn-transaction:last-child{border-bottom:0}
 .ohn-transaction small{display:block;color:#8194a5;margin-top:3px}
 .ohn-positive{color:#168653;font-weight:700}.ohn-negative{color:#b85b24;font-weight:700}
 .ohn-wallet-status{font-size:12px;min-height:18px;color:#617991;overflow-wrap:anywhere}
-@media(max-width:520px){.ohn-coin-card{padding:15px}.ohn-wallet-grid{gap:6px}.ohn-wallet-stat{padding:10px 5px}.ohn-wallet-stat strong{font-size:17px}.ohn-wallet-stat span{font-size:10px}}
+@media(max-width:520px){.ohn-coin-card{padding:14px}.ohn-wallet-grid{gap:6px}.ohn-wallet-stat{padding:10px 4px}.ohn-wallet-stat strong{font-size:17px}.ohn-wallet-stat span{font-size:10px}}
 
 </style>
 <link rel="stylesheet" href="styles.css">
+<script>
+try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getItem("ohn_theme") === "dark" ? "dark" : "light"); } catch (error) { document.documentElement.setAttribute("data-ohn-theme", "light"); }
+</script>
+<link id="ohn-theme-stylesheet" rel="stylesheet" href="theme.css">
 </head>
 <body class="page-account">
 
@@ -157,6 +161,23 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
   <h3 data-t="transactionsTitle">Seenaa OHN Coin</h3>
   <div id="ohnCoinTransactions"><p class="small" data-t="noTransactions">Amma transaction hin jiru.</p></div>
 </section>
+
+<section id="ohnReferralArea" class="ohn-coin-card">
+  <h3>🎁 OHN Referral Rewards</h3>
+  <p>Hiriyoota kee affeeri. Ati fi miseensi haaraan tokkoon tokkoon keessan 5 OHN argattu, erga email isaa mirkaneeffatee booda.</p>
+  <div class="ohn-code-panel">
+    <strong>Referral Link kee</strong>
+    <code id="ohnReferralLink">Link fe'aa jira...</code>
+    <button type="button" onclick="copyOhnReferralLink()">Copy Referral Link</button>
+  </div>
+  <div class="ohn-wallet-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="ohn-wallet-stat"><strong id="ohnReferralCount">0</strong><span>Nama affeerame</span></div>
+    <div class="ohn-wallet-stat"><strong id="ohnReferralEarned">0</strong><span>OHN Referral argame</span></div>
+  </div>
+  <p id="ohnReferralStatus" class="ohn-wallet-status" role="status" aria-live="polite"></p>
+  <button type="button" class="secondary" onclick="loadOhnReferral()">Referral Haaromsi</button>
+</section>
+
 
 <hr>
 
@@ -252,6 +273,18 @@ changePassword:"Password Jijjiiri",currentPassword:"Password amma jiru",confirmN
 profilePhoto:"Suuraa Profile",uploadPhoto:"Suuraa Olkaa'i",
 newPasswordTitle:"Password Haaraa Uumi",
 savePassword:"Password Haaromsi",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.",
+coinBalance:"Balance (OHN)",coinEarned:"Waliigala argame",coinSpent:"Waliigala bahe",
+refreshWallet:"Wallet Haaromsi",telegramConnectTitle:"🔗 Telegram Account Walqabsiisi",
+telegramConnectDesc:"Koodii yeroo tokko qofa fayyadamu uumi; daqiiqaa 10 keessatti Telegram bot irratti ergi.",
+generateCode:"Koodii Mirkaneessaa Uumi",codeHelp:"Telegram irratti ajaja kana ergi:",
+copyCommand:"Ajaja Copy Godhi",dailyRewardHelp:"Guyyaa guyyaan /daily fayyadami.",
+transactionsTitle:"Seenaa OHN Coin",noTransactions:"Amma transaction hin jiru.",
+loadingWallet:"Wallet fe'aa jira...",walletLoadError:"Wallet fe'uu hin dandeenye: ",
+walletLoaded:"Wallet haaromfameera.",linkedStatus:"Telegram account walqabateera.",
+notLinkedStatus:"Telegram account hin walqabsiifamne.",codeFailed:"Koodii uumuu hin dandeenye: ",
+codeExpires:"Yeroon xumuraa: ",codeGenerated:"Koodiin uumameera.",copiedCommand:"Ajajni copy ta'eera.",
+copyManual:"Ajaja kana harkaan copy godhi.",
 required:"Maaloo odeeffannoo hunda guuti.",
 short:"Password yoo xiqqaate qubee 6 qabaachuu qaba.",
 mismatch:"Password lamaan wal hin fakkaatan.",
@@ -263,19 +296,6 @@ passwordSuccess:"Password kee jijjiirameera.",
 logoutSuccess:"Ba'uun milkaa'eera.",
 emailRequired:"Email kee galchi.",
 passwordSaved:"Password haaraan milkaa'inaan haaromfameera.",
-coinTitle:"🪙 OHN Coin Wallet",
-coinIntro:"Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.",
-coinBalance:"Balance (OHN)",coinEarned:"Waliigala argame",coinSpent:"Waliigala bahe",
-refreshWallet:"Wallet Haaromsi",telegramConnectTitle:"🔗 Telegram Account Walqabsiisi",
-telegramConnectDesc:"Koodii yeroo tokko qofa fayyadamu uumi; daqiiqaa 10 keessatti Telegram bot irratti ergi.",
-generateCode:"Koodii Mirkaneessaa Uumi",codeHelp:"Telegram irratti ajaja kana ergi:",
-copyCommand:"Ajaja Copy Godhi",dailyRewardHelp:"Guyyaa guyyaan /daily fayyadami.",
-transactionsTitle:"Seenaa OHN Coin",noTransactions:"Amma transaction hin jiru.",
-loadingWallet:"Wallet fe'aa jira...",walletLoaded:"Wallet haaromfameera.",
-walletLoadError:"Wallet fe'uu hin dandeenye: ",linkedStatus:"Telegram account walqabateera.",
-notLinkedStatus:"Telegram account amma hin walqabanne.",codeGenerated:"Koodiin uumameera. Daqiiqaa 10 keessatti fayyadami.",
-codeFailed:"Koodii uumuu hin dandeenye: ",codeExpires:"Yeroon koodii xumuramu: ",copiedCommand:"Ajajni copy godhameera.",
-copyManual:"Copy hin milkoofne. Ajaja armaan olii harkaan copy godhi."
 },
 
 en:{
@@ -292,6 +312,18 @@ changePassword:"Change Password",currentPassword:"Current password",confirmNewPa
 profilePhoto:"Profile Photo",uploadPhoto:"Upload Photo",
 newPasswordTitle:"Create New Password",
 savePassword:"Save New Password",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"View your coins, daily rewards and transaction history here.",
+coinBalance:"Balance (OHN)",coinEarned:"Total earned",coinSpent:"Total spent",
+refreshWallet:"Refresh Wallet",telegramConnectTitle:"🔗 Connect Telegram Account",
+telegramConnectDesc:"Generate a one-time code and send it to the Telegram bot within 10 minutes.",
+generateCode:"Generate Verification Code",codeHelp:"Send this command on Telegram:",
+copyCommand:"Copy Command",dailyRewardHelp:"Use /daily every day.",
+transactionsTitle:"OHN Coin History",noTransactions:"No transactions yet.",
+loadingWallet:"Loading wallet...",walletLoadError:"Could not load wallet: ",
+walletLoaded:"Wallet refreshed.",linkedStatus:"Telegram account is linked.",
+notLinkedStatus:"Telegram account is not linked.",codeFailed:"Could not create code: ",
+codeExpires:"Expires: ",codeGenerated:"Verification code generated.",copiedCommand:"Command copied.",
+copyManual:"Please copy the command manually.",
 required:"Please fill in all required fields.",
 short:"Password must be at least 6 characters.",
 mismatch:"The passwords do not match.",
@@ -302,20 +334,7 @@ nameSuccess:"Your name has been updated.",
 passwordSuccess:"Your password has been changed.",
 logoutSuccess:"You have logged out successfully.",
 emailRequired:"Please enter your email.",
-passwordSaved:"Your new password has been saved successfully.",
-coinTitle:"🪙 OHN Coin Wallet",
-coinIntro:"View your coins, daily rewards and transaction history here.",
-coinBalance:"Balance (OHN)",coinEarned:"Total earned",coinSpent:"Total spent",
-refreshWallet:"Refresh Wallet",telegramConnectTitle:"🔗 Connect Telegram Account",
-telegramConnectDesc:"Generate a one-time code and send it to the Telegram bot within 10 minutes.",
-generateCode:"Generate Verification Code",codeHelp:"Send this command in Telegram:",
-copyCommand:"Copy Command",dailyRewardHelp:"Use /daily every day.",
-transactionsTitle:"OHN Coin History",noTransactions:"No transactions yet.",
-loadingWallet:"Loading wallet...",walletLoaded:"Wallet refreshed.",
-walletLoadError:"Could not load wallet: ",linkedStatus:"Telegram account is connected.",
-notLinkedStatus:"Telegram account is not connected yet.",codeGenerated:"Code created. Use it within 10 minutes.",
-codeFailed:"Could not create code: ",codeExpires:"Code expires at: ",copiedCommand:"Command copied.",
-copyManual:"Copy failed. Please copy the command above manually."
+passwordSaved:"Your new password has been saved successfully."
 },
 
 am:{
@@ -338,6 +357,18 @@ logout:"ውጣ",
 profilePhoto:"የመገለጫ ፎቶ",uploadPhoto:"ፎቶ ይስቀሉ",
 newPasswordTitle:"አዲስ የይለፍ ቃል ይፍጠሩ",
 savePassword:"የይለፍ ቃል ያዘምኑ",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"የእርስዎን ኮይን፣ የዕለት ሽልማት እና ታሪክ ይመልከቱ።",
+coinBalance:"ቀሪ ሂሳብ (OHN)",coinEarned:"ጠቅላላ የተገኘ",coinSpent:"ጠቅላላ ወጪ",
+refreshWallet:"Wallet አድስ",telegramConnectTitle:"🔗 Telegram አካውንት ያገናኙ",
+telegramConnectDesc:"አንድ ጊዜ የሚሰራ ኮድ ያውጡና በ10 ደቂቃ ውስጥ ወደ Telegram bot ይላኩ።",
+generateCode:"የማረጋገጫ ኮድ ያውጡ",codeHelp:"ይህን ትእዛዝ በTelegram ይላኩ።",
+copyCommand:"ትእዛዙን ቅዳ",dailyRewardHelp:"በየቀኑ /daily ይጠቀሙ።",
+transactionsTitle:"የOHN Coin ታሪክ",noTransactions:"እስካሁን ግብይት የለም።",
+loadingWallet:"Wallet በመጫን ላይ...",walletLoadError:"Wallet መጫን አልተቻለም: ",
+walletLoaded:"Wallet ታድሷል።",linkedStatus:"Telegram አካውንት ተገናኝቷል።",
+notLinkedStatus:"Telegram አካውንት አልተገናኘም።",codeFailed:"ኮድ ማውጣት አልተቻለም: ",
+codeExpires:"የሚያበቃበት ጊዜ: ",codeGenerated:"የማረጋገጫ ኮድ ተፈጥሯል።",
+copiedCommand:"ትእዛዙ ተቀድቷል።",copyManual:"እባክዎ ትእዛዙን በእጅ ይቅዱ።",
 required:"እባክዎ ሁሉንም መረጃ ያስገቡ።",
 short:"የይለፍ ቃሉ ቢያንስ 6 ቁምፊዎች ሊኖሩት ይገባል።",
 mismatch:"የይለፍ ቃሎቹ አይዛመዱም።",
@@ -348,20 +379,7 @@ nameSuccess:"ስምዎ ተዘምኗል።",
 passwordSuccess:"የይለፍ ቃልዎ ተቀይሯል።",
 logoutSuccess:"በተሳካ ሁኔታ ወጥተዋል።",
 emailRequired:"እባክዎ ኢሜይልዎን ያስገቡ።",
-passwordSaved:"አዲሱ የይለፍ ቃል ተቀምጧል።",
-coinTitle:"🪙 OHN Coin Wallet",
-coinIntro:"የእርስዎን ኮይን፣ የዕለት ሽልማት እና የግብይት ታሪክ እዚህ ይመልከቱ።",
-coinBalance:"ቀሪ ሂሳብ (OHN)",coinEarned:"ጠቅላላ የተገኘ",coinSpent:"ጠቅላላ የወጣ",
-refreshWallet:"Wallet አድስ",telegramConnectTitle:"🔗 Telegram መለያ ያገናኙ",
-telegramConnectDesc:"አንድ ጊዜ ብቻ የሚሰራ ኮድ ያውጡና በ10 ደቂቃ ውስጥ ወደ Telegram bot ይላኩ።",
-generateCode:"የማረጋገጫ ኮድ ያውጡ",codeHelp:"ይህን ትእዛዝ በTelegram ይላኩ:",
-copyCommand:"ትእዛዙን ቅዳ",dailyRewardHelp:"በየቀኑ /daily ይጠቀሙ።",
-transactionsTitle:"የOHN Coin ታሪክ",noTransactions:"እስካሁን ግብይት የለም።",
-loadingWallet:"Wallet በመጫን ላይ...",walletLoaded:"Wallet ታድሷል።",
-walletLoadError:"Wallet መጫን አልተቻለም: ",linkedStatus:"የTelegram መለያ ተገናኝቷል።",
-notLinkedStatus:"የTelegram መለያ ገና አልተገናኘም።",codeGenerated:"ኮዱ ተፈጥሯል። በ10 ደቂቃ ውስጥ ይጠቀሙበት።",
-codeFailed:"ኮድ መፍጠር አልተቻለም: ",codeExpires:"ኮዱ የሚያበቃበት ሰዓት: ",copiedCommand:"ትእዛዙ ተቀድቷል።",
-copyManual:"መቅዳት አልተሳካም። ከላይ ያለውን ትእዛዝ በእጅ ይቅዱ።"
+passwordSaved:"አዲሱ የይለፍ ቃል ተቀምጧል።"
 }
 };
 
@@ -402,6 +420,8 @@ function showTab(tab){
 }
 
 async function signUp(){
+  const referralFromUrl=new URLSearchParams(window.location.search).get("ref");
+  if(referralFromUrl) localStorage.setItem("ohn_pending_referral",referralFromUrl.trim().toUpperCase());
   const name=document.getElementById("name").value.trim();
   const email=document.getElementById("signupEmail").value.trim();
   const password=document.getElementById("signupPassword").value;
@@ -415,7 +435,7 @@ async function signUp(){
     email,password,
     options:{
       data:{full_name:name},
-      emailRedirectTo:window.location.href.split("?")[0].split("#")[0]
+      emailRedirectTo:(window.location.href.split("?")[0].split("#")[0] + (localStorage.getItem("ohn_pending_referral") ? "?ref="+encodeURIComponent(localStorage.getItem("ohn_pending_referral")) : ""))
     }
   });
 
@@ -466,6 +486,8 @@ async function loadAccount(){
   await loadProfessionalArea();
   await loadMyComments();
   await loadOhnWallet();
+  await processPendingOhnReferral();
+  await loadOhnReferral();
 
   const avatarPath=user.user_metadata?.avatar_path;
   const avatarPreview=document.getElementById("avatarPreview");
@@ -493,15 +515,15 @@ async function loadOhnWallet(){
   const status=document.getElementById("ohnWalletStatus");
   const transactionBox=document.getElementById("ohnCoinTransactions");
   if(!status||!transactionBox) return;
-  status.textContent=t("loadingWallet");
 
+  status.textContent=t("loadingWallet");
   const {data:userData,error:userError}=await supabaseClient.auth.getUser();
   if(userError||!userData.user){
     status.textContent=t("walletLoadError")+(userError?.message||"Login required");
     return;
   }
-  const userId=userData.user.id;
 
+  const userId=userData.user.id;
   const {data:wallet,error:walletError}=await supabaseClient
     .from("ohn_coin_wallets")
     .select("balance,total_earned,total_spent")
@@ -513,12 +535,9 @@ async function loadOhnWallet(){
     return;
   }
 
-  document.getElementById("ohnCoinBalance").textContent=
-    Number(wallet?.balance||0).toLocaleString();
-  document.getElementById("ohnCoinEarned").textContent=
-    Number(wallet?.total_earned||0).toLocaleString();
-  document.getElementById("ohnCoinSpent").textContent=
-    Number(wallet?.total_spent||0).toLocaleString();
+  document.getElementById("ohnCoinBalance").textContent=Number(wallet?.balance||0).toLocaleString();
+  document.getElementById("ohnCoinEarned").textContent=Number(wallet?.total_earned||0).toLocaleString();
+  document.getElementById("ohnCoinSpent").textContent=Number(wallet?.total_spent||0).toLocaleString();
   status.textContent=t("walletLoaded");
 
   const {data:link,error:linkError}=await supabaseClient
@@ -528,8 +547,7 @@ async function loadOhnWallet(){
     .maybeSingle();
   const linkStatus=document.getElementById("ohnTelegramLinkStatus");
   if(linkStatus){
-    if(linkError) linkStatus.textContent="";
-    else linkStatus.textContent=link?t("linkedStatus"):t("notLinkedStatus");
+    linkStatus.textContent=linkError?"":(link?t("linkedStatus"):t("notLinkedStatus"));
   }
 
   const {data:transactions,error:transactionError}=await supabaseClient
@@ -547,7 +565,7 @@ async function loadOhnWallet(){
     transactionBox.appendChild(p);
     return;
   }
-  if(!transactions||transactions.length===0){
+  if(!transactions?.length){
     const p=document.createElement("p");
     p.className="small";
     p.textContent=t("noTransactions");
@@ -555,21 +573,22 @@ async function loadOhnWallet(){
     return;
   }
 
-  transactions.forEach(transaction=>{
+  transactions.forEach(tx=>{
     const row=document.createElement("div");
     row.className="ohn-transaction";
     const details=document.createElement("div");
     const reason=document.createElement("strong");
-    reason.textContent=transaction.reason||transaction.transaction_type||"OHN Coin";
+    reason.textContent=tx.reason||tx.transaction_type||"OHN Coin";
     const date=document.createElement("small");
-    date.textContent=transaction.created_at?new Date(transaction.created_at).toLocaleString():"";
+    date.textContent=tx.created_at?new Date(tx.created_at).toLocaleString():"";
     details.append(reason,date);
 
-    const amount=document.createElement("span");
-    const value=Number(transaction.amount||0);
-    const isSpend=transaction.transaction_type==="spend"||value<0;
+    const amount=document.createElement("strong");
+    const rawAmount=Number(tx.amount||0);
+    const isSpend=String(tx.transaction_type||"").toLowerCase()==="spend"||rawAmount<0;
+    const displayAmount=isSpend?-Math.abs(rawAmount):Math.abs(rawAmount);
     amount.className=isSpend?"ohn-negative":"ohn-positive";
-    amount.textContent=(isSpend?"−":"+")+Math.abs(value).toLocaleString()+" OHN";
+    amount.textContent=(isSpend?"":"+")+displayAmount.toLocaleString()+" OHN";
     row.append(details,amount);
     transactionBox.appendChild(row);
   });
@@ -580,52 +599,74 @@ async function generateTelegramLinkCode(){
   const panel=document.getElementById("ohnTelegramCodePanel");
   const command=document.getElementById("ohnTelegramLinkCommand");
   const expiry=document.getElementById("ohnTelegramCodeExpiry");
-  status.textContent=t("loadingWallet");
-  panel.classList.add("hidden");
-  command.textContent="";
-  expiry.textContent="";
-
+  status.textContent=t("loadingWallet");panel.classList.add("hidden");command.textContent="";expiry.textContent="";
   const {data:userData,error:userError}=await supabaseClient.auth.getUser();
-  if(userError||!userData.user){
-    status.textContent=t("codeFailed")+(userError?.message||"Login required");
-    return;
-  }
-
+  if(userError||!userData.user){status.textContent=t("codeFailed")+(userError?.message||"Login required");return;}
   const {data,error}=await supabaseClient.rpc("ohn_create_telegram_link_code");
-  if(error||!data?.success||!data?.code){
-    status.textContent=t("codeFailed")+(error?.message||data?.message||"Unknown error");
-    return;
-  }
-
+  if(error||!data?.success||!data?.code){status.textContent=t("codeFailed")+(error?.message||data?.message||"Unknown error");return;}
   command.textContent="/link "+data.code;
-  const expiryDate=new Date(data.expires_at);
-  expiry.textContent=t("codeExpires")+expiryDate.toLocaleTimeString();
-  panel.classList.remove("hidden");
-  status.textContent=t("codeGenerated");
+  expiry.textContent=t("codeExpires")+new Date(data.expires_at).toLocaleTimeString();
+  panel.classList.remove("hidden");status.textContent=t("codeGenerated");
 }
 
 async function copyTelegramLinkCommand(){
   const command=document.getElementById("ohnTelegramLinkCommand").textContent;
-  if(!command) return;
+  if(!command)return;
   const status=document.getElementById("ohnTelegramLinkStatus");
   try{
-    if(navigator.clipboard&&window.isSecureContext){
-      await navigator.clipboard.writeText(command);
-    }else{
-      const field=document.createElement("textarea");
-      field.value=command;
-      field.style.position="fixed";
-      field.style.opacity="0";
-      document.body.appendChild(field);
-      field.select();
-      const copied=document.execCommand("copy");
-      field.remove();
-      if(!copied) throw new Error("Clipboard unavailable");
+    if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(command);
+    else{
+      const field=document.createElement("textarea");field.value=command;
+      field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);
+      field.select();const copied=document.execCommand("copy");field.remove();
+      if(!copied)throw new Error("Clipboard unavailable");
     }
     status.textContent=t("copiedCommand");
-  }catch(error){
-    status.textContent=t("copyManual");
-  }
+  }catch(error){status.textContent=t("copyManual");}
+}
+
+async function loadOhnReferral(){
+  const status=document.getElementById("ohnReferralStatus");
+  if(!status)return;
+  status.textContent="Referral odeeffannoo fe'aa jira...";
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){status.textContent="Maaloo jalqaba seeni.";return;}
+  const {data:codeData,error:codeError}=await supabaseClient.rpc("ohn_get_my_referral_code");
+  if(codeError){status.textContent="Referral code argachuu hin dandeenye: "+codeError.message;return;}
+  const code=typeof codeData==="string"?codeData:(codeData?.referral_code||codeData?.code);
+  if(!code){status.textContent="Referral code deebii sirrii hin taane.";return;}
+  const link=window.location.origin+window.location.pathname+"?ref="+encodeURIComponent(code);
+  document.getElementById("ohnReferralLink").textContent=link;
+  const {data:rows,error}=await supabaseClient.from("ohn_referrals")
+    .select("status,referrer_reward").eq("referrer_user_id",userData.user.id);
+  if(error){status.textContent="Referral seenaa fe'uu hin dandeenye: "+error.message;return;}
+  const count=rows?.length||0;
+  const earned=(rows||[]).filter(x=>x.status==="rewarded").reduce((sum,x)=>sum+Number(x.referrer_reward||5),0);
+  document.getElementById("ohnReferralCount").textContent=count;
+  document.getElementById("ohnReferralEarned").textContent=earned+" OHN";
+  status.textContent="Referral link kee qophaa'eera.";
+}
+
+async function copyOhnReferralLink(){
+  const link=document.getElementById("ohnReferralLink")?.textContent||"";
+  const status=document.getElementById("ohnReferralStatus");
+  if(!link||link==="Link fe'aa jira...")return;
+  try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(link);
+    else{
+      const field=document.createElement("textarea");field.value=link;document.body.appendChild(field);
+      field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error();
+    }
+    status.textContent="Referral link copy ta'eera.";
+  }catch(error){status.textContent="Link kana harkaan copy godhi: "+link;}
+}
+
+async function processPendingOhnReferral(){
+  const code=localStorage.getItem("ohn_pending_referral");
+  if(!code)return;
+  const {data,error}=await supabaseClient.rpc("ohn_register_referral",{p_referral_code:code});
+  if(!error&&data?.success){localStorage.removeItem("ohn_pending_referral");}
+  else if(error){console.warn("OHN referral attribution:",error.message);}
 }
 
 async function uploadAvatar(){
@@ -982,6 +1023,8 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 (async function start(){
   document.getElementById("year").textContent=new Date().getFullYear();
 
+  const referralParam=new URLSearchParams(window.location.search).get("ref");
+  if(referralParam) localStorage.setItem("ohn_pending_referral",referralParam.trim().toUpperCase());
   const savedLanguage=localStorage.getItem("oh_language")||"om";
   document.getElementById("languageSelect").value=savedLanguage;
   changeLanguage(savedLanguage);
