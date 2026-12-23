@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OHN Tap Game</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#092541;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:18px;
+}
+h2{margin:10px;color:#fff}
+.menu{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:10px;margin:20px 0;
+}
+.menu button{
+ padding:14px 5px;border:1px solid #39718c;
+ border-radius:12px;background:#174566;
+ color:white;font-weight:bold;
+}
+.menu small{display:block;margin-top:5px}
+.panel{
+ background:#123653;border-radius:18px;
+ padding:18px;margin:12px 0;
+}
+.balance{font-size:30px;color:#ffd45c;font-weight:bold}
+.play-area{
+ width:230px;height:230px;border-radius:50%;
+ margin:25px auto;
+ background:radial-gradient(circle,#ffe99a,#e6a900,#ad7000);
+ border:7px solid #fff0b0;
+ box-shadow:0 0 28px #e8b62c;
+ display:flex;align-items:center;justify-content:center;
+ cursor:pointer;user-select:none;
+ transition:transform .08s;
+}
+.play-area:active{transform:scale(.93)}
+.play-area img{
+ width:72%;height:72%;object-fit:contain;
+}
+button{cursor:pointer}
+.action{
+ background:#e9b72d;color:#352300;
+ padding:12px 20px;border:0;
+ border-radius:10px;font-weight:bold;
+}
+.progress{
+ height:12px;background:#34536b;
+ border-radius:20px;overflow:hidden;
+}
+#progressBar{
+ height:100%;width:0%;
+ background:#f4c542;
+}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<h2>OROMO HEALTH NETWORK</h2>
+<p>OHN TAP TO EARN</p>
+
+<div class="menu">
+ <button onclick="showPhase(1)">
+ PHASE-I
+ <small>Coin Collection</small>
+ </button>
+ <button onclick="showPhase(2)">
+ PHASE-II
+ <small>Coin Distribution / Release</small>
+ </button>
+</div>
+
+<div class="panel">
+ <p>YOUR OHN COIN BALANCE</p>
+ <div class="balance" id="balance">-- OHN</div>
+ <p id="status">Connect your account</p>
+</div>
+
+<div id="phase1">
+ <h3>GOLD TAP AREA</h3>
+ <div class="play-area" id="tapButton">
+  <img src="oromo-health-logo.png" alt="Oromo Health Logo">
+ </div>
+ <h3 id="tapCount">0 / 200 TAPS</h3>
+ <div class="progress">
+  <div id="progressBar"></div>
+ </div>
+ <p>1 Tap = 1 OHN Coin</p>
+ <p id="message">Tap the Oromo Health logo</p>
+</div>
+
+<div id="phase2" class="hidden panel">
+ <h3>PHASE-II: COIN DISTRIBUTION / RELEASE</h3>
+ <p>Coin distribution and release information will appear here.</p>
+ <p><b>Coming Soon</b></p>
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://iybwlbehonqjohkhrbee.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+
+const supabaseClient = window.supabase.createClient(
+ SUPABASE_URL, SUPABASE_KEY
+);
+
+let taps = 0;
+let userId = null;
+
+function showPhase(phase){
+ document.getElementById("phase1").classList.toggle("hidden",phase!==1);
+ document.getElementById("phase2").classList.toggle("hidden",phase!==2);
+}
+
+async function initialize(){
+ const {data,error}=await supabaseClient.auth.getUser();
+ if(error || !data.user){
+  document.getElementById("status").textContent =
+  "Please login to your OHN account first.";
+  return;
+ }
+ userId=data.user.id;
+ document.getElementById("status").textContent =
+ "Account connected";
+ await loadWallet();
+}
+
+async function loadWallet(){
+ if(!userId)return;
+ const {data,error}=await supabaseClient
+ .from("ohn_coin_wallets")
+ .select("*")
+ .eq("user_id",userId)
+ .maybeSingle();
+
+ if(error){
+  document.getElementById("status").textContent =
+  "Wallet loading error. Check wallet permissions.";
+  return;
+ }
+ if(data){
+  const balance=data.balance ?? data.total_balance ?? 0;
+  document.getElementById("balance").textContent =
+  balance+" OHN";
+ }
+}
+
+document.getElementById("tapButton").addEventListener("click", async () => {
+  const message = document.getElementById("message");
+  const button = document.getElementById("tapButton");
+
+  if (!userId) {
+    message.textContent = "Please login first.";
+    return;
+  }
+
+  button.style.pointerEvents = "none";
+  message.textContent = "Processing your OHN Coin...";
+
+  try {
+    const { data, error } =
+      await supabaseClient.functions.invoke("ohn-web-tap");
+
+    if (error) throw error;
+
+    if (data?.success === true) {
+      document.getElementById("balance").textContent =
+        data.balance + " OHN";
+
+      document.getElementById("tapCount").textContent =
+        data.taps_today + " / 200 TAPS";
+
+      document.getElementById("progressBar").style.width =
+        (data.taps_today / 200 * 100) + "%";
+
+      message.textContent = "+1 OHN COIN SUCCESSFULLY EARNED!";
+
+    } else if (data?.limit_reached === true) {
+      document.getElementById("tapCount").textContent =
+        data.taps_today + " / 200 TAPS";
+
+      document.getElementById("balance").textContent =
+        data.balance + " OHN";
+
+      document.getElementById("progressBar").style.width = "100%";
+
+      message.textContent =
+        data.message || "Daily limit of 200 taps reached!";
+
+    } else if (data?.duplicate === true) {
+      message.textContent =
+        data.message || "This tap was already counted.";
+
+    } else {
+      message.textContent =
+        data?.message || "Tap was not successful.";
+    }
+
+  } catch (error) {
+    console.error("OHN TAP ERROR:", error);
+    message.textContent = "Tap failed. Please try again.";
+
+  } finally {
+    button.style.pointerEvents = "auto";
+  }
+});
+
+initialize();
+</script>
+</body>
+</html>
