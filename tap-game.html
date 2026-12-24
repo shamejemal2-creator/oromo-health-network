@@ -5,7 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OHN Tap Game</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -58,8 +61,13 @@ button{cursor:pointer}
  background:#f4c542;
 }
 .hidden{display:none}
+#message{
+ min-height:25px;
+ line-height:1.5;
+}
 </style>
 </head>
+
 <body>
 
 <h2>OROMO HEALTH NETWORK</h2>
@@ -70,6 +78,7 @@ button{cursor:pointer}
  PHASE-I
  <small>Coin Collection</small>
  </button>
+
  <button onclick="showPhase(2)">
  PHASE-II
  <small>Coin Distribution / Release</small>
@@ -79,20 +88,27 @@ button{cursor:pointer}
 <div class="panel">
  <p>YOUR OHN COIN BALANCE</p>
  <div class="balance" id="balance">-- OHN</div>
- <p id="status">Connect your account</p>
+ <p id="status">Connecting your account...</p>
 </div>
 
 <div id="phase1">
+
  <h3>GOLD TAP AREA</h3>
+
  <div class="play-area" id="tapButton">
   <img src="oromo-health-logo.png" alt="Oromo Health Logo">
  </div>
+
  <h3 id="tapCount">0 / 200 TAPS</h3>
+
  <div class="progress">
   <div id="progressBar"></div>
  </div>
+
  <p>1 Tap = 1 OHN Coin</p>
+
  <p id="message">Tap the Oromo Health logo</p>
+
 </div>
 
 <div id="phase2" class="hidden panel">
@@ -102,117 +118,372 @@ button{cursor:pointer}
 </div>
 
 <script>
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
 const SUPABASE_URL =
 "https://iybwlbehonqjohkhrbee.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const SUPABASE_KEY =
+"sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
 const supabaseClient = window.supabase.createClient(
- SUPABASE_URL, SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
+
+/* =====================================
+   TELEGRAM MINI APP CONFIGURATION
+===================================== */
+
+const telegramApp = window.Telegram?.WebApp;
+
+const telegramInitData = telegramApp?.initData || "";
+
+const isTelegramApp = telegramInitData.length > 0;
+
+if(isTelegramApp){
+ telegramApp.ready();
+ telegramApp.expand();
+}
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
 
 let taps = 0;
 let userId = null;
+let tapInProgress = false;
+
+/* =====================================
+   PHASE NAVIGATION
+===================================== */
 
 function showPhase(phase){
- document.getElementById("phase1").classList.toggle("hidden",phase!==1);
- document.getElementById("phase2").classList.toggle("hidden",phase!==2);
+
+ document.getElementById("phase1")
+ .classList.toggle("hidden",phase!==1);
+
+ document.getElementById("phase2")
+ .classList.toggle("hidden",phase!==2);
+
 }
+
+/* =====================================
+   DISPLAY WALLET
+===================================== */
+
+function updateWallet(data){
+
+ if(!data)return;
+
+ const balance =
+ data.balance ??
+ data.total_balance ??
+ data.wallet?.balance ??
+ data.wallet?.total_balance;
+
+ if(balance !== undefined && balance !== null){
+  document.getElementById("balance").textContent =
+  balance + " OHN";
+ }
+
+}
+
+/* =====================================
+   UPDATE TAP PROGRESS
+===================================== */
+
+function updateProgress(data){
+
+ if(!data)return;
+
+ const count =
+ data.taps_today ??
+ data.daily_taps ??
+ data.tap_count ??
+ data.taps ??
+ data.result?.taps_today;
+
+ if(count !== undefined && count !== null){
+
+  taps = Number(count);
+
+  document.getElementById("tapCount").textContent =
+  taps + " / 200 TAPS";
+
+  document.getElementById("progressBar").style.width =
+  Math.min(taps/200*100,100) + "%";
+
+ }
+
+}
+
+/* =====================================
+   TELEGRAM MINI APP REQUEST
+===================================== */
+
+async function telegramRequest(action){
+
+ if(!telegramInitData){
+  throw new Error("Telegram authentication data is missing.");
+ }
+
+ const {data,error} =
+ await supabaseClient.functions.invoke(
+  "ohn-telegram-miniapp",
+  {
+   body:{
+    initData:telegramInitData,
+    action:action,
+    callback_id:action==="tap"
+     ? (crypto.randomUUID?.() || String(Date.now()))
+     : undefined
+   }
+  }
+ );
+
+ if(error){
+  console.error("TELEGRAM MINI APP ERROR:",error);
+  throw error;
+ }
+
+ if(!data){
+  throw new Error("Empty response from server.");
+ }
+
+ return data;
+
+}
+
+/* =====================================
+   INITIALIZE ACCOUNT
+===================================== */
 
 async function initialize(){
- const {data,error}=await supabaseClient.auth.getUser();
- if(error || !data.user){
-  document.getElementById("status").textContent =
-  "Please login to your OHN account first.";
-  return;
+
+ const status = document.getElementById("status");
+ const message = document.getElementById("message");
+
+ try{
+
+  /* TELEGRAM MINI APP LOGIN */
+
+  if(isTelegramApp){
+
+   status.textContent =
+   "Connecting Telegram account...";
+
+   const data = await telegramRequest("balance");
+
+   if(data.success === false){
+
+    throw new Error(
+     data.message || "Telegram account connection failed."
+    );
+
+   }
+
+   updateWallet(data);
+   updateProgress(data);
+
+   status.textContent =
+   "Telegram account connected successfully.";
+
+   message.textContent =
+   "OHN Tap Game is ready!";
+
+   return;
+
+  }
+
+  /* NORMAL WEBSITE LOGIN */
+
+  const {data,error} =
+  await supabaseClient.auth.getUser();
+
+  if(error || !data.user){
+
+   status.textContent =
+   "Please login to your OHN account first.";
+
+   message.textContent =
+   "Login to your website account to start tapping.";
+
+   return;
+
+  }
+
+  userId = data.user.id;
+
+  status.textContent =
+  "Website account connected.";
+
+  await loadWallet();
+
+ }catch(error){
+
+  console.error("INITIALIZATION ERROR:",error);
+
+  status.textContent =
+  error.message || "Account connection failed.";
+
+  message.textContent =
+  isTelegramApp
+   ? "Check your Telegram account linking using /link CODE."
+   : "Please login to your OHN account.";
+
  }
- userId=data.user.id;
- document.getElementById("status").textContent =
- "Account connected";
- await loadWallet();
+
 }
 
+/* =====================================
+   WEBSITE WALLET
+===================================== */
+
 async function loadWallet(){
+
  if(!userId)return;
- const {data,error}=await supabaseClient
+
+ const {data,error} = await supabaseClient
  .from("ohn_coin_wallets")
  .select("*")
  .eq("user_id",userId)
  .maybeSingle();
 
  if(error){
+
   document.getElementById("status").textContent =
   "Wallet loading error. Check wallet permissions.";
+
+  console.error(error);
   return;
+
  }
+
  if(data){
-  const balance=data.balance ?? data.total_balance ?? 0;
-  document.getElementById("balance").textContent =
-  balance+" OHN";
+  updateWallet(data);
  }
+
 }
 
-document.getElementById("tapButton").addEventListener("click", async () => {
-  const message = document.getElementById("message");
-  const button = document.getElementById("tapButton");
+/* =====================================
+   TAP TO EARN
+===================================== */
 
-  if (!userId) {
-    message.textContent = "Please login first.";
-    return;
+document.getElementById("tapButton")
+.addEventListener("click",async()=>{
+
+ const message = document.getElementById("message");
+ const button = document.getElementById("tapButton");
+
+ if(tapInProgress)return;
+
+ if(!isTelegramApp && !userId){
+
+  message.textContent =
+  "Please login to your OHN account first.";
+
+  return;
+
+ }
+
+ tapInProgress = true;
+ button.style.pointerEvents = "none";
+
+ message.textContent =
+ "Processing your OHN Coin...";
+
+ try{
+
+  let data;
+
+  /* TELEGRAM MINI APP TAP */
+
+  if(isTelegramApp){
+
+   data = await telegramRequest("tap");
+
   }
 
-  button.style.pointerEvents = "none";
-  message.textContent = "Processing your OHN Coin...";
+  /* WEBSITE TAP */
 
-  try {
-    const { data, error } =
-      await supabaseClient.functions.invoke("ohn-web-tap");
+  else{
 
-    if (error) throw error;
+   const {data:result,error} =
+   await supabaseClient.functions.invoke(
+    "ohn-web-tap"
+   );
 
-    if (data?.success === true) {
-      document.getElementById("balance").textContent =
-        data.balance + " OHN";
+   if(error)throw error;
 
-      document.getElementById("tapCount").textContent =
-        data.taps_today + " / 200 TAPS";
+   data = result;
 
-      document.getElementById("progressBar").style.width =
-        (data.taps_today / 200 * 100) + "%";
-
-      message.textContent = "+1 OHN COIN SUCCESSFULLY EARNED!";
-
-    } else if (data?.limit_reached === true) {
-      document.getElementById("tapCount").textContent =
-        data.taps_today + " / 200 TAPS";
-
-      document.getElementById("balance").textContent =
-        data.balance + " OHN";
-
-      document.getElementById("progressBar").style.width = "100%";
-
-      message.textContent =
-        data.message || "Daily limit of 200 taps reached!";
-
-    } else if (data?.duplicate === true) {
-      message.textContent =
-        data.message || "This tap was already counted.";
-
-    } else {
-      message.textContent =
-        data?.message || "Tap was not successful.";
-    }
-
-  } catch (error) {
-    console.error("OHN TAP ERROR:", error);
-    message.textContent = "Tap failed. Please try again.";
-
-  } finally {
-    button.style.pointerEvents = "auto";
   }
+
+  console.log("OHN TAP RESULT:",data);
+
+  if(data.success === true){
+
+   updateWallet(data);
+   updateProgress(data);
+
+   message.textContent =
+   "+1 OHN COIN SUCCESSFULLY EARNED!";
+
+  }
+
+  else if(data.limit_reached === true){
+
+   updateWallet(data);
+   updateProgress(data);
+
+   document.getElementById("progressBar")
+   .style.width = "100%";
+
+   message.textContent =
+   data.message || "Daily limit of 200 taps reached!";
+
+  }
+
+  else if(data.duplicate === true){
+
+   message.textContent =
+   data.message || "This tap was already counted.";
+
+  }
+
+  else{
+
+   message.textContent =
+   data.message || "Tap was not successful.";
+
+  }
+
+ }catch(error){
+
+  console.error("OHN TAP ERROR:",error);
+
+  message.textContent =
+  error.message || "Tap failed. Please try again.";
+
+ }finally{
+
+  tapInProgress = false;
+  button.style.pointerEvents = "auto";
+
+ }
+
 });
 
+/* =====================================
+   START APPLICATION
+===================================== */
+
 initialize();
+
 </script>
+
 </body>
 </html>
