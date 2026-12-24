@@ -1,0 +1,51 @@
+{
+  "id": "/",
+  "name": "Oromo Health Network",
+  "short_name": "Oromo Health",
+  "description": "Oromo Health Network — health information, professionals, community and OHN Coin.",
+  "lang": "om",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "portrait",
+  "background_color": "#f3f8fa",
+  "theme_color": "#0877c9",
+  "icons": [
+    {
+      "src": "/pwa-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "OHN Tap Game",
+      "short_name": "Tap Game",
+      "url": "/tap-game.html",
+      "icons": [
+        {
+          "src": "/pwa-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "OHN Wallet",
+      "short_name": "Wallet",
+      "url": "/account.html",
+      "icons": [
+        {
+          "src": "/pwa-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
