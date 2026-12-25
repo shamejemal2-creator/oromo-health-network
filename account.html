@@ -153,7 +153,7 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 <input id="profileName" data-p="yourName" placeholder="Maqaa kee">
 <button onclick="updateProfile()" data-t="updateName">Maqaa Jijjiiri</button>
 </section>
-<section id="ohnCoinArea" class="account-panel" data-account-panel="wallet" class="ohn-coin-card" aria-labelledby="ohnCoinTitle">
+<section id="ohnCoinArea" class="ohn-coin-card account-panel" data-account-panel="wallet" aria-labelledby="ohnCoinTitle">
   <h3 id="ohnCoinTitle" data-t="coinTitle">🪙 OHN Coin Wallet</h3>
   <p data-t="coinIntro">Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.</p>
   <div class="ohn-wallet-grid">
@@ -197,9 +197,6 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
   <p id="ohnReferralStatus" class="ohn-wallet-status" role="status" aria-live="polite"></p>
   <button type="button" class="secondary" onclick="loadOhnReferral()">Referral Haaromsi</button>
 </section>
-
-
-<hr>
 
 <section id="professionalArea" class="account-panel" data-account-panel="professional">
 <h3>Hirmaannaa Ogeessota Fayyaa</h3>
