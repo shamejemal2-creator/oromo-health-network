@@ -14,7 +14,7 @@ header{background:linear-gradient(120deg,#0755a5,#168bd2);color:white;padding:22
 header h1{margin:0;font-size:27px}
 header p{margin:7px 0 0}
 .language{display:block;width:100%;max-width:480px;margin:18px auto 0;padding:12px;border:1px solid #ccd8e8;border-radius:8px;background:white;color:#0755a5;font-size:15px}
-main{max-width:480px;margin:25px auto;padding:20px}
+main{max-width:1120px;margin:25px auto;padding:20px}
 .card{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #0001}
 h2{text-align:center;color:#0755a5}
 h3{color:#0755a5}
@@ -31,6 +31,18 @@ button:hover{background:#063d78}
 .secondary{background:#e8f1fc;color:#0755a5}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tabs button{font-size:13px;padding:10px 5px}
+.account-nav{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:9px;margin:18px 0 22px;padding:12px;background:#f2f7fd;border:1px solid #dce8f4;border-radius:14px}
+.account-nav button{width:auto;min-height:48px;margin:0;padding:10px 9px;border:1px solid #d5e5f3;border-radius:10px;background:#fff;color:#17527f;font-size:12px;font-weight:700;line-height:1.35;white-space:normal}
+.account-nav button[aria-selected="true"]{background:linear-gradient(135deg,#0755a5,#168bd2);border-color:#0878c9;color:#fff;box-shadow:0 5px 14px #0755a522}
+.account-panel{min-width:0;animation:accountPanelIn .18s ease}
+.account-panel[hidden]{display:none!important}
+.account-profile-panel{padding:18px;border:1px solid #e1edf7;border-radius:14px;background:#fbfdff}
+.account-security-actions{display:flex;gap:10px;flex-wrap:wrap}
+.account-security-actions button{flex:1 1 180px}
+@keyframes accountPanelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.account-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){main{padding:12px;margin:14px auto}.card{padding:16px}.account-nav{display:flex;overflow-x:auto;gap:7px;padding:9px;scroll-snap-type:x proximity}.account-nav button{flex:0 0 auto;min-width:112px;scroll-snap-align:start;padding:10px 12px}.account-panel{padding:2px}.account-profile-panel{padding:12px}}
+
 .hidden{display:none}
 #message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc;overflow-wrap:anywhere}
 .small{text-align:center;font-size:13px;color:#61738c}
@@ -118,7 +130,16 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 <section id="account" class="hidden">
 <h2 data-t="myAccount">Account Koo</h2>
 <p id="userEmail" class="small"></p>
-
+<nav class="account-nav" id="accountNavigation" aria-label="Account sections" hidden>
+<button type="button" data-account-target="profile" data-t="navProfile" aria-selected="true">Odeeffannoo Koo</button>
+<button type="button" data-account-target="wallet" data-t="navWallet" aria-selected="false">OHN Wallet</button>
+<button type="button" data-account-target="referral" data-t="navReferral" aria-selected="false">Hiriyoota Affeeri</button>
+<button type="button" data-account-target="professional" data-t="navProfessional" aria-selected="false">Galmee Ogeessaa</button>
+<button type="button" data-account-target="article" data-t="navArticle" aria-selected="false">Barreeffama Ergi</button>
+<button type="button" data-account-target="activity" data-t="navActivity" aria-selected="false">Galmee fi Yaada Koo</button>
+<button type="button" data-account-target="security" data-t="navSecurity" aria-selected="false">Password / Ba'i</button>
+</nav>
+<section class="account-panel account-profile-panel" data-account-panel="profile">
 <div class="profile-photo">
 <img id="avatarPreview" src="" alt="Profile Photo">
 </div>
@@ -131,9 +152,8 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 
 <input id="profileName" data-p="yourName" placeholder="Maqaa kee">
 <button onclick="updateProfile()" data-t="updateName">Maqaa Jijjiiri</button>
-
-
-<section id="ohnCoinArea" class="ohn-coin-card" aria-labelledby="ohnCoinTitle">
+</section>
+<section id="ohnCoinArea" class="account-panel" data-account-panel="wallet" class="ohn-coin-card" aria-labelledby="ohnCoinTitle">
   <h3 id="ohnCoinTitle" data-t="coinTitle">🪙 OHN Coin Wallet</h3>
   <p data-t="coinIntro">Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.</p>
   <div class="ohn-wallet-grid">
@@ -162,7 +182,7 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
   <div id="ohnCoinTransactions"><p class="small" data-t="noTransactions">Amma transaction hin jiru.</p></div>
 </section>
 
-<section id="ohnReferralArea" class="ohn-coin-card">
+<section id="ohnReferralArea" class="ohn-coin-card account-panel" data-account-panel="referral">
   <h3>🎁 OHN Referral Rewards</h3>
   <p>Hiriyoota kee affeeri. Ati fi miseensi haaraan tokkoon tokkoon keessan 5 OHN argattu, erga email isaa mirkaneeffatee booda.</p>
   <div class="ohn-code-panel">
@@ -181,7 +201,7 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 
 <hr>
 
-<section id="professionalArea">
+<section id="professionalArea" class="account-panel" data-account-panel="professional">
 <h3>Hirmaannaa Ogeessota Fayyaa</h3>
 <p class="small">Ogeessi fayyaa galmee isaa guutee barreeffama fayyaa uummataaf qooduuf dhiyeessuu danda’a.</p>
 <h3>Galmee Ogeessaa</h3>
@@ -196,7 +216,8 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 <button onclick="saveProfessionalProfile()">Galmee Ogeessaa Ergi / Haaromsi</button>
 <p id="professionalProfileStatus" class="small"></p>
 
-<hr>
+</section>
+<section class="account-panel" data-account-panel="article">
 <h3>Barreeffama Fayyaa Dhiyeessi</h3>
 <input id="submissionTitle" placeholder="Mata duree barreeffamaa *">
 <input id="submissionCategory" placeholder="Gosa barreeffamaa (fkn. Fayyaa Haadholii)">
@@ -210,7 +231,8 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 <p class="small">Barreeffamni kee Admin erga raggaasisee booda qofa uummataaf ni mul’ata.</p>
 <p id="articleSubmissionStatus" class="small"></p>
 
-<hr>
+</section>
+<section class="account-panel" data-account-panel="activity">
 <h3>Galmee fi Barreeffamoota Koo</h3>
 <div id="myProfessionalStatus" class="small"></div>
 <div id="myArticleSubmissions"></div>
@@ -223,15 +245,14 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
 <button class="secondary" onclick="loadMyComments()">Yaada Koo Haaromsi</button>
 
 </section>
-
-<hr>
-
+<section class="account-panel" data-account-panel="security">
 <h3 data-t="changePassword">Password Jijjiiri</h3>
 <input id="currentPassword" type="password" data-p="currentPassword" placeholder="Password amma jiru" autocomplete="current-password">
 <input id="newPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
 <input id="confirmNewPassword" type="password" data-p="confirmNewPassword" placeholder="Password haaraa irra deebi'i" autocomplete="new-password">
 <button onclick="changePassword()" data-t="changePassword">Password Jijjiiri</button>
-<button class="secondary" onclick="logout()" data-t="logout">Ba'i</button>
+<div class="account-security-actions"><button class="secondary" onclick="logout()" data-t="logout">Ba'i</button></div>
+</section>
 </section>
 
 <section id="recovery" class="hidden">
@@ -267,7 +288,7 @@ fullName:"Maqaa guutuu",email:"Email kee",
 newPassword:"Password haaraa",confirmPassword:"Password irra deebi'i",
 password:"Password",register:"Galmaa'i",
 forgot:"Password dagatteetta?",resetTitle:"Password Haaromsi",
-sendReset:"Ergaa haaromsaa ergi",myAccount:"Account Koo",
+sendReset:"Ergaa haaromsaa ergi",myAccount:"Account Koo",navProfile:"Odeeffannoo Koo",navWallet:"OHN Wallet",navReferral:"Hiriyoota Affeeri",navProfessional:"Galmee Ogeessaa",navArticle:"Barreeffama Ergi",navActivity:"Galmee fi Yaada Koo",navSecurity:"Password / Ba'i",
 yourName:"Maqaa kee",updateName:"Maqaa Jijjiiri",
 changePassword:"Password Jijjiiri",currentPassword:"Password amma jiru",confirmNewPassword:"Password haaraa irra deebi'i",logout:"Ba'i",
 profilePhoto:"Suuraa Profile",uploadPhoto:"Suuraa Olkaa'i",
@@ -306,7 +327,7 @@ fullName:"Full Name",email:"Your Email",
 newPassword:"New Password",confirmPassword:"Confirm Password",
 password:"Password",register:"Create Account",
 forgot:"Forgot your password?",resetTitle:"Reset Password",
-sendReset:"Send Reset Email",myAccount:"My Account",
+sendReset:"Send Reset Email",myAccount:"My Account",navProfile:"My Profile",navWallet:"OHN Wallet",navReferral:"Referrals",navProfessional:"Professional Profile",navArticle:"Submit Article",navActivity:"My Activity",navSecurity:"Security / Logout",
 yourName:"Your Name",updateName:"Update Name",
 changePassword:"Change Password",currentPassword:"Current password",confirmNewPassword:"Confirm new password",logout:"Logout",
 profilePhoto:"Profile Photo",uploadPhoto:"Upload Photo",
@@ -348,7 +369,7 @@ password:"የይለፍ ቃል",register:"ይመዝገቡ",
 forgot:"የይለፍ ቃል ረሱ?",
 resetTitle:"የይለፍ ቃል ይቀይሩ",
 sendReset:"የማስተካከያ ኢሜይል ይላኩ",
-myAccount:"የእኔ መለያ",yourName:"ስምዎ",
+myAccount:"የእኔ መለያ",navProfile:"የእኔ መገለጫ",navWallet:"OHN Wallet",navReferral:"ወዳጆችን ጋብዝ",navProfessional:"የባለሙያ መገለጫ",navArticle:"ጽሑፍ አስገባ",navActivity:"የእኔ እንቅስቃሴ",navSecurity:"የይለፍ ቃል / ውጣ",yourName:"ስምዎ",
 updateName:"ስም ያዘምኑ",
 changePassword:"የይለፍ ቃል ይቀይሩ",
 currentPassword:"አሁን ያለው የይለፍ ቃል",
@@ -410,6 +431,16 @@ function showMessage(message){
   box.textContent=message;
   box.style.display="block";
 }
+
+
+function showAccountPanel(name){
+ const panels=[...document.querySelectorAll("[data-account-panel]")];
+ const buttons=[...document.querySelectorAll("[data-account-target]")];
+ panels.forEach(panel=>{panel.hidden=panel.dataset.accountPanel!==name;});
+ buttons.forEach(button=>button.setAttribute("aria-selected",String(button.dataset.accountTarget===name)));
+ try{localStorage.setItem("ohn_account_panel",name);}catch(error){}
+}
+document.querySelectorAll("[data-account-target]").forEach(button=>button.addEventListener("click",()=>showAccountPanel(button.dataset.accountTarget)));
 
 function showTab(tab){
   ["signup","login","reset","account","recovery"].forEach(id=>{
@@ -479,6 +510,10 @@ async function loadAccount(){
   }
 
   const user=data.user;
+  document.getElementById("accountNavigation").hidden=false;
+  let panel="profile";
+  try{const saved=localStorage.getItem("ohn_account_panel");if(["profile","wallet","referral","professional","article","activity","security"].includes(saved))panel=saved;}catch(error){}
+  showAccountPanel(panel);
 
   document.getElementById("userEmail").textContent=user.email;
   document.getElementById("profileName").value=
@@ -1006,6 +1041,7 @@ async function logout(){
 
   if(error) return showMessage(error.message);
 
+  document.getElementById("accountNavigation").hidden=true;
   showTab("login");
   showMessage(t("logoutSuccess"));
 }
