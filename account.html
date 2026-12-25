@@ -31,8 +31,8 @@ button:hover{background:#063d78}
 .secondary{background:#e8f1fc;color:#0755a5}
 .tabs{display:flex;gap:6px;margin-bottom:18px}
 .tabs button{font-size:13px;padding:10px 5px}
-.account-nav{display:grid;grid-template-columns:repeat(7,minmax(110px,1fr));gap:9px;margin:18px 0 22px;padding:12px;background:#f2f7fd;border:1px solid #dce8f4;border-radius:14px}
-.account-nav button{width:auto;min-height:48px;margin:0;padding:10px 9px;border:1px solid #d5e5f3;border-radius:10px;background:#fff;color:#17527f;font-size:12px;font-weight:700;line-height:1.35;white-space:normal}
+.account-nav{display:grid;width:100%;min-width:0;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:18px 0 22px;padding:12px;background:#f2f7fd;border:1px solid #dce8f4;border-radius:14px;overflow:visible}
+.account-nav button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:48px;margin:0;padding:10px 6px;border:1px solid #d5e5f3;border-radius:10px;background:#fff;color:#17527f;font-size:clamp(10px,.85vw,13px);font-weight:700;line-height:1.3;white-space:normal;overflow-wrap:anywhere;text-align:center}
 .account-nav button[aria-selected="true"]{background:linear-gradient(135deg,#0755a5,#168bd2);border-color:#0878c9;color:#fff;box-shadow:0 5px 14px #0755a522}
 .account-panel{min-width:0;animation:accountPanelIn .18s ease}
 .account-panel[hidden]{display:none!important}
@@ -40,8 +40,8 @@ button:hover{background:#063d78}
 .account-security-actions{display:flex;gap:10px;flex-wrap:wrap}
 .account-security-actions button{flex:1 1 180px}
 @keyframes accountPanelIn{from{opacity:.65;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:900px){.account-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:560px){main{padding:12px;margin:14px auto}.card{padding:16px}.account-nav{display:flex;overflow-x:auto;gap:7px;padding:9px;scroll-snap-type:x proximity}.account-nav button{flex:0 0 auto;min-width:112px;scroll-snap-align:start;padding:10px 12px}.account-panel{padding:2px}.account-profile-panel{padding:12px}}
+@media(max-width:900px){.account-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.account-nav button{font-size:11px}}
+@media(max-width:560px){main{width:calc(100% - 20px);max-width:none;padding:12px;margin:14px auto}.card{padding:16px}.account-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:7px;padding:9px}.account-nav button{width:100%;min-width:0;min-height:46px;padding:9px 5px;font-size:11px;scroll-snap-align:unset}.account-panel{padding:2px}.account-profile-panel{padding:12px}}
 
 .hidden{display:none}
 #message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc;overflow-wrap:anywhere}
