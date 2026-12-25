@@ -32,6 +32,20 @@
 #languageSelect{max-width:160px;border:1px solid #dce8f2;border-radius:9px;padding:9px 11px;background:#fff;color:#315b78;font:inherit}
 @media(max-width:560px){.profile-wrap{margin:28px auto}.profile-top{align-items:center;gap:17px}.profile-photo{width:96px;height:96px;flex-basis:96px;border-radius:22px}.profile-panel{border-radius:18px}.profile-actions{display:grid;grid-template-columns:1fr}.profile-btn{width:100%}}
 @media(prefers-reduced-motion:reduce){.profile-btn{transition:none}}
+/* Theme A support for the professional profile */
+:root[data-ohn-theme="dark"] body{background:#101f2b;color:#e7f0f3}
+:root[data-ohn-theme="dark"] .profile-panel,
+:root[data-ohn-theme="dark"] .status{background:linear-gradient(145deg,#1d3340,#172a36);border-color:#304956;color:#b2c3cb}
+:root[data-ohn-theme="dark"] .profile-name,
+:root[data-ohn-theme="dark"] .profile-section h2{color:#f4f8fa}
+:root[data-ohn-theme="dark"] .profile-role{color:#58c6d0}
+:root[data-ohn-theme="dark"] .profile-section{border-color:#304956}
+:root[data-ohn-theme="dark"] .profile-section p{color:#c0d0d7}
+:root[data-ohn-theme="dark"] .profile-btn.secondary{background:#203d4c;border-color:#3b5968;color:#d8edf2}
+:root[data-ohn-theme="dark"] #languageSelect{background:#1d3340;color:#e7f0f3;border-color:#304956}
+.profile-photo-fallback{display:grid;place-items:center;width:140px;height:140px;flex:0 0 140px;border:5px solid #fff;border-radius:30px;background:linear-gradient(145deg,#e8f5ff,#cfe9fb);color:#1477bd;font-size:46px;font-weight:800;box-shadow:0 8px 24px rgba(20,100,155,.13)}
+:root[data-ohn-theme="dark"] .profile-photo-fallback{border-color:#304956;background:#203d4c;color:#58c6d0}
+@media(max-width:560px){.profile-photo-fallback{width:96px;height:96px;flex-basis:96px;border-radius:22px;font-size:34px}}
 </style>
 </head>
 <body>
@@ -93,16 +107,34 @@ async function loadProfile(){
   document.getElementById("profileName").textContent=data.full_name||"";
   document.getElementById("profileProfession").textContent=data.profession||"";
   const photo=document.getElementById("profilePhoto");
-  if(data.avatar_url && /^https?:\/\//i.test(data.avatar_url)){photo.src=data.avatar_url;photo.onerror=()=>{photo.style.display="none";};}
-  else{photo.style.display="none";}
+  const showPhotoFallback=()=>{
+   photo.hidden=true;
+   let fallback=document.getElementById("profilePhotoFallback");
+   if(!fallback){fallback=document.createElement("div");fallback.id="profilePhotoFallback";fallback.className="profile-photo-fallback";fallback.setAttribute("aria-label","Professional initials");photo.replaceWith(fallback);}
+   fallback.textContent=(data.full_name||"O").trim().charAt(0).toLocaleUpperCase();
+  };
+  if(data.avatar_url && /^https?:\/\//i.test(data.avatar_url)){
+   photo.hidden=false;photo.src=data.avatar_url;photo.onerror=showPhotoFallback;
+  }else{showPhotoFallback();}
   if(data.workplace){document.getElementById("profileWork").textContent=data.workplace;document.getElementById("workSection").hidden=false;}
   if(data.bio){document.getElementById("profileBio").textContent=data.bio;document.getElementById("bioSection").hidden=false;}
   const actions=document.getElementById("profileActions");
+  let callLink=null;
   if(data.phone && /^\+?[0-9][0-9 ()-]{5,19}$/.test(String(data.phone).trim())){
-   const call=document.createElement("a");call.className="profile-btn";call.href="tel:"+String(data.phone).replace(/[^+0-9]/g,"");call.textContent="☎ "+t.call;actions.appendChild(call);
+   callLink=document.createElement("a");callLink.className="profile-btn";callLink.href="tel:"+String(data.phone).replace(/[^+0-9]/g,"");callLink.textContent="☎ "+t.call;actions.appendChild(callLink);
   }
   const back=document.createElement("a");back.className="profile-btn secondary";back.href="professionals.html";back.textContent="← "+t.back;actions.appendChild(back);
   document.getElementById("profilePanel").hidden=false;status.hidden=true;
+  document.addEventListener("oh-language-changed",event=>{
+   lang=text[event.detail?.language]?event.detail.language:"om";
+   applyLanguage();
+   if(callLink)callLink.textContent="☎ "+t.call;
+   back.textContent="← "+t.back;
+  });
+  document.getElementById("languageSelect").addEventListener("change",()=>{
+   if(callLink)callLink.textContent="☎ "+t.call;
+   back.textContent="← "+t.back;
+  });
  }catch(err){console.error(err);status.textContent=t.error;status.dataset.failed="true";}
 }
 loadProfile();
