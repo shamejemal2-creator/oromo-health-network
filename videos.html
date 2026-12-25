@@ -47,6 +47,20 @@ body{background:#fbfdff}
 }
 @media(prefers-reduced-motion:reduce){.video-card,.video-feature,.video-filter-clear,.video-feature a{transition:none}}
 
+
+/* Four-column responsive video library */
+.video-library-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:stretch;margin:22px 0 28px}
+.video-library-grid #adminPublishedVideos,.video-library-grid .video-grid{display:contents}
+.video-library-grid .video-feature{min-width:0;margin:0!important;height:100%;display:flex;flex-direction:column}
+.video-library-grid .video-feature>div:nth-child(2){margin-top:auto}
+.video-library-grid .video-feature iframe{aspect-ratio:16/9}
+.video-library-grid .video-card{min-width:0;height:100%}
+.video-library-grid .video-art{height:auto;aspect-ratio:16/9}
+.video-library-grid .video-copy{flex:1}
+@media(max-width:1100px){.video-library-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:760px){.video-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}}
+@media(max-width:480px){.video-library-grid{grid-template-columns:1fr;gap:16px}}
+
 </style><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head><body>
 <header class="site-header"><div class="container nav-wrap"><a class="brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button><nav id="mainNav"><a href="index.html" data-t="home">Mana</a><a href="index.html#topics" data-t="topics">Matadureewwan</a><a href="index.html#articles" data-t="articles">Barreeffamoota</a><a href="videos.html" data-t="videos">Viidiyoowwan</a><a href="professionals.html" data-t="professionals">Ogeessota Fayyaa</a><a href="account.html" data-t="account">Account Koo</a><select id="languageSelect" aria-label="Select language"><option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option></select></nav></div></header>
 <main><section class="video-hero"><div class="container"><span class="eyebrow" data-t="eyebrow">BARNOOTA FAYYAA VIIDIYOODHAAN</span><h1 data-t="title">Viidiyoowwan Barnoota Fayyaa</h1><p data-t="intro">Barnoota fayyaa gabaabaa fi salphaa Afaan Oromoo, English fi Afaan Amaaraatiin argachuuf qophiirra jirra.</p></div></section>
@@ -56,6 +70,7 @@ body{background:#fbfdff}
 <div class="video-filter-field"><label for="languageFilter" data-t="languageLabel">Afaan viidiyoo</label><select id="languageFilter"><option value="all" data-t="allLanguages">Afaan hunda</option><option value="om" data-t="oromoLanguage">Afaan Oromoo</option><option value="en" data-t="englishLanguage">English</option><option value="am" data-t="amharicLanguage">Afaan Amaaraa</option></select></div>
 <button type="button" class="video-filter-clear" id="clearVideoFilters" data-t="clearFilters">Hunda qulqulleessi</button>
 </div><p id="videoNoResults" class="video-empty" role="status" hidden data-t="noResults">Viidiyoon barbaadde hin argamne. Filannoo kee jijjiiri.</p>
+<div class="video-library-grid" id="videoLibraryGrid">
 <div class="video-feature" data-video-card data-topic="maternal" data-source-language="am" style="margin:24px 0 28px;background:#fff;border:1px solid #e4edf5;border-radius:16px;overflow:hidden">
 <div style="padding:20px 22px 10px"><span class="coming" data-t="official">Madda mootummaa</span><h2 style="color:#244b69;margin:12px 0 6px" data-t="officialVideo">Mallattoo balaa yeroo ulfaa: dhiiguu</h2><p style="color:#74899b;font-size:13px;line-height:1.7;margin:0" data-t="officialVideoDesc">Viidiyoo Ministeera Fayyaa Itoophiyaa irraa. Afaan viidiyoo: Amaariffa.</p></div>
 <div style="position:relative;width:100%;padding-top:56.25%;background:#102c42"><iframe src="https://www.youtube-nocookie.com/embed/UZPnXpmjyrQ" title="Ethiopian Ministry of Health: bleeding during pregnancy" data-video-title="videoTitle" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
@@ -77,6 +92,7 @@ body{background:#fbfdff}
 <article class="video-card"><div class="video-art">♡</div><div class="video-copy"><h2 data-t="maternal">Fayyaa Haadhaa fi Ulfaa</h2><p data-t="maternalDesc">Kunuunsa ulfaa, da'umsa nageenya qabuu fi mallattoolee balaa.</p><span class="coming" data-t="soon">Viidiyoon ni dabalama</span></div></article>
 <article class="video-card"><div class="video-art">♧</div><div class="video-copy"><h2 data-t="child">Fayyaa Daa'immanii</h2><p data-t="childDesc">Harma hoosisuu, talaallii, nyaata daa'imaa fi guddina.</p><span class="coming" data-t="soon">Viidiyoon ni dabalama</span></div></article>
 <article class="video-card"><div class="video-art">✚</div><div class="video-copy"><h2 data-t="prevention">Ittisa Dhukkubaa</h2><p data-t="preventionDesc">Qulqullina harka, ittisa busaa fi dhukkuboota daddarboo.</p><span class="coming" data-t="soon">Viidiyoon ni dabalama</span></div></article></div>
+</div>
 <p class="video-note" data-t="note">Hubachiisa: Viidiyoowwan hin mirkanoofne ykn odeeffannoo fayyaa dogoggoraa qabu hin maxxansinu. Qabiyyeen hundi maddoota amanamoo fi qajeelfama ogeessotaa irratti hundaa'a.</p></div></section></main>
 <footer class="site-footer"><div class="container"><div class="footer-top"><a class="brand footer-brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a><p data-t="footer">Fayyaa kee eegi. Beekumsa kee guddisi.</p></div><div class="copyright">© <span id="year"></span> Oromo Health Network</div></div></footer>
 <script>
