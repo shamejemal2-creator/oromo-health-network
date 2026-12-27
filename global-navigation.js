@@ -108,7 +108,8 @@
       "donation.html": "donate",
       "admin.html": "admin",
       "professional-admin.html": "professionalAdmin",
-      "privacy.html": "privacy"
+      "privacy.html": "privacy",
+      "community.html": "community"
     })[path] || null;
   }
 

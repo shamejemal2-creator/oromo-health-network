@@ -315,7 +315,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
   background:linear-gradient(120deg,#0b4779,#087fc9);
   box-shadow:0 10px 30px rgba(12,69,111,.16)
 }
-.page-account main{max-width:520px;margin:32px auto;padding:20px}
+.page-account main{width:calc(100% - 48px);max-width:1600px;margin:24px auto;padding:20px}
 .page-account .card,.page-admin .panel,.page-donation .card,.page-article .article{
   border:1px solid #e1edf6;border-radius:22px;
   box-shadow:0 18px 48px rgba(20,70,112,.09)
@@ -363,7 +363,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 .page-article .share-tools button,.page-article .comment-form button{border-radius:11px}
 .page-article .share-primary,.page-article .comment-form button{background:linear-gradient(135deg,#0b83d2,#075da5)}
 @media(max-width:680px){
- .page-account main{margin:20px auto;padding:16px}
+ .page-account main{width:calc(100% - 24px);max-width:none;margin:14px auto;padding:12px}
  .page-admin header{padding:20px 16px}
  .page-admin main{padding:0 12px}
  .page-admin .panel{padding:17px}

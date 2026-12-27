@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0877c9">
+<meta name="description" content="Oromo Health Community Chat — marii miseensotaa yeroo dhugaa.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="/pwa-icon.svg">
+<link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>Community Chat | Oromo Health</title>
+<style>
+.community-chat-page{min-height:calc(100vh - 170px);padding:55px 0 70px;background:linear-gradient(145deg,#f0f8ff,#fbfdff)}
+.community-chat-page .community-chat-card{max-width:1000px}
+.community-chat-page .community-chat-feed{height:min(58vh,620px);min-height:340px}
+@media(max-width:600px){.community-chat-page{padding:35px 0 50px}.community-chat-page .community-chat-feed{height:55vh;min-height:300px}}
+</style>
+</head>
+<body>
+<header class="site-header">
+ <div class="container nav-wrap">
+  <a class="brand" href="index.html">
+   <span class="brand-mark">♥</span>
+   <span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small><img class="brand-flag" src="https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Ethiopia.svg" alt="Ethiopia flag" title="Ethiopia"></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  <nav id="mainNav">
+   <a href="index.html">Mana</a>
+   <a href="index.html#topics">Matadureewwan</a>
+   <a href="community.html">Marii Hawaasaa</a>
+   <a href="index.html#articles">Barreeffamoota</a>
+   <a href="videos.html">Viidiyoowwan</a>
+   <a href="documents.html">Kuusaa Galmeewwanii</a>
+   <a href="professionals.html">Ogeessota Fayyaa</a>
+   <a href="index.html#about">Waa'ee Keenya</a>
+   <a href="index.html#contact">Nu Qunnamaa</a>
+   <a href="account.html" class="nav-account">Account Koo</a>
+   <a href="donation.html" class="nav-donate">Deeggarsa / Donate</a>
+   <select id="languageSelect" aria-label="Select language">
+    <option value="om">Afaan Oromoo</option><option value="en">English</option><option value="am">አማርኛ</option>
+   </select>
+  </nav>
+ </div>
+</header>
+<main class="community-chat-page">
+ <div class="container">
+  <section class="section community-chat-section" id="community-chat">
+  <div class="container">
+    <div class="community-chat-heading">
+      <div>
+        <span class="eyebrow">OROMO HEALTH • COMMUNITY</span>
+        <h2 id="communityChatHeading">Marii Miseensotaa</h2>
+        <p id="communityChatSubheading">Miseensota Oromo Health waliin yeroo dhugaa keessatti haasa'i.</p>
+      </div>
+      <span class="community-chat-live" id="communityChatLive">Live</span>
+    </div>
+    <div class="community-chat-card">
+      <div class="community-chat-topline">
+        <div><strong id="communityChatTitle">💬 Marii Hawaasaa</strong><small id="communityChatStatus" role="status">Marii fe'aa jira...</small></div>
+        <div class="community-chat-top-actions"><span class="community-chat-members" id="communityChatMembers">Miseensota qofa</span><span class="community-chat-online" id="communityChatOnline" aria-live="polite">● 0 online</span><span class="community-chat-unread" id="communityChatUnread" hidden>0 new</span></div>
+      </div>
+      <div class="community-chat-typing" id="communityChatTyping" aria-live="polite" hidden></div>
+      <div class="community-chat-feed" id="communityChatFeed" aria-live="polite">
+        <p class="community-chat-empty">Ergaawwan marii fe'aa jira...</p>
+      </div>
+      <div id="communityChatLogin" class="community-chat-login" hidden>
+        <p id="communityChatLoginPrompt">Marii keessatti hirmaachuuf jalqaba account kee seeni ykn account haaraa uumi.</p>
+        <a class="btn btn-primary" id="communityChatLoginLink" href="account.html">Seeni / Galmaa'i</a>
+      </div>
+      <div id="communityChatCalls" class="community-chat-calls" hidden>
+        <button id="communityVoiceCall" class="community-call-button voice" type="button">📞 Voice Call</button>
+        <button id="communityVideoCall" class="community-call-button video" type="button">📹 Video Call</button>
+        <p id="communityCallHelp" class="community-call-help">Waamichi Jitsi Meet irratti banama; linkiin waamichaa marii kana keessatti miseensotaaf qoodama.</p>
+      </div>
+      <form id="communityChatForm" class="community-chat-composer" hidden>
+        <label class="sr-only" for="communityChatInput">Ergaa kee</label>
+        <textarea id="communityChatInput" maxlength="1000" rows="2" placeholder="Ergaa kee barreessi..." required></textarea>
+        <button id="communityChatSend" class="btn btn-primary" type="submit">Ergi</button>
+      </form>
+      <p class="community-chat-note" id="communityChatNote">Maqaa account kee qofatu mul'ata. Odeeffannoo dhuunfaa ykn iccitii fayyaa nama biraa hin qoodin.</p>
+    </div>
+  </div>
+</section>
+ </div>
+</main>
+<footer class="site-footer">
+ <div class="container">
+  <div class="footer-top"><a class="brand footer-brand" href="index.html"><span class="brand-mark">♥</span><span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span></a><p>Health information • Professionals • Community</p></div>
+  <div class="copyright">© 2026 Oromo Health. Developed by Jemal Shame (MPH).</div>
+ </div>
+</footer>
+<script>
+(function(){const b=document.getElementById("menuToggle"),n=document.getElementById("mainNav");if(b&&n)b.addEventListener("click",()=>{const open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));});})();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="chat.js"></script>
+<script src="global-navigation.js"></script>
+</body>
+</html>
