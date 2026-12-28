@@ -536,8 +536,8 @@ async function loadAccount(){
 
   const user=data.user;
   document.getElementById("accountNavigation").hidden=false;
-  let panel="profile";
-  try{const saved=localStorage.getItem("ohn_account_panel");if(["profile","wallet","referral","professional","article","activity","security"].includes(saved))panel=saved;}catch(error){}
+  // Open Wallet by default so OHN Daily Reward is immediately visible on phones and desktop.
+  const panel="wallet";
   showAccountPanel(panel);
 
   document.getElementById("userEmail").textContent=user.email;
