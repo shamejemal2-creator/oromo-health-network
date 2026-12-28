@@ -6,64 +6,233 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OHN Tap Game</title>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#092541;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:radial-gradient(ellipse at top,#174b70,#092541 65%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
  padding:18px;
+ min-height:100vh;
 }
-h2{margin:10px;color:#fff}
-.menu{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin:20px 0;
-}
-.menu button{
- padding:14px 5px;border:1px solid #39718c;
- border-radius:12px;background:#174566;
- color:white;font-weight:bold;
-}
-.menu small{display:block;margin-top:5px}
-.panel{
- background:#123653;border-radius:18px;
- padding:18px;margin:12px 0;
-}
-.balance{font-size:30px;color:#ffd45c;font-weight:bold}
-.play-area{
- width:230px;height:230px;border-radius:50%;
- margin:25px auto;
- background:radial-gradient(circle,#ffe99a,#e6a900,#ad7000);
- border:7px solid #fff0b0;
- box-shadow:0 0 28px #e8b62c;
- display:flex;align-items:center;justify-content:center;
- cursor:pointer;user-select:none;
- transition:transform .08s;
-}
-.play-area:active{transform:scale(.93)}
-.play-area img{
- width:72%;height:72%;object-fit:contain;
-}
+
+h2{margin:10px;color:#fff;letter-spacing:1px}
 button{cursor:pointer}
-.action{
- background:#e9b72d;color:#352300;
- padding:12px 20px;border:0;
- border-radius:10px;font-weight:bold;
+
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:20px 0;
 }
+
+.menu button{
+ padding:14px 5px;
+ border:1px solid #39718c;
+ border-radius:12px;
+ background:linear-gradient(145deg,#205b7e,#103653);
+ color:white;
+ font-weight:bold;
+ box-shadow:0 5px 0 #061c30;
+}
+
+.menu button:active{transform:translateY(3px);box-shadow:none}
+.menu small{display:block;margin-top:5px}
+
+.panel{
+ background:linear-gradient(145deg,#174667,#0e2d49);
+ border:1px solid #32617d;
+ border-radius:18px;
+ padding:18px;
+ margin:12px 0;
+ box-shadow:0 10px 25px #0003;
+}
+
+.balance{
+ font-size:32px;
+ color:#ffd45c;
+ font-weight:bold;
+ text-shadow:0 2px 10px #e5a90055;
+}
+
+#status{color:#b9d9eb;font-size:13px}
+
+.play-area{
+ position:relative;
+ width:min(250px,72vw);
+ height:min(250px,72vw);
+ border-radius:50%;
+ margin:30px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ background:
+  radial-gradient(circle at 35% 25%,#fff9c9 0%,#ffe994 12%,#eab52e 38%,#a96c00 72%,#573400 100%);
+ border:8px solid #fff0ae;
+ box-shadow:
+ 0 0 0 5px #bd861b,
+ 0 0 0 9px #593900,
+ 0 12px 25px #0008,
+ 0 0 35px #ffc928aa,
+ inset 0 5px 12px #fff8,
+ inset 0 -12px 18px #643c00;
+ transition:transform .1s;
+ overflow:visible;
+}
+
+.play-area:active{transform:scale(.94)}
+
+.coin-3d{
+ position:relative;
+ width:76%;
+ height:76%;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+  radial-gradient(circle at 32% 24%,#fffbd0 0%,#ffe990 12%,#ffc52c 35%,#d18a00 67%,#805000 100%);
+ border:5px solid #fff0a3;
+ box-shadow:
+ 0 5px 0 #8a5800,
+ 0 9px 14px #583500aa,
+ inset 0 4px 9px #fff9,
+ inset 0 -8px 12px #895300;
+}
+
+.coin-3d:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:3px solid #ffe99a;
+ border-radius:50%;
+ box-shadow:inset 0 0 7px #fff9,0 0 5px #fff8;
+}
+
+.coin-face{
+ position:relative;
+ z-index:1;
+ font-size:clamp(27px,8vw,43px);
+ font-weight:1000;
+ color:#714500;
+ text-shadow:0 2px 0 #fff0a0,0 4px 4px #9b6200;
+ letter-spacing:2px;
+}
+
+.coin-face small{
+ display:block;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:2px;
+}
+
+#fxLayer{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ overflow:visible;
+ border-radius:50%;
+}
+
+.float-plus{
+ position:absolute;
+ left:50%;
+ top:35%;
+ color:#fff5a6;
+ font-size:27px;
+ font-weight:1000;
+ text-shadow:0 2px 8px #b67a00,0 0 12px #ffe35a;
+ transform:translate(-50%,0);
+ animation:floatUp .9s ease-out forwards;
+ z-index:5;
+ white-space:nowrap;
+}
+
+@keyframes floatUp{
+ 0%{opacity:0;transform:translate(-50%,10px) scale(.6)}
+ 20%{opacity:1;transform:translate(-50%,-5px) scale(1.2)}
+ 100%{opacity:0;transform:translate(-50%,-85px) scale(.9)}
+}
+
+.particle{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#fff4a5;
+ box-shadow:0 0 10px #ffcf35;
+ left:50%;
+ top:50%;
+ animation:particleFly .65s ease-out forwards;
+}
+
+@keyframes particleFly{
+ to{
+  opacity:0;
+  transform:translate(var(--x),var(--y)) scale(.1);
+ }
+}
+
+.coin-pop{animation:coinPop .22s ease-out}
+
+@keyframes coinPop{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.09) rotate(-3deg)}
+ 100%{transform:scale(1)}
+}
+
+#tapCount{
+ color:#ffe18a;
+ font-size:19px;
+}
+
 .progress{
- height:12px;background:#34536b;
- border-radius:20px;overflow:hidden;
+ height:13px;
+ background:#34536b;
+ border-radius:20px;
+ overflow:hidden;
+ border:1px solid #52718a;
 }
+
 #progressBar{
- height:100%;width:0%;
- background:#f4c542;
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#ffdf58,#e99a00);
+ box-shadow:0 0 12px #ffd34d;
+ transition:width .3s ease;
 }
-.hidden{display:none}
+
 #message{
- min-height:25px;
+ min-height:30px;
  line-height:1.5;
+ color:#ffe18a;
+ font-weight:bold;
+}
+
+.action{
+ background:linear-gradient(145deg,#ffe477,#d99a0b);
+ color:#352300;
+ padding:12px 20px;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+}
+
+.hidden{display:none}
+
+@media(max-width:400px){
+ body{padding:12px}
+ .panel{padding:14px}
 }
 </style>
 </head>
@@ -95,9 +264,21 @@ button{cursor:pointer}
 
  <h3>GOLD TAP AREA</h3>
 
-<div class="play-area" id="tapButton">
-  <span class="coin-tap-icon">🪙</span>
-</div>
+ <div class="play-area"
+      id="tapButton"
+      role="button"
+      tabindex="0"
+      aria-label="Tap to earn one OHN coin">
+
+  <div class="coin-3d">
+   <div class="coin-face">
+    OHN
+    <small>COIN</small>
+   </div>
+  </div>
+
+  <div id="fxLayer"></div>
+ </div>
 
  <h3 id="tapCount">0 / 200 TAPS</h3>
 
@@ -106,8 +287,7 @@ button{cursor:pointer}
  </div>
 
  <p>1 Tap = 1 OHN Coin</p>
-
-<p id="message">Tap to earn OHN Coin</p>
+ <p id="message">Tap to earn OHN Coin</p>
 
 </div>
 
@@ -138,9 +318,7 @@ const supabaseClient = window.supabase.createClient(
 ===================================== */
 
 const telegramApp = window.Telegram?.WebApp;
-
 const telegramInitData = telegramApp?.initData || "";
-
 const isTelegramApp = telegramInitData.length > 0;
 
 if(isTelegramApp){
@@ -171,7 +349,7 @@ function showPhase(phase){
 }
 
 /* =====================================
-   DISPLAY WALLET
+   WALLET DISPLAY
 ===================================== */
 
 function updateWallet(data){
@@ -192,7 +370,7 @@ function updateWallet(data){
 }
 
 /* =====================================
-   UPDATE TAP PROGRESS
+   TAP PROGRESS
 ===================================== */
 
 function updateProgress(data){
@@ -217,6 +395,97 @@ function updateProgress(data){
   Math.min(taps/200*100,100) + "%";
 
  }
+
+}
+
+/* =====================================
+   TAP SOUND
+===================================== */
+
+function playTapSound(){
+
+ try{
+
+  const AudioContextClass =
+   window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioContextClass)return;
+
+  const audio = new AudioContextClass();
+
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(620,audio.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(
+   920,audio.currentTime + 0.09
+  );
+
+  gain.gain.setValueAtTime(0.12,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   0.001,audio.currentTime + 0.16
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 0.17);
+
+  oscillator.onended = () => audio.close();
+
+ }catch(error){
+  console.warn("Tap sound unavailable:",error);
+ }
+
+}
+
+/* =====================================
+   GOLD COIN ANIMATION
+===================================== */
+
+function playTapEffects(){
+
+ const button = document.getElementById("tapButton");
+ const layer = document.getElementById("fxLayer");
+
+ button.classList.remove("coin-pop");
+ void button.offsetWidth;
+ button.classList.add("coin-pop");
+
+ const plus = document.createElement("div");
+ plus.className = "float-plus";
+ plus.textContent = "+1 OHN";
+ plus.style.left = (35 + Math.random()*30) + "%";
+
+ layer.appendChild(plus);
+
+ setTimeout(()=>plus.remove(),950);
+
+ for(let i=0;i<9;i++){
+
+  const particle = document.createElement("span");
+  particle.className = "particle";
+
+  const angle = (Math.PI*2*i)/9;
+  const distance = 55 + Math.random()*35;
+
+  particle.style.setProperty(
+   "--x",Math.cos(angle)*distance + "px"
+  );
+
+  particle.style.setProperty(
+   "--y",Math.sin(angle)*distance + "px"
+  );
+
+  layer.appendChild(particle);
+
+  setTimeout(()=>particle.remove(),700);
+
+ }
+
+ playTapSound();
 
 }
 
@@ -268,8 +537,6 @@ async function initialize(){
 
  try{
 
-  /* TELEGRAM MINI APP LOGIN */
-
   if(isTelegramApp){
 
    status.textContent =
@@ -297,8 +564,6 @@ async function initialize(){
    return;
 
   }
-
-  /* NORMAL WEBSITE LOGIN */
 
   const {data,error} =
   await supabaseClient.auth.getUser();
@@ -391,6 +656,7 @@ document.getElementById("tapButton")
 
  tapInProgress = true;
  button.style.pointerEvents = "none";
+ button.setAttribute("aria-busy","true");
 
  message.textContent =
  "Processing your OHN Coin...";
@@ -399,17 +665,11 @@ document.getElementById("tapButton")
 
   let data;
 
-  /* TELEGRAM MINI APP TAP */
-
   if(isTelegramApp){
 
    data = await telegramRequest("tap");
 
-  }
-
-  /* WEBSITE TAP */
-
-  else{
+  }else{
 
    const {data:result,error} =
    await supabaseClient.functions.invoke(
@@ -428,6 +688,7 @@ document.getElementById("tapButton")
 
    updateWallet(data);
    updateProgress(data);
+   playTapEffects();
 
    message.textContent =
    "+1 OHN COIN SUCCESSFULLY EARNED!";
@@ -472,7 +733,22 @@ document.getElementById("tapButton")
 
   tapInProgress = false;
   button.style.pointerEvents = "auto";
+  button.removeAttribute("aria-busy");
 
+ }
+
+});
+
+/* =====================================
+   KEYBOARD ACCESSIBILITY
+===================================== */
+
+document.getElementById("tapButton")
+.addEventListener("keydown",event=>{
+
+ if(event.key==="Enter" || event.key===" "){
+  event.preventDefault();
+  event.currentTarget.click();
  }
 
 });
