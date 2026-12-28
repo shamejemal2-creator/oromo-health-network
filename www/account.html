@@ -1,0 +1,1114 @@
+
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Oromo Health | My Account</title>
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f0f6ff;color:#17345c}
+header{background:linear-gradient(120deg,#0755a5,#168bd2);color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0}
+.language{display:block;width:100%;max-width:480px;margin:18px auto 0;padding:12px;border:1px solid #ccd8e8;border-radius:8px;background:white;color:#0755a5;font-size:15px}
+main{max-width:480px;margin:25px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:14px;box-shadow:0 5px 20px #0001}
+h2{text-align:center;color:#0755a5}
+h3{color:#0755a5}
+input{width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font-size:15px}
+textarea,select{font-size:15px}
+#professionalArea{border-top:1px solid #e0e8f2;margin-top:20px;padding-top:8px}
+.submission-item{border:1px solid #dce7f3;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere}
+.submission-item strong{color:#0755a5}
+.comment-item{border:1px solid #dce7f3;border-radius:8px;padding:12px;margin:10px 0;overflow-wrap:anywhere;background:#fbfdff}
+.comment-meta{font-size:13px;color:#61738c;margin-top:8px}
+
+button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:7px;background:#0755a5;color:white;font-size:15px;cursor:pointer}
+button:hover{background:#063d78}
+.secondary{background:#e8f1fc;color:#0755a5}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tabs button{font-size:13px;padding:10px 5px}
+.hidden{display:none}
+#message{padding:12px;margin-top:12px;border-radius:7px;display:none;background:#e8f1fc;overflow-wrap:anywhere}
+.small{text-align:center;font-size:13px;color:#61738c}
+a{color:#0755a5}
+hr{border:0;border-top:1px solid #e0e8f2;margin:22px 0}
+footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
+.profile-photo{
+  width:120px;height:120px;margin:15px auto;
+  border-radius:50%;overflow:hidden;
+  border:3px solid #1976d2;background:#eaf3ff;
+}
+.profile-photo img{
+  width:100%;height:100%;object-fit:cover;display:block;
+}
+
+/* OHN Coin wallet and referral cards */
+.ohn-coin-card{margin:22px 0;padding:18px;border:1px solid #d9eafa;border-radius:16px;background:linear-gradient(145deg,#f3f9ff,#fff);box-shadow:0 10px 28px #145b9c10}
+.ohn-coin-card h3{margin:5px 0 8px;color:#0755a5}
+.ohn-coin-card p{color:#617991;font-size:13px;line-height:1.55}
+.ohn-wallet-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
+.ohn-wallet-stat{padding:13px 8px;background:#fff;border:1px solid #e1edf7;border-radius:11px;text-align:center;min-width:0}
+.ohn-wallet-stat strong{display:block;color:#0755a5;font-size:20px;overflow-wrap:anywhere}
+.ohn-wallet-stat span{display:block;color:#71869a;font-size:11px;margin-top:4px}
+.ohn-code-panel{margin-top:12px;padding:14px;border:1px dashed #8dbde2;background:#fff;border-radius:11px}
+.ohn-code-panel code{display:block;padding:12px;margin:9px 0;background:#f1f7fd;border-radius:8px;color:#0755a5;font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.ohn-transaction{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #e8eff6;font-size:12px}
+.ohn-transaction:last-child{border-bottom:0}
+.ohn-transaction small{display:block;color:#8194a5;margin-top:3px}
+.ohn-positive{color:#168653;font-weight:700}.ohn-negative{color:#b85b24;font-weight:700}
+.ohn-wallet-status{font-size:12px;min-height:18px;color:#617991;overflow-wrap:anywhere}
+@media(max-width:520px){.ohn-coin-card{padding:14px}.ohn-wallet-grid{gap:6px}.ohn-wallet-stat{padding:10px 4px}.ohn-wallet-stat strong{font-size:17px}.ohn-wallet-stat span{font-size:10px}}
+
+</style>
+<link rel="stylesheet" href="styles.css">
+<script>
+try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getItem("ohn_theme") === "dark" ? "dark" : "light"); } catch (error) { document.documentElement.setAttribute("data-ohn-theme", "light"); }
+</script>
+<link id="ohn-theme-stylesheet" rel="stylesheet" href="theme.css">
+</head>
+<body class="page-account">
+
+<header>
+<h1>OROMO HEALTH</h1>
+<p id="tagline">Fayyaa fi Jireenya Gaarii</p>
+</header>
+
+<main>
+<select class="language" id="languageSelect" onchange="changeLanguage(this.value)">
+<option value="om">Afaan Oromoo</option>
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
+
+<div class="card">
+
+<div class="tabs">
+<button onclick="showTab('signup')" data-t="signup">Galmaa'i</button>
+<button onclick="showTab('login')" data-t="login">Seeni</button>
+<button onclick="showTab('reset')" data-t="reset">Password Haaromsi</button>
+</div>
+
+<section id="signup">
+<h2 data-t="createAccount">Account Uumi</h2>
+<input id="name" data-p="fullName" placeholder="Maqaa guutuu" autocomplete="name">
+<input id="signupEmail" type="email" data-p="email" placeholder="Email" autocomplete="email">
+<input id="signupPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<input id="confirmPassword" type="password" data-p="confirmPassword" placeholder="Password irra deebi'i" autocomplete="new-password">
+<button onclick="signUp()" data-t="register">Galmaa'i</button>
+</section>
+
+<section id="login" class="hidden">
+<h2 data-t="loginTitle">Seeni</h2>
+<input id="loginEmail" type="email" data-p="email" placeholder="Email" autocomplete="email">
+<input id="loginPassword" type="password" data-p="password" placeholder="Password" autocomplete="current-password">
+<button onclick="login()" data-t="login">Seeni</button>
+<p class="small"><a href="#" onclick="showTab('reset');return false" data-t="forgot">Password dagatteettaa?</a></p>
+</section>
+
+<section id="reset" class="hidden">
+<h2 data-t="resetTitle">Password Haaromsi</h2>
+<input id="resetEmail" type="email" data-p="email" placeholder="Email kee galchi" autocomplete="email">
+<button onclick="resetPassword()" data-t="sendReset">Ergaa haaromsaa ergi</button>
+</section>
+
+<section id="account" class="hidden">
+<h2 data-t="myAccount">Account Koo</h2>
+<p id="userEmail" class="small"></p>
+
+<div class="profile-photo">
+<img id="avatarPreview" src="" alt="Profile Photo">
+</div>
+
+<label for="avatarFile" data-t="profilePhoto">Suuraa Profile</label>
+<input id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp">
+
+<button onclick="uploadAvatar()" data-t="uploadPhoto">Suuraa Olkaa'i</button>
+<p id="avatarMessage" class="small"></p>
+
+<input id="profileName" data-p="yourName" placeholder="Maqaa kee">
+<button onclick="updateProfile()" data-t="updateName">Maqaa Jijjiiri</button>
+
+
+<section id="ohnCoinArea" class="ohn-coin-card" aria-labelledby="ohnCoinTitle">
+  <h3 id="ohnCoinTitle" data-t="coinTitle">🪙 OHN Coin Wallet</h3>
+  <p data-t="coinIntro">Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.</p>
+  <div class="ohn-wallet-grid">
+    <div class="ohn-wallet-stat"><strong id="ohnCoinBalance">0</strong><span data-t="coinBalance">Balance (OHN)</span></div>
+    <div class="ohn-wallet-stat"><strong id="ohnCoinEarned">0</strong><span data-t="coinEarned">Waliigala argame</span></div>
+    <div class="ohn-wallet-stat"><strong id="ohnCoinSpent">0</strong><span data-t="coinSpent">Waliigala bahe</span></div>
+  </div>
+  <p id="ohnWalletStatus" class="ohn-wallet-status" role="status" aria-live="polite"></p>
+  <!-- OHN DAILY REWARD CARD -->
+<div class="ohn-daily-reward" id="ohnDailyRewardCard">
+
+  <h3>🎁 OHN Daily Reward</h3>
+  <p>Guyyaa guyyaan seeniitii OHN Coin argadhu!</p>
+
+  <div class="ohn-reward-days">
+    <div class="ohn-reward-day"><strong>Day 1</strong><span>500</span></div>
+    <div class="ohn-reward-day"><strong>Day 2</strong><span>1,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 3</strong><span>2,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 4</strong><span>4,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 5</strong><span>8,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 6</strong><span>16,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 7</strong><span>32,000</span></div>
+  </div>
+
+  <p id="ohnDailyRewardStatus" role="status" aria-live="polite">
+    Badhaasa guyyaa kee fudhadhu.
+  </p>
+
+  <button
+    type="button"
+    id="ohnDailyRewardButton"
+    onclick="claimOhnDailyReward()">
+    🎁 Claim Daily Reward
+  </button>
+
+</div>
+  <button type="button" class="secondary" onclick="loadOhnWallet()" data-t="refreshWallet">Wallet Haaromsi</button>
+
+  <hr>
+  <h3 data-t="telegramConnectTitle">🔗 Telegram Account Walqabsiisi</h3>
+  <p data-t="telegramConnectDesc">Koodii yeroo tokko qofa fayyadamu uumi; daqiiqaa 10 keessatti Telegram bot irratti ergi.</p>
+  <p id="ohnTelegramLinkStatus" class="ohn-wallet-status" role="status"></p>
+  <button type="button" onclick="generateTelegramLinkCode()" data-t="generateCode">Koodii Mirkaneessaa Uumi</button>
+  <div id="ohnTelegramCodePanel" class="ohn-code-panel hidden">
+    <p data-t="codeHelp">Telegram irratti ajaja kana ergi:</p>
+    <code id="ohnTelegramLinkCommand"></code>
+    <p id="ohnTelegramCodeExpiry" class="small"></p>
+    <button type="button" class="secondary" onclick="copyTelegramLinkCommand()" data-t="copyCommand">Ajaja Copy Godhi</button>
+  </div>
+  <p><a href="https://t.me/OroHN_bot" target="_blank" rel="noopener">@OroHN_bot</a> — <span data-t="dailyRewardHelp">Guyyaa guyyaan /daily fayyadami.</span></p>
+
+  <hr>
+  <h3 data-t="transactionsTitle">Seenaa OHN Coin</h3>
+  <div id="ohnCoinTransactions"><p class="small" data-t="noTransactions">Amma transaction hin jiru.</p></div>
+</section>
+
+<section id="ohnReferralArea" class="ohn-coin-card">
+  <h3>🎁 OHN Referral Rewards</h3>
+  <p>Hiriyoota kee affeeri. Ati fi miseensi haaraan tokkoon tokkoon keessan 5 OHN argattu, erga email isaa mirkaneeffatee booda.</p>
+  <div class="ohn-code-panel">
+    <strong>Referral Link kee</strong>
+    <code id="ohnReferralLink">Link fe'aa jira...</code>
+    <button type="button" onclick="copyOhnReferralLink()">Copy Referral Link</button>
+  </div>
+  <div class="ohn-wallet-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+    <div class="ohn-wallet-stat"><strong id="ohnReferralCount">0</strong><span>Nama affeerame</span></div>
+    <div class="ohn-wallet-stat"><strong id="ohnReferralEarned">0</strong><span>OHN Referral argame</span></div>
+  </div>
+  <p id="ohnReferralStatus" class="ohn-wallet-status" role="status" aria-live="polite"></p>
+  <button type="button" class="secondary" onclick="loadOhnReferral()">Referral Haaromsi</button>
+</section>
+
+
+<hr>
+
+<section id="professionalArea">
+<h3>Hirmaannaa Ogeessota Fayyaa</h3>
+<p class="small">Ogeessi fayyaa galmee isaa guutee barreeffama fayyaa uummataaf qooduuf dhiyeessuu danda’a.</p>
+<h3>Galmee Ogeessaa</h3>
+<input id="professionalName" placeholder="Maqaa guutuu *">
+<input id="professionalProfession" placeholder="Ogummaa fayyaa *">
+<input id="professionalWorkplace" placeholder="Bakki hojii (dirqama miti)">
+<input id="professionalLicense" placeholder="Lakkoofsa hayyamaa (dirqama miti)">
+<input id="professionalProof" type="url" placeholder="Linkii ragaa hayyamaa (dirqama miti)">
+<input id="professionalAvatarUrl" type="url" placeholder="Linkii suuraa profile (dirqama miti)">
+<textarea id="professionalBio" rows="4" maxlength="500" placeholder="Ibsa gabaabaa waa'ee ogummaa kee (dirqama miti)" style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font:15px Arial;resize:vertical"></textarea>
+<input id="professionalPhone" type="tel" maxlength="25" placeholder="Lakkoofsa bilbilaa uummataaf mul'atu (dirqama miti)">
+<button onclick="saveProfessionalProfile()">Galmee Ogeessaa Ergi / Haaromsi</button>
+<p id="professionalProfileStatus" class="small"></p>
+
+<hr>
+<h3>Barreeffama Fayyaa Dhiyeessi</h3>
+<input id="submissionTitle" placeholder="Mata duree barreeffamaa *">
+<input id="submissionCategory" placeholder="Gosa barreeffamaa (fkn. Fayyaa Haadholii)">
+<select id="submissionLanguage" class="language">
+ <option value="om">Afaan Oromoo</option>
+ <option value="en">English</option>
+ <option value="am">አማርኛ</option>
+</select>
+<textarea id="submissionContent" rows="9" placeholder="Barreeffama kee asitti barreessi..." style="width:100%;padding:13px;margin:8px 0;border:1px solid #ccd8e8;border-radius:7px;font:15px Arial;resize:vertical"></textarea>
+<button onclick="submitHealthArticle()">Barreeffama Ergi</button>
+<p class="small">Barreeffamni kee Admin erga raggaasisee booda qofa uummataaf ni mul’ata.</p>
+<p id="articleSubmissionStatus" class="small"></p>
+
+<hr>
+<h3>Galmee fi Barreeffamoota Koo</h3>
+<div id="myProfessionalStatus" class="small"></div>
+<div id="myArticleSubmissions"></div>
+<button class="secondary" onclick="loadProfessionalArea()">Haala Galmee Haaromsi</button>
+
+<hr>
+<h3>Yaada Koo</h3>
+<p class="small">Yaadawwan ati barreeffatte fi haala isaanii asitti argita.</p>
+<div id="myCommentsList"><p class="small">Yaada kee fe'aa jira...</p></div>
+<button class="secondary" onclick="loadMyComments()">Yaada Koo Haaromsi</button>
+
+</section>
+
+<hr>
+
+<h3 data-t="changePassword">Password Jijjiiri</h3>
+<input id="currentPassword" type="password" data-p="currentPassword" placeholder="Password amma jiru" autocomplete="current-password">
+<input id="newPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<input id="confirmNewPassword" type="password" data-p="confirmNewPassword" placeholder="Password haaraa irra deebi'i" autocomplete="new-password">
+<button onclick="changePassword()" data-t="changePassword">Password Jijjiiri</button>
+<button class="secondary" onclick="logout()" data-t="logout">Ba'i</button>
+</section>
+
+<section id="recovery" class="hidden">
+<h2 data-t="newPasswordTitle">Password Haaraa Uumi</h2>
+<input id="recoveryPassword" type="password" data-p="newPassword" placeholder="Password haaraa" autocomplete="new-password">
+<button onclick="saveRecoveryPassword()" data-t="savePassword">Password Haaromsi</button>
+</section>
+
+<div id="message" role="status"></div>
+</div>
+</main>
+
+<footer>
+OROMO HEALTH<br>
+<span>Afaan Oromoo • English • አማርኛ</span><br>
+© <span id="year"></span> Oromo Health
+</footer>
+
+<script>
+const SUPABASE_URL = "https://iybwlbehonqjohkhrbee.supabase.co";
+const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL, SUPABASE_KEY
+);
+
+const translations = {
+om:{
+tagline:"Fayyaa fi Jireenya Gaarii",
+signup:"Galmaa'i",login:"Seeni",reset:"Password Haaromsi",
+createAccount:"Account Uumi",loginTitle:"Seeni",
+fullName:"Maqaa guutuu",email:"Email kee",
+newPassword:"Password haaraa",confirmPassword:"Password irra deebi'i",
+password:"Password",register:"Galmaa'i",
+forgot:"Password dagatteetta?",resetTitle:"Password Haaromsi",
+sendReset:"Ergaa haaromsaa ergi",myAccount:"Account Koo",
+yourName:"Maqaa kee",updateName:"Maqaa Jijjiiri",
+changePassword:"Password Jijjiiri",currentPassword:"Password amma jiru",confirmNewPassword:"Password haaraa irra deebi'i",logout:"Ba'i",
+profilePhoto:"Suuraa Profile",uploadPhoto:"Suuraa Olkaa'i",
+newPasswordTitle:"Password Haaraa Uumi",
+savePassword:"Password Haaromsi",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"Coin kee, badhaasa guyyaa fi seenaa daldala kee asitti ilaali.",
+coinBalance:"Balance (OHN)",coinEarned:"Waliigala argame",coinSpent:"Waliigala bahe",
+refreshWallet:"Wallet Haaromsi",telegramConnectTitle:"🔗 Telegram Account Walqabsiisi",
+telegramConnectDesc:"Koodii yeroo tokko qofa fayyadamu uumi; daqiiqaa 10 keessatti Telegram bot irratti ergi.",
+generateCode:"Koodii Mirkaneessaa Uumi",codeHelp:"Telegram irratti ajaja kana ergi:",
+copyCommand:"Ajaja Copy Godhi",dailyRewardHelp:"Guyyaa guyyaan /daily fayyadami.",
+transactionsTitle:"Seenaa OHN Coin",noTransactions:"Amma transaction hin jiru.",
+loadingWallet:"Wallet fe'aa jira...",walletLoadError:"Wallet fe'uu hin dandeenye: ",
+walletLoaded:"Wallet haaromfameera.",linkedStatus:"Telegram account walqabateera.",
+notLinkedStatus:"Telegram account hin walqabsiifamne.",codeFailed:"Koodii uumuu hin dandeenye: ",
+codeExpires:"Yeroon xumuraa: ",codeGenerated:"Koodiin uumameera.",copiedCommand:"Ajajni copy ta'eera.",
+copyManual:"Ajaja kana harkaan copy godhi.",
+required:"Maaloo odeeffannoo hunda guuti.",
+short:"Password yoo xiqqaate qubee 6 qabaachuu qaba.",
+mismatch:"Password lamaan wal hin fakkaatan.",
+signupSuccess:"Galmeen kee jalqabameera. Email kee bani; ergaa mirkaneessaa ilaali.",
+loginSuccess:"Seenuun milkaa'eera.",
+resetSuccess:"Yoo email kun account qabaate, ergaan haaromsaa ni ergama. Email kee ilaali.",
+nameSuccess:"Maqaan kee haaromfameera.",
+passwordSuccess:"Password kee jijjiirameera.",
+logoutSuccess:"Ba'uun milkaa'eera.",
+emailRequired:"Email kee galchi.",
+passwordSaved:"Password haaraan milkaa'inaan haaromfameera.",
+},
+
+en:{
+tagline:"Health and Wellness",
+signup:"Sign Up",login:"Login",reset:"Reset Password",
+createAccount:"Create Account",loginTitle:"Login",
+fullName:"Full Name",email:"Your Email",
+newPassword:"New Password",confirmPassword:"Confirm Password",
+password:"Password",register:"Create Account",
+forgot:"Forgot your password?",resetTitle:"Reset Password",
+sendReset:"Send Reset Email",myAccount:"My Account",
+yourName:"Your Name",updateName:"Update Name",
+changePassword:"Change Password",currentPassword:"Current password",confirmNewPassword:"Confirm new password",logout:"Logout",
+profilePhoto:"Profile Photo",uploadPhoto:"Upload Photo",
+newPasswordTitle:"Create New Password",
+savePassword:"Save New Password",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"View your coins, daily rewards and transaction history here.",
+coinBalance:"Balance (OHN)",coinEarned:"Total earned",coinSpent:"Total spent",
+refreshWallet:"Refresh Wallet",telegramConnectTitle:"🔗 Connect Telegram Account",
+telegramConnectDesc:"Generate a one-time code and send it to the Telegram bot within 10 minutes.",
+generateCode:"Generate Verification Code",codeHelp:"Send this command on Telegram:",
+copyCommand:"Copy Command",dailyRewardHelp:"Use /daily every day.",
+transactionsTitle:"OHN Coin History",noTransactions:"No transactions yet.",
+loadingWallet:"Loading wallet...",walletLoadError:"Could not load wallet: ",
+walletLoaded:"Wallet refreshed.",linkedStatus:"Telegram account is linked.",
+notLinkedStatus:"Telegram account is not linked.",codeFailed:"Could not create code: ",
+codeExpires:"Expires: ",codeGenerated:"Verification code generated.",copiedCommand:"Command copied.",
+copyManual:"Please copy the command manually.",
+required:"Please fill in all required fields.",
+short:"Password must be at least 6 characters.",
+mismatch:"The passwords do not match.",
+signupSuccess:"Registration started. Check your email for the confirmation link.",
+loginSuccess:"Login successful.",
+resetSuccess:"If this email has an account, a password reset email will be sent. Check your inbox.",
+nameSuccess:"Your name has been updated.",
+passwordSuccess:"Your password has been changed.",
+logoutSuccess:"You have logged out successfully.",
+emailRequired:"Please enter your email.",
+passwordSaved:"Your new password has been saved successfully."
+},
+
+am:{
+tagline:"ጤና እና ጥሩ ኑሮ",
+signup:"ይመዝገቡ",login:"ይግቡ",reset:"የይለፍ ቃል ይቀይሩ",
+createAccount:"መለያ ይፍጠሩ",loginTitle:"ይግቡ",
+fullName:"ሙሉ ስም",email:"ኢሜይል",
+newPassword:"አዲስ የይለፍ ቃል",
+confirmPassword:"የይለፍ ቃሉን ድጋሚ ያስገቡ",
+password:"የይለፍ ቃል",register:"ይመዝገቡ",
+forgot:"የይለፍ ቃል ረሱ?",
+resetTitle:"የይለፍ ቃል ይቀይሩ",
+sendReset:"የማስተካከያ ኢሜይል ይላኩ",
+myAccount:"የእኔ መለያ",yourName:"ስምዎ",
+updateName:"ስም ያዘምኑ",
+changePassword:"የይለፍ ቃል ይቀይሩ",
+currentPassword:"አሁን ያለው የይለፍ ቃል",
+confirmNewPassword:"አዲሱን የይለፍ ቃል ድጋሚ ያስገቡ",
+logout:"ውጣ",
+profilePhoto:"የመገለጫ ፎቶ",uploadPhoto:"ፎቶ ይስቀሉ",
+newPasswordTitle:"አዲስ የይለፍ ቃል ይፍጠሩ",
+savePassword:"የይለፍ ቃል ያዘምኑ",
+coinTitle:"🪙 OHN Coin Wallet",coinIntro:"የእርስዎን ኮይን፣ የዕለት ሽልማት እና ታሪክ ይመልከቱ።",
+coinBalance:"ቀሪ ሂሳብ (OHN)",coinEarned:"ጠቅላላ የተገኘ",coinSpent:"ጠቅላላ ወጪ",
+refreshWallet:"Wallet አድስ",telegramConnectTitle:"🔗 Telegram አካውንት ያገናኙ",
+telegramConnectDesc:"አንድ ጊዜ የሚሰራ ኮድ ያውጡና በ10 ደቂቃ ውስጥ ወደ Telegram bot ይላኩ።",
+generateCode:"የማረጋገጫ ኮድ ያውጡ",codeHelp:"ይህን ትእዛዝ በTelegram ይላኩ።",
+copyCommand:"ትእዛዙን ቅዳ",dailyRewardHelp:"በየቀኑ /daily ይጠቀሙ።",
+transactionsTitle:"የOHN Coin ታሪክ",noTransactions:"እስካሁን ግብይት የለም።",
+loadingWallet:"Wallet በመጫን ላይ...",walletLoadError:"Wallet መጫን አልተቻለም: ",
+walletLoaded:"Wallet ታድሷል።",linkedStatus:"Telegram አካውንት ተገናኝቷል።",
+notLinkedStatus:"Telegram አካውንት አልተገናኘም።",codeFailed:"ኮድ ማውጣት አልተቻለም: ",
+codeExpires:"የሚያበቃበት ጊዜ: ",codeGenerated:"የማረጋገጫ ኮድ ተፈጥሯል።",
+copiedCommand:"ትእዛዙ ተቀድቷል።",copyManual:"እባክዎ ትእዛዙን በእጅ ይቅዱ።",
+required:"እባክዎ ሁሉንም መረጃ ያስገቡ።",
+short:"የይለፍ ቃሉ ቢያንስ 6 ቁምፊዎች ሊኖሩት ይገባል።",
+mismatch:"የይለፍ ቃሎቹ አይዛመዱም።",
+signupSuccess:"ምዝገባዎ ተጀምሯል። ኢሜይልዎን ያረጋግጡ።",
+loginSuccess:"በተሳካ ሁኔታ ገብተዋል።",
+resetSuccess:"ይህ ኢሜይል መለያ ካለው የማስተካከያ መልዕክት ይላካል።",
+nameSuccess:"ስምዎ ተዘምኗል።",
+passwordSuccess:"የይለፍ ቃልዎ ተቀይሯል።",
+logoutSuccess:"በተሳካ ሁኔታ ወጥተዋል።",
+emailRequired:"እባክዎ ኢሜይልዎን ያስገቡ።",
+passwordSaved:"አዲሱ የይለፍ ቃል ተቀምጧል።"
+}
+};
+
+let currentLanguage = "om";
+
+function t(key){
+  return translations[currentLanguage][key] || translations.om[key] || key;
+}
+
+function changeLanguage(lang){
+  currentLanguage = translations[lang] ? lang : "om";
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    el.textContent = t(el.dataset.t);
+  });
+
+  document.querySelectorAll("[data-p]").forEach(el=>{
+    el.placeholder = t(el.dataset.p);
+  });
+
+  document.getElementById("tagline").textContent = t("tagline");
+  localStorage.setItem("oh_language",currentLanguage);
+}
+
+function showMessage(message){
+  const box=document.getElementById("message");
+  box.textContent=message;
+  box.style.display="block";
+}
+
+function showTab(tab){
+  ["signup","login","reset","account","recovery"].forEach(id=>{
+    document.getElementById(id).classList.add("hidden");
+  });
+  document.getElementById(tab).classList.remove("hidden");
+  document.getElementById("message").style.display="none";
+}
+
+async function signUp(){
+  const referralFromUrl=new URLSearchParams(window.location.search).get("ref");
+  if(referralFromUrl) localStorage.setItem("ohn_pending_referral",referralFromUrl.trim().toUpperCase());
+  const name=document.getElementById("name").value.trim();
+  const email=document.getElementById("signupEmail").value.trim();
+  const password=document.getElementById("signupPassword").value;
+  const confirm=document.getElementById("confirmPassword").value;
+
+  if(!name||!email||!password) return showMessage(t("required"));
+  if(password.length<6) return showMessage(t("short"));
+  if(password!==confirm) return showMessage(t("mismatch"));
+
+  const {error}=await supabaseClient.auth.signUp({
+    email,password,
+    options:{
+      data:{full_name:name},
+      emailRedirectTo:(window.location.href.split("?")[0].split("#")[0] + (localStorage.getItem("ohn_pending_referral") ? "?ref="+encodeURIComponent(localStorage.getItem("ohn_pending_referral")) : ""))
+    }
+  });
+
+  if(error) return showMessage(error.message);
+  showMessage(t("signupSuccess"));
+}
+
+async function login(){
+  const email=document.getElementById("loginEmail").value.trim();
+  const password=document.getElementById("loginPassword").value;
+
+  const {error}=await supabaseClient.auth.signInWithPassword({
+    email,password
+  });
+
+  if(error) return showMessage(error.message);
+  await loadAccount();
+  showMessage(t("loginSuccess"));
+}
+
+async function resetPassword(){
+  const email=document.getElementById("resetEmail").value.trim();
+  if(!email) return showMessage(t("emailRequired"));
+
+  const redirectTo=window.location.href.split("?")[0].split("#")[0];
+
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(
+    email,{redirectTo}
+  );
+
+  if(error) return showMessage(error.message);
+  showMessage(t("resetSuccess"));
+}
+
+async function loadAccount(){
+  const {data,error}=await supabaseClient.auth.getUser();
+
+  if(error||!data.user){
+    showTab("login");
+    return;
+  }
+
+  const user=data.user;
+
+  document.getElementById("userEmail").textContent=user.email;
+  document.getElementById("profileName").value=
+    user.user_metadata?.full_name||"";
+  await loadProfessionalArea();
+  await loadMyComments();
+  await loadOhnWallet();
+  await processPendingOhnReferral();
+  await loadOhnReferral();
+
+  const avatarPath=user.user_metadata?.avatar_path;
+  const avatarPreview=document.getElementById("avatarPreview");
+
+  if(avatarPath){
+    const {data:photoData,error:photoError}=
+      await supabaseClient.storage
+        .from("avatars")
+        .createSignedUrl(avatarPath,3600);
+
+    if(!photoError && photoData?.signedUrl){
+      avatarPreview.src=photoData.signedUrl;
+    }else{
+      avatarPreview.removeAttribute("src");
+    }
+  }else{
+    avatarPreview.removeAttribute("src");
+  }
+
+  showTab("account");
+}
+
+
+async function loadOhnWallet(){
+  const status=document.getElementById("ohnWalletStatus");
+  const transactionBox=document.getElementById("ohnCoinTransactions");
+  if(!status||!transactionBox) return;
+
+  status.textContent=t("loadingWallet");
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){
+    status.textContent=t("walletLoadError")+(userError?.message||"Login required");
+    return;
+  }
+
+  const userId=userData.user.id;
+  const {data:wallet,error:walletError}=await supabaseClient
+    .from("ohn_coin_wallets")
+    .select("balance,total_earned,total_spent")
+    .eq("user_id",userId)
+    .maybeSingle();
+
+  if(walletError){
+    status.textContent=t("walletLoadError")+walletError.message;
+    return;
+  }
+
+  document.getElementById("ohnCoinBalance").textContent=Number(wallet?.balance||0).toLocaleString();
+  document.getElementById("ohnCoinEarned").textContent=Number(wallet?.total_earned||0).toLocaleString();
+  document.getElementById("ohnCoinSpent").textContent=Number(wallet?.total_spent||0).toLocaleString();
+  status.textContent=t("walletLoaded");
+
+  const {data:link,error:linkError}=await supabaseClient
+    .from("ohn_telegram_links")
+    .select("telegram_username,linked_at")
+    .eq("user_id",userId)
+    .maybeSingle();
+  const linkStatus=document.getElementById("ohnTelegramLinkStatus");
+  if(linkStatus){
+    linkStatus.textContent=linkError?"":(link?t("linkedStatus"):t("notLinkedStatus"));
+  }
+
+  const {data:transactions,error:transactionError}=await supabaseClient
+    .from("ohn_coin_transactions")
+    .select("amount,transaction_type,reason,created_at")
+    .eq("user_id",userId)
+    .order("created_at",{ascending:false})
+    .limit(8);
+
+  transactionBox.replaceChildren();
+  if(transactionError){
+    const p=document.createElement("p");
+    p.className="small";
+    p.textContent=transactionError.message;
+    transactionBox.appendChild(p);
+    return;
+  }
+  if(!transactions?.length){
+    const p=document.createElement("p");
+    p.className="small";
+    p.textContent=t("noTransactions");
+    transactionBox.appendChild(p);
+    return;
+  }
+
+  transactions.forEach(tx=>{
+    const row=document.createElement("div");
+    row.className="ohn-transaction";
+    const details=document.createElement("div");
+    const reason=document.createElement("strong");
+    reason.textContent=tx.reason||tx.transaction_type||"OHN Coin";
+    const date=document.createElement("small");
+    date.textContent=tx.created_at?new Date(tx.created_at).toLocaleString():"";
+    details.append(reason,date);
+
+    const amount=document.createElement("strong");
+    const rawAmount=Number(tx.amount||0);
+    const isSpend=String(tx.transaction_type||"").toLowerCase()==="spend"||rawAmount<0;
+    const displayAmount=isSpend?-Math.abs(rawAmount):Math.abs(rawAmount);
+    amount.className=isSpend?"ohn-negative":"ohn-positive";
+    amount.textContent=(isSpend?"":"+")+displayAmount.toLocaleString()+" OHN";
+    row.append(details,amount);
+    transactionBox.appendChild(row);
+  });
+}
+/* =====================================
+   OHN DAILY REWARD
+===================================== */
+
+async function claimOhnDailyReward(){
+  const button = document.getElementById("ohnDailyRewardButton");
+  const status = document.getElementById("ohnDailyRewardStatus");
+
+  if(!button || !status) return;
+
+  button.disabled = true;
+  status.textContent = "Badhaasa guyyaa mirkaneessaa jira...";
+
+  try {
+    const {data, error} = await supabaseClient.rpc(
+      "ohn_claim_daily_reward_v2"
+    );
+
+    if(error) throw error;
+
+    if(!data?.success){
+      if(data?.reason === "already_claimed"){
+        status.textContent = "Har'a badhaasa kee fudhatteetta.";
+      } else {
+        status.textContent = "Badhaasa fudhachuun hin milkoofne.";
+      }
+      return;
+    }
+
+    status.textContent =
+      "Milkaa'e! Guyyaa " + data.day +
+      " — +" + Number(data.coins_earned).toLocaleString() +
+      " OHN Coin argatteetta!";
+
+    await loadOhnWallet();
+
+  } catch(error) {
+    status.textContent = "Dogoggora: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+async function generateTelegramLinkCode(){
+  const status=document.getElementById("ohnTelegramLinkStatus");
+  const panel=document.getElementById("ohnTelegramCodePanel");
+  const command=document.getElementById("ohnTelegramLinkCommand");
+  const expiry=document.getElementById("ohnTelegramCodeExpiry");
+  status.textContent=t("loadingWallet");panel.classList.add("hidden");command.textContent="";expiry.textContent="";
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){status.textContent=t("codeFailed")+(userError?.message||"Login required");return;}
+  const {data,error}=await supabaseClient.rpc("ohn_create_telegram_link_code");
+  if(error||!data?.success||!data?.code){status.textContent=t("codeFailed")+(error?.message||data?.message||"Unknown error");return;}
+  command.textContent="/link "+data.code;
+  expiry.textContent=t("codeExpires")+new Date(data.expires_at).toLocaleTimeString();
+  panel.classList.remove("hidden");status.textContent=t("codeGenerated");
+}
+
+async function copyTelegramLinkCommand(){
+  const command=document.getElementById("ohnTelegramLinkCommand").textContent;
+  if(!command)return;
+  const status=document.getElementById("ohnTelegramLinkStatus");
+  try{
+    if(navigator.clipboard&&window.isSecureContext) await navigator.clipboard.writeText(command);
+    else{
+      const field=document.createElement("textarea");field.value=command;
+      field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);
+      field.select();const copied=document.execCommand("copy");field.remove();
+      if(!copied)throw new Error("Clipboard unavailable");
+    }
+    status.textContent=t("copiedCommand");
+  }catch(error){status.textContent=t("copyManual");}
+}
+
+async function loadOhnReferral(){
+  const status=document.getElementById("ohnReferralStatus");
+  if(!status)return;
+  status.textContent="Referral odeeffannoo fe'aa jira...";
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){status.textContent="Maaloo jalqaba seeni.";return;}
+  const {data:codeData,error:codeError}=await supabaseClient.rpc("ohn_get_my_referral_code");
+  if(codeError){status.textContent="Referral code argachuu hin dandeenye: "+codeError.message;return;}
+  const code=typeof codeData==="string"?codeData:(codeData?.referral_code||codeData?.code);
+  if(!code){status.textContent="Referral code deebii sirrii hin taane.";return;}
+  const link=window.location.origin+window.location.pathname+"?ref="+encodeURIComponent(code);
+  document.getElementById("ohnReferralLink").textContent=link;
+  const {data:rows,error}=await supabaseClient.from("ohn_referrals")
+    .select("status,referrer_reward").eq("referrer_user_id",userData.user.id);
+  if(error){status.textContent="Referral seenaa fe'uu hin dandeenye: "+error.message;return;}
+  const count=rows?.length||0;
+  const earned=(rows||[]).filter(x=>x.status==="rewarded").reduce((sum,x)=>sum+Number(x.referrer_reward||5),0);
+  document.getElementById("ohnReferralCount").textContent=count;
+  document.getElementById("ohnReferralEarned").textContent=earned+" OHN";
+  status.textContent="Referral link kee qophaa'eera.";
+}
+
+async function copyOhnReferralLink(){
+  const link=document.getElementById("ohnReferralLink")?.textContent||"";
+  const status=document.getElementById("ohnReferralStatus");
+  if(!link||link==="Link fe'aa jira...")return;
+  try{
+    if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(link);
+    else{
+      const field=document.createElement("textarea");field.value=link;document.body.appendChild(field);
+      field.select();const copied=document.execCommand("copy");field.remove();if(!copied)throw new Error();
+    }
+    status.textContent="Referral link copy ta'eera.";
+  }catch(error){status.textContent="Link kana harkaan copy godhi: "+link;}
+}
+
+async function processPendingOhnReferral(){
+  const code=localStorage.getItem("ohn_pending_referral");
+  if(!code)return;
+  const {data,error}=await supabaseClient.rpc("ohn_register_referral",{p_referral_code:code});
+  if(!error&&data?.success){localStorage.removeItem("ohn_pending_referral");}
+  else if(error){console.warn("OHN referral attribution:",error.message);}
+}
+
+async function uploadAvatar(){
+  const file=document.getElementById("avatarFile").files[0];
+  const message=document.getElementById("avatarMessage");
+
+  if(!file){
+    message.textContent="Suuraa filadhu.";
+    return;
+  }
+
+  if(!["image/jpeg","image/png","image/webp"].includes(file.type)){
+    message.textContent="JPEG, PNG ykn WEBP qofa filadhu.";
+    return;
+  }
+
+  if(file.size>5*1024*1024){
+    message.textContent="Suuraan 5MB gadi ta'uu qaba.";
+    return;
+  }
+
+  const {data,error}=await supabaseClient.auth.getUser();
+
+  if(error||!data.user){
+    message.textContent="Maaloo jalqaba seeni.";
+    return;
+  }
+
+  const user=data.user;
+  const extension=file.type==="image/png"?"png":
+    file.type==="image/webp"?"webp":"jpg";
+
+  const path=user.id+"/avatar."+extension;
+
+  message.textContent="Suuraa olkaa'aa jira...";
+
+  const {error:uploadError}=await supabaseClient.storage
+    .from("avatars")
+    .upload(path,file,{
+      upsert:true,
+      contentType:file.type
+    });
+
+  if(uploadError){
+    message.textContent="Dogoggorri: "+uploadError.message;
+    return;
+  }
+
+  const {error:updateError}=await supabaseClient.auth.updateUser({
+    data:{avatar_path:path}
+  });
+
+  if(updateError){
+    message.textContent="Dogoggorri: "+updateError.message;
+    return;
+  }
+
+  const {data:photoData,error:photoError}=await supabaseClient.storage
+    .from("avatars")
+    .createSignedUrl(path,3600);
+
+  if(!photoError && photoData?.signedUrl){
+    document.getElementById("avatarPreview").src=photoData.signedUrl;
+  }
+
+  // Publish a separate, consented copy for the public Health Professionals directory.
+  const publicPath=user.id+"/avatar."+extension;
+  const {error:publicUploadError}=await supabaseClient.storage
+    .from("professional-avatars")
+    .upload(publicPath,file,{
+      upsert:true,
+      contentType:file.type
+    });
+
+  if(publicUploadError){
+    message.textContent="Suuraan account keessatti kuufameera; garuu suuraa uummataaf mul'atu qopheessuun hin milkoofne. Bucket professional-avatars qopheessi: "+publicUploadError.message;
+    return;
+  }
+
+  const {data:publicUrlData}=supabaseClient.storage
+    .from("professional-avatars")
+    .getPublicUrl(publicPath);
+  const publicAvatarUrl=publicUrlData?.publicUrl;
+
+  if(publicAvatarUrl){
+    const {error:directoryError}=await supabaseClient
+      .from("professional_profiles")
+      .update({avatar_url:publicAvatarUrl})
+      .eq("user_id",user.id);
+
+    if(directoryError){
+      message.textContent="Suuraan uummataaf qophaa'eera; garuu galmee ogeessaa irratti walqabsiisuun hin milkoofne: "+directoryError.message;
+      return;
+    }
+  }
+
+  message.textContent="Suuraan account kee fi Health Professionals irratti olkaa'ameera. Fuula ogeessotaa haaromsi.";
+
+}
+
+async function updateProfile(){
+  const name=document.getElementById("profileName").value.trim();
+
+  if(!name) return showMessage(t("required"));
+
+  const {error}=await supabaseClient.auth.updateUser({
+    data:{full_name:name}
+  });
+
+  if(error) return showMessage(error.message);
+
+  showMessage(t("nameSuccess"));
+}
+
+async function loadProfessionalArea(){
+  const {data,error}=await supabaseClient.auth.getUser();
+  if(error||!data.user) return;
+  const user=data.user;
+  const profileBox=document.getElementById("myProfessionalStatus");
+  const {data:profile,error:profileError}=await supabaseClient
+    .from("professional_profiles")
+    .select("full_name,profession,workplace,license_number,credential_proof_url,avatar_url,bio,phone,status")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(profileError){
+    profileBox.textContent="Galmee ogeessaa fe'uu hin dandeenye: "+profileError.message;
+  }else if(profile){
+    document.getElementById("professionalName").value=profile.full_name||"";
+    document.getElementById("professionalProfession").value=profile.profession||"";
+    document.getElementById("professionalWorkplace").value=profile.workplace||"";
+    document.getElementById("professionalLicense").value=profile.license_number||"";
+    document.getElementById("professionalProof").value=profile.credential_proof_url||"";
+    document.getElementById("professionalAvatarUrl").value=profile.avatar_url||"";
+    document.getElementById("professionalBio").value=profile.bio||"";
+    document.getElementById("professionalPhone").value=profile.phone||"";
+    const statusText={pending:"Eeggataa — Admin akka ilaalu eegaa jira.",approved:"Raggaasifameera.",rejected:"Galmeen kee hin raggaasifamne. Odeeffannoo sirreessitee irra deebi'uu dandeessa."};
+    profileBox.textContent="Haala galmee: "+(statusText[profile.status]||profile.status);
+  }else{
+    profileBox.textContent="Galmeen ogeessaa amma hin dhiyaanne.";
+  }
+
+  const list=document.getElementById("myArticleSubmissions");
+  list.replaceChildren();
+  const {data:articles,error:articlesError}=await supabaseClient
+    .from("article_submissions")
+    .select("id,title,category,language,status,created_at")
+    .eq("user_id",user.id)
+    .order("created_at",{ascending:false});
+  if(articlesError){
+    const p=document.createElement("p");
+    p.textContent="Barreeffama kee fe'uu hin dandeenye: "+articlesError.message;
+    list.appendChild(p);
+    return;
+  }
+  if(!articles||articles.length===0){
+    list.textContent="Barreeffamni ati erge amma hin jiru.";
+    return;
+  }
+  articles.forEach(article=>{
+    const item=document.createElement("div");
+    item.className="submission-item";
+    const title=document.createElement("strong");
+    title.textContent=article.title||"(Mata duree hin qabu)";
+    const info=document.createElement("p");
+    info.className="small";
+    const state={pending:"Eeggataa",approved:"Raggaasifame",rejected:"Didame"};
+    info.textContent=(article.category||"")+
+      " | "+String(article.language||"").toUpperCase()+
+      " | Haala: "+(state[article.status]||article.status);
+    item.append(title,info);
+    list.appendChild(item);
+  });
+}
+
+ 
+async function loadMyComments(){
+  const list=document.getElementById("myCommentsList");
+  if(!list) return;
+  list.replaceChildren();
+  const {data:userData,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!userData.user){
+    list.textContent="Yaada kee argachuuf seeni.";
+    return;
+  }
+  const {data:comments,error}=await supabaseClient
+    .from("article_comments")
+    .select("id,article_id,comment_text,status,created_at,parent_comment_id")
+    .eq("user_id",userData.user.id)
+    .order("created_at",{ascending:false});
+  if(error){
+    list.textContent="Yaada kee fe'uu hin dandeenye: "+error.message;
+    return;
+  }
+  if(!comments||comments.length===0){
+    list.textContent="Yaada ati barreessite amma hin jiru.";
+    return;
+  }
+  const labels={pending:"Eeggataa — Admin akka ilaalu eegaa jira.",approved:"Raggaasifame — uummataaf mul'achuu danda'a.",rejected:"Hin raggaasifamne."};
+  comments.forEach(comment=>{
+    const item=document.createElement("div");
+    item.className="comment-item";
+    const body=document.createElement("p");
+    body.textContent=comment.comment_text||"";
+    const meta=document.createElement("p");
+    meta.className="comment-meta";
+    const date=comment.created_at?new Date(comment.created_at).toLocaleString():"";
+    meta.textContent=(comment.parent_comment_id?"Deebii":"Yaada jalqabaa")+" • "+(labels[comment.status]||comment.status)+" • "+date;
+    const link=document.createElement("a");
+    link.href="article.html?id="+encodeURIComponent(comment.article_id);
+    link.textContent="Barreeffama ilaali";
+    link.target="_blank";
+    link.rel="noopener";
+    item.append(body,meta,link);
+    list.appendChild(item);
+  });
+}
+
+async function saveProfessionalProfile(){
+  const {data,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!data.user) return showMessage("Maaloo jalqaba seeni.");
+  const full_name=document.getElementById("professionalName").value.trim();
+  const profession=document.getElementById("professionalProfession").value.trim();
+  if(!full_name||!profession){
+    document.getElementById("professionalProfileStatus").textContent="Maqaa guutuu fi ogummaa kee galchi.";
+    return;
+  }
+  const workplace=document.getElementById("professionalWorkplace").value.trim();
+  const license_number=document.getElementById("professionalLicense").value.trim();
+  const credential_proof_url=document.getElementById("professionalProof").value.trim();
+  const avatar_url=document.getElementById("professionalAvatarUrl").value.trim();
+  const bio=document.getElementById("professionalBio").value.trim();
+  const phone=document.getElementById("professionalPhone").value.trim();
+  if(credential_proof_url){
+    try{const u=new URL(credential_proof_url);if(!["http:","https:"].includes(u.protocol))throw new Error();}
+    catch(e){
+      document.getElementById("professionalProfileStatus").textContent="Linkiin ragaa sirrii miti.";
+      return;
+    }
+  }
+  if(avatar_url){
+    try{const u=new URL(avatar_url);if(!["http:","https:"].includes(u.protocol))throw new Error();}
+    catch(e){
+      document.getElementById("professionalProfileStatus").textContent="Linkiin suuraa sirrii miti.";
+      return;
+    }
+  }
+  if(phone && !/^\+?[0-9][0-9 ()-]{5,19}$/.test(phone)){
+    document.getElementById("professionalProfileStatus").textContent="Lakkoofsi bilbilaa sirrii miti.";
+    return;
+  }
+  if(bio.length>500){
+    document.getElementById("professionalProfileStatus").textContent="Ibsi gabaabaan qubee 500 caaluu hin qabu.";
+    return;
+  }
+  const status=document.getElementById("professionalProfileStatus");
+  status.textContent="Galmee kee kuusaa jira...";
+  const {data:existing,error:lookupError}=await supabaseClient
+    .from("professional_profiles").select("user_id")
+    .eq("user_id",data.user.id).maybeSingle();
+  if(lookupError){status.textContent="Dogoggora: "+lookupError.message;return;}
+  const values={user_id:data.user.id,full_name,profession,
+    workplace:workplace||null,license_number:license_number||null,
+    credential_proof_url:credential_proof_url||null,
+    avatar_url:avatar_url||null,bio:bio||null,phone:phone||null};
+  const result=existing
+    ? await supabaseClient.from("professional_profiles").update(values).eq("user_id",data.user.id)
+    : await supabaseClient.from("professional_profiles").insert(values);
+  if(result.error){status.textContent="Galmee kuusuu hin dandeenye: "+result.error.message;return;}
+  status.textContent="Galmeen kee ergameera. Admin akka ilaalu eegi.";
+  await loadProfessionalArea();
+}
+
+async function submitHealthArticle(){
+  const {data,error:userError}=await supabaseClient.auth.getUser();
+  if(userError||!data.user) return showMessage("Maaloo jalqaba seeni.");
+  const title=document.getElementById("submissionTitle").value.trim();
+  const category=document.getElementById("submissionCategory").value.trim();
+  const language=document.getElementById("submissionLanguage").value;
+  const content=document.getElementById("submissionContent").value.trim();
+  const status=document.getElementById("articleSubmissionStatus");
+  if(!title||!content){status.textContent="Mata duree fi barreeffama guuti.";return;}
+  if(content.length<100){status.textContent="Barreeffamni yoo xiqqaate qubee 100 qabaachuu qaba.";return;}
+  status.textContent="Barreeffama ergaa jira...";
+  const {error}=await supabaseClient.from("article_submissions").insert({
+    user_id:data.user.id,title,category:category||null,language,content
+  });
+  if(error){status.textContent="Barreeffama erguu hin dandeenye: "+error.message;return;}
+  document.getElementById("submissionTitle").value="";
+  document.getElementById("submissionCategory").value="";
+  document.getElementById("submissionContent").value="";
+  status.textContent="Barreeffamni kee ergameera. Admin erga raggaasisee booda uummataaf ni mul'ata.";
+  await loadProfessionalArea();
+}
+
+async function changePassword(){
+  const currentPassword=document.getElementById("currentPassword").value;
+  const password=document.getElementById("newPassword").value;
+  const confirmation=document.getElementById("confirmNewPassword").value;
+
+  if(!currentPassword || !password || !confirmation)
+    return showMessage(t("required"));
+  if(password.length<6) return showMessage(t("short"));
+  if(password!==confirmation) return showMessage(t("mismatch"));
+  if(currentPassword===password)
+    return showMessage("Password haaraan kan amma jiru irraa adda ta'uu qaba.");
+
+  const {error}=await supabaseClient.auth.updateUser({
+    password,
+    current_password:currentPassword
+  });
+
+  if(error) return showMessage(error.message);
+
+  document.getElementById("currentPassword").value="";
+  document.getElementById("newPassword").value="";
+  document.getElementById("confirmNewPassword").value="";
+  showMessage(t("passwordSuccess"));
+}
+
+async function saveRecoveryPassword(){
+  const password=document.getElementById("recoveryPassword").value;
+
+  if(password.length<6) return showMessage(t("short"));
+
+  const {error}=await supabaseClient.auth.updateUser({password});
+
+  if(error) return showMessage(error.message);
+
+  document.getElementById("recoveryPassword").value="";
+  await loadAccount();
+  showMessage(t("passwordSaved"));
+}
+
+async function logout(){
+  const {error}=await supabaseClient.auth.signOut();
+
+  if(error) return showMessage(error.message);
+
+  showTab("login");
+  showMessage(t("logoutSuccess"));
+}
+
+supabaseClient.auth.onAuthStateChange((event,session)=>{
+  if(event==="PASSWORD_RECOVERY"){
+    showTab("recovery");
+  }else if(event==="SIGNED_IN" && session){
+    loadAccount();
+  }else if(event==="SIGNED_OUT"){
+    showTab("login");
+  }
+});
+
+(async function start(){
+  document.getElementById("year").textContent=new Date().getFullYear();
+
+  const referralParam=new URLSearchParams(window.location.search).get("ref");
+  if(referralParam) localStorage.setItem("ohn_pending_referral",referralParam.trim().toUpperCase());
+  const savedLanguage=localStorage.getItem("oh_language")||"om";
+  document.getElementById("languageSelect").value=savedLanguage;
+  changeLanguage(savedLanguage);
+
+  const {data}=await supabaseClient.auth.getSession();
+
+  if(window.location.hash.includes("type=recovery")){
+    showTab("recovery");
+  }else if(data.session){
+    await loadAccount();
+  }else{
+    showTab("signup");
+  }
+})();
+</script>
+<script src="global-navigation.js"></script>
+</body>
+</html>
