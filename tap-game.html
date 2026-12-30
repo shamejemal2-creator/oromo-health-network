@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -80,12 +79,12 @@ button{cursor:pointer}
   radial-gradient(circle at 35% 25%,#fff9c9 0%,#ffe994 12%,#eab52e 38%,#a96c00 72%,#573400 100%);
  border:8px solid #fff0ae;
  box-shadow:
- 0 0 0 5px #bd861b,
- 0 0 0 9px #593900,
- 0 12px 25px #0008,
- 0 0 35px #ffc928aa,
- inset 0 5px 12px #fff8,
- inset 0 -12px 18px #643c00;
+  0 0 0 5px #bd861b,
+  0 0 0 9px #593900,
+  0 12px 25px #0008,
+  0 0 35px #ffc928aa,
+  inset 0 5px 12px #fff8,
+  inset 0 -12px 18px #643c00;
  transition:transform .1s;
  overflow:visible;
 }
@@ -104,10 +103,10 @@ button{cursor:pointer}
   radial-gradient(circle at 32% 24%,#fffbd0 0%,#ffe990 12%,#ffc52c 35%,#d18a00 67%,#805000 100%);
  border:5px solid #fff0a3;
  box-shadow:
- 0 5px 0 #8a5800,
- 0 9px 14px #583500aa,
- inset 0 4px 9px #fff9,
- inset 0 -8px 12px #895300;
+  0 5px 0 #8a5800,
+  0 9px 14px #583500aa,
+  inset 0 4px 9px #fff9,
+  inset 0 -8px 12px #895300;
 }
 
 .coin-3d:before{
@@ -230,9 +229,130 @@ button{cursor:pointer}
 
 .hidden{display:none}
 
+.ohn-feature-card{
+ background:linear-gradient(145deg,#174667,#0e2d49);
+ border:1px solid #477b94;
+ border-radius:18px;
+ padding:16px;
+ margin:14px 0;
+ box-shadow:0 10px 25px #0003;
+}
+
+.ohn-feature-card h3{
+ margin:4px 0 10px;
+ color:#ffe18a;
+}
+
+.ohn-feature-card p{
+ color:#d4e8f4;
+ line-height:1.5;
+ font-size:13px;
+}
+
+.ohn-reward-days{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:7px;
+ margin:14px 0;
+}
+
+.ohn-reward-day{
+ padding:9px 3px;
+ border:1px solid #66859a;
+ border-radius:10px;
+ background:linear-gradient(145deg,#20516f,#12334f);
+}
+
+.ohn-reward-day strong,
+.ohn-reward-day span{display:block}
+
+.ohn-reward-day strong{
+ color:#d9edf7;
+ font-size:11px;
+}
+
+.ohn-reward-day span{
+ color:#ffdc69;
+ font-weight:bold;
+ margin-top:5px;
+ font-size:13px;
+}
+
+.ohn-daily-button{
+ width:100%;
+ padding:14px 10px;
+ border:0;
+ border-radius:12px;
+ color:#3b2600;
+ font-weight:900;
+ background:linear-gradient(145deg,#ffe477,#d99a0b);
+ box-shadow:0 5px 0 #805600;
+}
+
+.ohn-daily-button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+ box-shadow:none;
+}
+
+.wallet-zip-button{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:15px 12px;
+ border:1px solid #a9edb8;
+ border-radius:12px;
+ color:#07351d;
+ font-weight:900;
+ letter-spacing:.4px;
+ background:linear-gradient(145deg,#9cffb5,#32d66d);
+ box-shadow:0 5px 0 #137b3c,0 8px 18px #0003;
+}
+
+.wallet-zip-icon{
+ font-size:23px;
+ line-height:1;
+}
+
+.wallet-provider-panel{
+ margin-top:13px;
+ padding:12px;
+ border-radius:12px;
+ background:#092b43;
+ border:1px solid #477b94;
+}
+
+.wallet-provider{
+ margin:8px 0;
+ padding:11px;
+ border-radius:9px;
+ background:#174667;
+ color:#eaf7ff;
+ font-size:13px;
+}
+
+.wallet-provider span{
+ color:#ffdc69;
+ font-weight:bold;
+}
+
+.reward-success{
+ animation:rewardGlow .8s ease;
+}
+
+@keyframes rewardGlow{
+ 0%{box-shadow:0 0 0 #ffe47700}
+ 50%{box-shadow:0 0 28px #ffe477aa}
+ 100%{box-shadow:0 0 0 #ffe47700}
+}
+
 @media(max-width:400px){
  body{padding:12px}
  .panel{padding:14px}
+ .ohn-reward-days{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .ohn-reward-day{padding:8px 2px}
 }
 </style>
 </head>
@@ -247,7 +367,6 @@ button{cursor:pointer}
  PHASE-I
  <small>Coin Collection</small>
  </button>
-
  <button onclick="showPhase(2)">
  PHASE-II
  <small>Coin Distribution / Release</small>
@@ -259,6 +378,35 @@ button{cursor:pointer}
  <div class="balance" id="balance">-- OHN</div>
  <p id="status">Connecting your account...</p>
 </div>
+
+<section class="ohn-feature-card" id="tapDailyRewardCard">
+ <h3>🎁 OHN DAILY REWARD</h3>
+ <p>Guyyaa guyyaan claim godhi; guyyaa tokko yoo darbe Day 1 irraa jalqaba.</p>
+ <div class="ohn-reward-days">
+  <div class="ohn-reward-day"><strong>Day 1</strong><span>500</span></div>
+  <div class="ohn-reward-day"><strong>Day 2</strong><span>1,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 3</strong><span>2,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 4</strong><span>4,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 5</strong><span>8,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 6</strong><span>16,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 7</strong><span>32,000</span></div>
+ </div>
+ <p id="tapDailyRewardStatus" role="status" aria-live="polite">Badhaasa guyyaa kee fudhadhu.</p>
+ <button class="ohn-daily-button" id="tapDailyRewardButton" type="button" onclick="claimTapDailyReward()">🎁 CLAIM DAILY REWARD</button>
+</section>
+
+<section class="ohn-feature-card" id="connectWalletCard">
+ <button class="wallet-zip-button" id="connectWalletButton" type="button"
+  onclick="toggleWalletProviders()" aria-expanded="false" aria-controls="walletProviderPanel">
+  <span class="wallet-zip-icon">▤</span><span>CONNECT TO WALLETS</span>
+ </button>
+ <div class="wallet-provider-panel hidden" id="walletProviderPanel">
+  <p>Filannoon kaffaltii kun yeroo fuulduraatti walqabsiifama. Ammaaf integration hin banamne.</p>
+  <div class="wallet-provider"><b>eBirr</b> — <span>Coming Soon</span></div>
+  <div class="wallet-provider"><b>Telebirr</b> — <span>Coming Soon</span></div>
+  <div class="wallet-provider"><b>ETB / Bank</b> — <span>Coming Soon</span></div>
+ </div>
+</section>
 
 <div id="phase1">
 
@@ -333,19 +481,18 @@ if(isTelegramApp){
 let taps = 0;
 let userId = null;
 let tapInProgress = false;
+let dailyRewardInProgress = false;
 
 /* =====================================
    PHASE NAVIGATION
 ===================================== */
 
 function showPhase(phase){
-
  document.getElementById("phase1")
  .classList.toggle("hidden",phase!==1);
 
  document.getElementById("phase2")
  .classList.toggle("hidden",phase!==2);
-
 }
 
 /* =====================================
@@ -353,20 +500,18 @@ function showPhase(phase){
 ===================================== */
 
 function updateWallet(data){
-
  if(!data)return;
 
  const balance =
- data.balance ??
- data.total_balance ??
- data.wallet?.balance ??
- data.wallet?.total_balance;
+  data.balance ??
+  data.total_balance ??
+  data.wallet?.balance ??
+  data.wallet?.total_balance;
 
  if(balance !== undefined && balance !== null){
   document.getElementById("balance").textContent =
-  balance + " OHN";
+   Number(balance).toLocaleString() + " OHN";
  }
-
 }
 
 /* =====================================
@@ -374,28 +519,23 @@ function updateWallet(data){
 ===================================== */
 
 function updateProgress(data){
-
  if(!data)return;
 
  const count =
- data.taps_today ??
- data.daily_taps ??
- data.tap_count ??
- data.taps ??
- data.result?.taps_today;
+  data.taps_today ??
+  data.daily_taps ??
+  data.tap_count ??
+  data.taps ??
+  data.result?.taps_today;
 
  if(count !== undefined && count !== null){
-
   taps = Number(count);
-
   document.getElementById("tapCount").textContent =
-  taps + " / 200 TAPS";
+   taps + " / 200 TAPS";
 
   document.getElementById("progressBar").style.width =
-  Math.min(taps/200*100,100) + "%";
-
+   Math.min(taps/200*100,100) + "%";
  }
-
 }
 
 /* =====================================
@@ -403,16 +543,13 @@ function updateProgress(data){
 ===================================== */
 
 function playTapSound(){
-
  try{
-
   const AudioContextClass =
    window.AudioContext || window.webkitAudioContext;
 
   if(!AudioContextClass)return;
 
   const audio = new AudioContextClass();
-
   const oscillator = audio.createOscillator();
   const gain = audio.createGain();
 
@@ -432,13 +569,10 @@ function playTapSound(){
 
   oscillator.start();
   oscillator.stop(audio.currentTime + 0.17);
-
   oscillator.onended = () => audio.close();
-
  }catch(error){
   console.warn("Tap sound unavailable:",error);
  }
-
 }
 
 /* =====================================
@@ -446,7 +580,6 @@ function playTapSound(){
 ===================================== */
 
 function playTapEffects(){
-
  const button = document.getElementById("tapButton");
  const layer = document.getElementById("fxLayer");
 
@@ -458,35 +591,23 @@ function playTapEffects(){
  plus.className = "float-plus";
  plus.textContent = "+1 OHN";
  plus.style.left = (35 + Math.random()*30) + "%";
-
  layer.appendChild(plus);
-
  setTimeout(()=>plus.remove(),950);
 
  for(let i=0;i<9;i++){
-
   const particle = document.createElement("span");
   particle.className = "particle";
 
   const angle = (Math.PI*2*i)/9;
   const distance = 55 + Math.random()*35;
 
-  particle.style.setProperty(
-   "--x",Math.cos(angle)*distance + "px"
-  );
-
-  particle.style.setProperty(
-   "--y",Math.sin(angle)*distance + "px"
-  );
+  particle.style.setProperty("--x",Math.cos(angle)*distance + "px");
+  particle.style.setProperty("--y",Math.sin(angle)*distance + "px");
 
   layer.appendChild(particle);
-
   setTimeout(()=>particle.remove(),700);
-
  }
-
  playTapSound();
-
 }
 
 /* =====================================
@@ -494,24 +615,23 @@ function playTapEffects(){
 ===================================== */
 
 async function telegramRequest(action){
-
  if(!telegramInitData){
   throw new Error("Telegram authentication data is missing.");
  }
 
  const {data,error} =
- await supabaseClient.functions.invoke(
-  "ohn-telegram-miniapp",
-  {
-   body:{
-    initData:telegramInitData,
-    action:action,
-    callback_id:action==="tap"
-     ? (crypto.randomUUID?.() || String(Date.now()))
-     : undefined
+  await supabaseClient.functions.invoke(
+   "ohn-telegram-miniapp",
+   {
+    body:{
+     initData:telegramInitData,
+     action:action,
+     callback_id:action==="tap"
+      ? (crypto.randomUUID?.() || String(Date.now()))
+      : undefined
+    }
    }
-  }
- );
+  );
 
  if(error){
   console.error("TELEGRAM MINI APP ERROR:",error);
@@ -523,7 +643,6 @@ async function telegramRequest(action){
  }
 
  return data;
-
 }
 
 /* =====================================
@@ -531,76 +650,46 @@ async function telegramRequest(action){
 ===================================== */
 
 async function initialize(){
-
  const status = document.getElementById("status");
  const message = document.getElementById("message");
 
  try{
-
   if(isTelegramApp){
-
-   status.textContent =
-   "Connecting Telegram account...";
+   status.textContent = "Connecting Telegram account...";
 
    const data = await telegramRequest("balance");
 
    if(data.success === false){
-
-    throw new Error(
-     data.message || "Telegram account connection failed."
-    );
-
+    throw new Error(data.message || "Telegram account connection failed.");
    }
 
    updateWallet(data);
    updateProgress(data);
 
-   status.textContent =
-   "Telegram account connected successfully.";
-
-   message.textContent =
-   "OHN Tap Game is ready!";
-
+   status.textContent = "Telegram account connected successfully.";
+   message.textContent = "OHN Tap Game is ready!";
    return;
-
   }
 
-  const {data,error} =
-  await supabaseClient.auth.getUser();
+  const {data,error} = await supabaseClient.auth.getUser();
 
   if(error || !data.user){
-
-   status.textContent =
-   "Please login to your OHN account first.";
-
-   message.textContent =
-   "Login to your website account to start tapping.";
-
+   status.textContent = "Please login to your OHN account first.";
+   message.textContent = "Login to your website account to start tapping.";
    return;
-
   }
 
   userId = data.user.id;
-
-  status.textContent =
-  "Website account connected.";
-
+  status.textContent = "Website account connected.";
   await loadWallet();
 
  }catch(error){
-
   console.error("INITIALIZATION ERROR:",error);
-
-  status.textContent =
-  error.message || "Account connection failed.";
-
-  message.textContent =
-  isTelegramApp
+  status.textContent = error.message || "Account connection failed.";
+  message.textContent = isTelegramApp
    ? "Check your Telegram account linking using /link CODE."
    : "Please login to your OHN account.";
-
  }
-
 }
 
 /* =====================================
@@ -608,29 +697,147 @@ async function initialize(){
 ===================================== */
 
 async function loadWallet(){
-
  if(!userId)return;
 
  const {data,error} = await supabaseClient
- .from("ohn_coin_wallets")
- .select("*")
- .eq("user_id",userId)
- .maybeSingle();
+  .from("ohn_coin_wallets")
+  .select("*")
+  .eq("user_id",userId)
+  .maybeSingle();
 
  if(error){
-
   document.getElementById("status").textContent =
-  "Wallet loading error. Check wallet permissions.";
-
+   "Wallet loading error. Check wallet permissions.";
   console.error(error);
   return;
-
  }
 
- if(data){
-  updateWallet(data);
+ if(data)updateWallet(data);
+}
+
+/* =====================================
+   DAILY REWARD
+===================================== */
+
+function showDailyRewardMessage(message,isError=false){
+ const status = document.getElementById("tapDailyRewardStatus");
+ status.textContent = message;
+ status.style.color = isError ? "#ffb4b4" : "#baffca";
+}
+
+async function claimTapDailyReward(){
+ const button = document.getElementById("tapDailyRewardButton");
+
+ if(dailyRewardInProgress)return;
+
+ if(!isTelegramApp && !userId){
+  showDailyRewardMessage("Maaloo jalqaba OHN website account seeni.",true);
+  return;
  }
 
+ dailyRewardInProgress = true;
+ button.disabled = true;
+ button.textContent = "CLAIM PROCESSING...";
+
+ try{
+  let result;
+
+  if(isTelegramApp){
+   result = await telegramRequest("daily_reward");
+  }else{
+   const {data,error} = await supabaseClient.rpc(
+    "ohn_claim_daily_reward_v2"
+   );
+   if(error)throw error;
+   result = data;
+  }
+
+  console.log("OHN DAILY REWARD RESULT:",result);
+
+  const rewardData = result?.data ?? result?.result ?? result;
+
+  if(rewardData?.success === false){
+   showDailyRewardMessage(
+    rewardData.message || "Har'a badhaasa kee fudhatteetta ykn claim hin milkoofne.",
+    true
+   );
+   return;
+  }
+
+  if(rewardData?.already_claimed === true ||
+     rewardData?.claimed === false ||
+     rewardData?.duplicate === true){
+   showDailyRewardMessage(
+    rewardData.message || "Har'a daily reward kee duraan fudhatteetta.",
+    true
+   );
+   return;
+  }
+
+  updateWallet(rewardData);
+  if(rewardData?.wallet)updateWallet(rewardData.wallet);
+
+  const reward =
+   rewardData?.reward ??
+   rewardData?.coins_awarded ??
+   rewardData?.amount ??
+   rewardData?.reward_amount;
+
+  const day =
+   rewardData?.day ??
+   rewardData?.current_day ??
+   rewardData?.streak_day;
+
+  let successText = "🎉 DAILY REWARD CLAIM SUCCESSFUL!";
+  if(reward !== undefined && reward !== null){
+   successText += " +" + Number(reward).toLocaleString() + " OHN";
+  }
+  if(day !== undefined && day !== null){
+   successText += " (Day " + day + ")";
+  }
+
+  showDailyRewardMessage(
+   rewardData?.message || successText,
+   false
+  );
+
+  const card = document.getElementById("tapDailyRewardCard");
+  card.classList.remove("reward-success");
+  void card.offsetWidth;
+  card.classList.add("reward-success");
+
+  if(isTelegramApp){
+   telegramApp?.HapticFeedback?.notificationOccurred?.("success");
+  }
+
+  if(!isTelegramApp){
+   await loadWallet();
+  }
+
+ }catch(error){
+  console.error("OHN DAILY REWARD ERROR:",error);
+  showDailyRewardMessage(
+   error.message || "Daily reward claim hin milkoofne. Irra deebi'i.",
+   true
+  );
+ }finally{
+  dailyRewardInProgress = false;
+  button.disabled = false;
+  button.textContent = "🎁 CLAIM DAILY REWARD";
+ }
+}
+
+/* =====================================
+   CONNECT WALLET PANEL
+   UI ONLY — PAYMENT INTEGRATIONS ARE NOT ACTIVE
+===================================== */
+
+function toggleWalletProviders(){
+ const panel = document.getElementById("walletProviderPanel");
+ const button = document.getElementById("connectWalletButton");
+ const isHidden = panel.classList.toggle("hidden");
+
+ button.setAttribute("aria-expanded",String(!isHidden));
 }
 
 /* =====================================
@@ -639,104 +846,59 @@ async function loadWallet(){
 
 document.getElementById("tapButton")
 .addEventListener("click",async()=>{
-
  const message = document.getElementById("message");
  const button = document.getElementById("tapButton");
 
  if(tapInProgress)return;
 
  if(!isTelegramApp && !userId){
-
-  message.textContent =
-  "Please login to your OHN account first.";
-
+  message.textContent = "Please login to your OHN account first.";
   return;
-
  }
 
  tapInProgress = true;
  button.style.pointerEvents = "none";
  button.setAttribute("aria-busy","true");
-
- message.textContent =
- "Processing your OHN Coin...";
+ message.textContent = "Processing your OHN Coin...";
 
  try{
-
   let data;
 
   if(isTelegramApp){
-
    data = await telegramRequest("tap");
-
   }else{
-
    const {data:result,error} =
-   await supabaseClient.functions.invoke(
-    "ohn-web-tap"
-   );
-
+    await supabaseClient.functions.invoke("ohn-web-tap");
    if(error)throw error;
-
    data = result;
-
   }
 
   console.log("OHN TAP RESULT:",data);
 
   if(data.success === true){
-
    updateWallet(data);
    updateProgress(data);
    playTapEffects();
-
-   message.textContent =
-   "+1 OHN COIN SUCCESSFULLY EARNED!";
-
-  }
-
-  else if(data.limit_reached === true){
-
+   message.textContent = "+1 OHN COIN SUCCESSFULLY EARNED!";
+  }else if(data.limit_reached === true){
    updateWallet(data);
    updateProgress(data);
-
-   document.getElementById("progressBar")
-   .style.width = "100%";
-
-   message.textContent =
-   data.message || "Daily limit of 200 taps reached!";
-
-  }
-
-  else if(data.duplicate === true){
-
-   message.textContent =
-   data.message || "This tap was already counted.";
-
-  }
-
-  else{
-
-   message.textContent =
-   data.message || "Tap was not successful.";
-
+   document.getElementById("progressBar").style.width = "100%";
+   message.textContent = data.message || "Daily limit of 200 taps reached!";
+  }else if(data.duplicate === true){
+   message.textContent = data.message || "This tap was already counted.";
+  }else{
+   message.textContent = data.message || "Tap was not successful.";
   }
 
  }catch(error){
-
   console.error("OHN TAP ERROR:",error);
-
-  message.textContent =
-  error.message || "Tap failed. Please try again.";
-
+  message.textContent = error.message || "Tap failed. Please try again.";
  }finally{
-
   tapInProgress = false;
   button.style.pointerEvents = "auto";
   button.removeAttribute("aria-busy");
-
  }
-
 });
 
 /* =====================================
@@ -745,12 +907,10 @@ document.getElementById("tapButton")
 
 document.getElementById("tapButton")
 .addEventListener("keydown",event=>{
-
  if(event.key==="Enter" || event.key===" "){
   event.preventDefault();
   event.currentTarget.click();
  }
-
 });
 
 /* =====================================

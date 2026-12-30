@@ -1,65 +1,362 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OHN Tap Game</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#092541;color:white;
- font-family:Arial,sans-serif;text-align:center;
+ margin:0;
+ background:radial-gradient(ellipse at top,#174b70,#092541 65%);
+ color:white;
+ font-family:Arial,sans-serif;
+ text-align:center;
  padding:18px;
+ min-height:100vh;
 }
-h2{margin:10px;color:#fff}
-.menu{
- display:grid;grid-template-columns:1fr 1fr;
- gap:10px;margin:20px 0;
-}
-.menu button{
- padding:14px 5px;border:1px solid #39718c;
- border-radius:12px;background:#174566;
- color:white;font-weight:bold;
-}
-.menu small{display:block;margin-top:5px}
-.panel{
- background:#123653;border-radius:18px;
- padding:18px;margin:12px 0;
-}
-.balance{font-size:30px;color:#ffd45c;font-weight:bold}
-.play-area{
- width:230px;height:230px;border-radius:50%;
- margin:25px auto;
- background:radial-gradient(circle,#ffe99a,#e6a900,#ad7000);
- border:7px solid #fff0b0;
- box-shadow:0 0 28px #e8b62c;
- display:flex;align-items:center;justify-content:center;
- cursor:pointer;user-select:none;
- transition:transform .08s;
-}
-.play-area:active{transform:scale(.93)}
-.play-area img{
- width:72%;height:72%;object-fit:contain;
-}
+
+h2{margin:10px;color:#fff;letter-spacing:1px}
 button{cursor:pointer}
-.action{
- background:#e9b72d;color:#352300;
- padding:12px 20px;border:0;
- border-radius:10px;font-weight:bold;
+
+.menu{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin:20px 0;
 }
+
+.menu button{
+ padding:14px 5px;
+ border:1px solid #39718c;
+ border-radius:12px;
+ background:linear-gradient(145deg,#205b7e,#103653);
+ color:white;
+ font-weight:bold;
+ box-shadow:0 5px 0 #061c30;
+}
+
+.menu button:active{transform:translateY(3px);box-shadow:none}
+.menu small{display:block;margin-top:5px}
+
+.panel{
+ background:linear-gradient(145deg,#174667,#0e2d49);
+ border:1px solid #32617d;
+ border-radius:18px;
+ padding:18px;
+ margin:12px 0;
+ box-shadow:0 10px 25px #0003;
+}
+
+.balance{
+ font-size:32px;
+ color:#ffd45c;
+ font-weight:bold;
+ text-shadow:0 2px 10px #e5a90055;
+}
+
+#status{color:#b9d9eb;font-size:13px}
+
+.play-area{
+ position:relative;
+ width:min(250px,72vw);
+ height:min(250px,72vw);
+ border-radius:50%;
+ margin:30px auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ cursor:pointer;
+ user-select:none;
+ -webkit-tap-highlight-color:transparent;
+ touch-action:manipulation;
+ background:
+  radial-gradient(circle at 35% 25%,#fff9c9 0%,#ffe994 12%,#eab52e 38%,#a96c00 72%,#573400 100%);
+ border:8px solid #fff0ae;
+ box-shadow:
+  0 0 0 5px #bd861b,
+  0 0 0 9px #593900,
+  0 12px 25px #0008,
+  0 0 35px #ffc928aa,
+  inset 0 5px 12px #fff8,
+  inset 0 -12px 18px #643c00;
+ transition:transform .1s;
+ overflow:visible;
+}
+
+.play-area:active{transform:scale(.94)}
+
+.coin-3d{
+ position:relative;
+ width:76%;
+ height:76%;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:
+  radial-gradient(circle at 32% 24%,#fffbd0 0%,#ffe990 12%,#ffc52c 35%,#d18a00 67%,#805000 100%);
+ border:5px solid #fff0a3;
+ box-shadow:
+  0 5px 0 #8a5800,
+  0 9px 14px #583500aa,
+  inset 0 4px 9px #fff9,
+  inset 0 -8px 12px #895300;
+}
+
+.coin-3d:before{
+ content:"";
+ position:absolute;
+ inset:9px;
+ border:3px solid #ffe99a;
+ border-radius:50%;
+ box-shadow:inset 0 0 7px #fff9,0 0 5px #fff8;
+}
+
+.coin-face{
+ position:relative;
+ z-index:1;
+ font-size:clamp(27px,8vw,43px);
+ font-weight:1000;
+ color:#714500;
+ text-shadow:0 2px 0 #fff0a0,0 4px 4px #9b6200;
+ letter-spacing:2px;
+}
+
+.coin-face small{
+ display:block;
+ font-size:11px;
+ letter-spacing:3px;
+ margin-top:2px;
+}
+
+#fxLayer{
+ position:absolute;
+ inset:0;
+ pointer-events:none;
+ overflow:visible;
+ border-radius:50%;
+}
+
+.float-plus{
+ position:absolute;
+ left:50%;
+ top:35%;
+ color:#fff5a6;
+ font-size:27px;
+ font-weight:1000;
+ text-shadow:0 2px 8px #b67a00,0 0 12px #ffe35a;
+ transform:translate(-50%,0);
+ animation:floatUp .9s ease-out forwards;
+ z-index:5;
+ white-space:nowrap;
+}
+
+@keyframes floatUp{
+ 0%{opacity:0;transform:translate(-50%,10px) scale(.6)}
+ 20%{opacity:1;transform:translate(-50%,-5px) scale(1.2)}
+ 100%{opacity:0;transform:translate(-50%,-85px) scale(.9)}
+}
+
+.particle{
+ position:absolute;
+ width:8px;
+ height:8px;
+ border-radius:50%;
+ background:#fff4a5;
+ box-shadow:0 0 10px #ffcf35;
+ left:50%;
+ top:50%;
+ animation:particleFly .65s ease-out forwards;
+}
+
+@keyframes particleFly{
+ to{
+  opacity:0;
+  transform:translate(var(--x),var(--y)) scale(.1);
+ }
+}
+
+.coin-pop{animation:coinPop .22s ease-out}
+
+@keyframes coinPop{
+ 0%{transform:scale(1)}
+ 50%{transform:scale(1.09) rotate(-3deg)}
+ 100%{transform:scale(1)}
+}
+
+#tapCount{
+ color:#ffe18a;
+ font-size:19px;
+}
+
 .progress{
- height:12px;background:#34536b;
- border-radius:20px;overflow:hidden;
+ height:13px;
+ background:#34536b;
+ border-radius:20px;
+ overflow:hidden;
+ border:1px solid #52718a;
 }
+
 #progressBar{
- height:100%;width:0%;
- background:#f4c542;
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#ffdf58,#e99a00);
+ box-shadow:0 0 12px #ffd34d;
+ transition:width .3s ease;
 }
+
+#message{
+ min-height:30px;
+ line-height:1.5;
+ color:#ffe18a;
+ font-weight:bold;
+}
+
+.action{
+ background:linear-gradient(145deg,#ffe477,#d99a0b);
+ color:#352300;
+ padding:12px 20px;
+ border:0;
+ border-radius:10px;
+ font-weight:bold;
+}
+
 .hidden{display:none}
+
+.ohn-feature-card{
+ background:linear-gradient(145deg,#174667,#0e2d49);
+ border:1px solid #477b94;
+ border-radius:18px;
+ padding:16px;
+ margin:14px 0;
+ box-shadow:0 10px 25px #0003;
+}
+
+.ohn-feature-card h3{
+ margin:4px 0 10px;
+ color:#ffe18a;
+}
+
+.ohn-feature-card p{
+ color:#d4e8f4;
+ line-height:1.5;
+ font-size:13px;
+}
+
+.ohn-reward-days{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:7px;
+ margin:14px 0;
+}
+
+.ohn-reward-day{
+ padding:9px 3px;
+ border:1px solid #66859a;
+ border-radius:10px;
+ background:linear-gradient(145deg,#20516f,#12334f);
+}
+
+.ohn-reward-day strong,
+.ohn-reward-day span{display:block}
+
+.ohn-reward-day strong{
+ color:#d9edf7;
+ font-size:11px;
+}
+
+.ohn-reward-day span{
+ color:#ffdc69;
+ font-weight:bold;
+ margin-top:5px;
+ font-size:13px;
+}
+
+.ohn-daily-button{
+ width:100%;
+ padding:14px 10px;
+ border:0;
+ border-radius:12px;
+ color:#3b2600;
+ font-weight:900;
+ background:linear-gradient(145deg,#ffe477,#d99a0b);
+ box-shadow:0 5px 0 #805600;
+}
+
+.ohn-daily-button:disabled{
+ opacity:.6;
+ cursor:not-allowed;
+ box-shadow:none;
+}
+
+.wallet-zip-button{
+ width:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ gap:10px;
+ padding:15px 12px;
+ border:1px solid #a9edb8;
+ border-radius:12px;
+ color:#07351d;
+ font-weight:900;
+ letter-spacing:.4px;
+ background:linear-gradient(145deg,#9cffb5,#32d66d);
+ box-shadow:0 5px 0 #137b3c,0 8px 18px #0003;
+}
+
+.wallet-zip-icon{
+ font-size:23px;
+ line-height:1;
+}
+
+.wallet-provider-panel{
+ margin-top:13px;
+ padding:12px;
+ border-radius:12px;
+ background:#092b43;
+ border:1px solid #477b94;
+}
+
+.wallet-provider{
+ margin:8px 0;
+ padding:11px;
+ border-radius:9px;
+ background:#174667;
+ color:#eaf7ff;
+ font-size:13px;
+}
+
+.wallet-provider span{
+ color:#ffdc69;
+ font-weight:bold;
+}
+
+.reward-success{
+ animation:rewardGlow .8s ease;
+}
+
+@keyframes rewardGlow{
+ 0%{box-shadow:0 0 0 #ffe47700}
+ 50%{box-shadow:0 0 28px #ffe477aa}
+ 100%{box-shadow:0 0 0 #ffe47700}
+}
+
+@media(max-width:400px){
+ body{padding:12px}
+ .panel{padding:14px}
+ .ohn-reward-days{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .ohn-reward-day{padding:8px 2px}
+}
 </style>
 </head>
+
 <body>
 
 <h2>OROMO HEALTH NETWORK</h2>
@@ -79,20 +376,67 @@ button{cursor:pointer}
 <div class="panel">
  <p>YOUR OHN COIN BALANCE</p>
  <div class="balance" id="balance">-- OHN</div>
- <p id="status">Connect your account</p>
+ <p id="status">Connecting your account...</p>
 </div>
 
-<div id="phase1">
- <h3>GOLD TAP AREA</h3>
- <div class="play-area" id="tapButton">
-  <img src="oromo-health-logo.png" alt="Oromo Health Logo">
+<section class="ohn-feature-card" id="tapDailyRewardCard">
+ <h3>🎁 OHN DAILY REWARD</h3>
+ <p>Guyyaa guyyaan claim godhi; guyyaa tokko yoo darbe Day 1 irraa jalqaba.</p>
+ <div class="ohn-reward-days">
+  <div class="ohn-reward-day"><strong>Day 1</strong><span>500</span></div>
+  <div class="ohn-reward-day"><strong>Day 2</strong><span>1,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 3</strong><span>2,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 4</strong><span>4,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 5</strong><span>8,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 6</strong><span>16,000</span></div>
+  <div class="ohn-reward-day"><strong>Day 7</strong><span>32,000</span></div>
  </div>
+ <p id="tapDailyRewardStatus" role="status" aria-live="polite">Badhaasa guyyaa kee fudhadhu.</p>
+ <button class="ohn-daily-button" id="tapDailyRewardButton" type="button" onclick="claimTapDailyReward()">🎁 CLAIM DAILY REWARD</button>
+</section>
+
+<section class="ohn-feature-card" id="connectWalletCard">
+ <button class="wallet-zip-button" id="connectWalletButton" type="button"
+  onclick="toggleWalletProviders()" aria-expanded="false" aria-controls="walletProviderPanel">
+  <span class="wallet-zip-icon">▤</span><span>CONNECT TO WALLETS</span>
+ </button>
+ <div class="wallet-provider-panel hidden" id="walletProviderPanel">
+  <p>Filannoon kaffaltii kun yeroo fuulduraatti walqabsiifama. Ammaaf integration hin banamne.</p>
+  <div class="wallet-provider"><b>eBirr</b> — <span>Coming Soon</span></div>
+  <div class="wallet-provider"><b>Telebirr</b> — <span>Coming Soon</span></div>
+  <div class="wallet-provider"><b>ETB / Bank</b> — <span>Coming Soon</span></div>
+ </div>
+</section>
+
+<div id="phase1">
+
+ <h3>GOLD TAP AREA</h3>
+
+ <div class="play-area"
+      id="tapButton"
+      role="button"
+      tabindex="0"
+      aria-label="Tap to earn one OHN coin">
+
+  <div class="coin-3d">
+   <div class="coin-face">
+    OHN
+    <small>COIN</small>
+   </div>
+  </div>
+
+  <div id="fxLayer"></div>
+ </div>
+
  <h3 id="tapCount">0 / 200 TAPS</h3>
+
  <div class="progress">
   <div id="progressBar"></div>
  </div>
+
  <p>1 Tap = 1 OHN Coin</p>
- <p id="message">Tap the Oromo Health logo</p>
+ <p id="message">Tap to earn OHN Coin</p>
+
 </div>
 
 <div id="phase2" class="hidden panel">
@@ -102,117 +446,480 @@ button{cursor:pointer}
 </div>
 
 <script>
+/* =====================================
+   SUPABASE CONFIGURATION
+===================================== */
+
 const SUPABASE_URL =
 "https://iybwlbehonqjohkhrbee.supabase.co";
 
-const SUPABASE_KEY = "sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
+const SUPABASE_KEY =
+"sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4";
 
 const supabaseClient = window.supabase.createClient(
- SUPABASE_URL, SUPABASE_KEY
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
+
+/* =====================================
+   TELEGRAM MINI APP CONFIGURATION
+===================================== */
+
+const telegramApp = window.Telegram?.WebApp;
+const telegramInitData = telegramApp?.initData || "";
+const isTelegramApp = telegramInitData.length > 0;
+
+if(isTelegramApp){
+ telegramApp.ready();
+ telegramApp.expand();
+}
+
+/* =====================================
+   GLOBAL VARIABLES
+===================================== */
 
 let taps = 0;
 let userId = null;
+let tapInProgress = false;
+let dailyRewardInProgress = false;
+
+/* =====================================
+   PHASE NAVIGATION
+===================================== */
 
 function showPhase(phase){
- document.getElementById("phase1").classList.toggle("hidden",phase!==1);
- document.getElementById("phase2").classList.toggle("hidden",phase!==2);
+ document.getElementById("phase1")
+ .classList.toggle("hidden",phase!==1);
+
+ document.getElementById("phase2")
+ .classList.toggle("hidden",phase!==2);
 }
 
-async function initialize(){
- const {data,error}=await supabaseClient.auth.getUser();
- if(error || !data.user){
-  document.getElementById("status").textContent =
-  "Please login to your OHN account first.";
-  return;
+/* =====================================
+   WALLET DISPLAY
+===================================== */
+
+function updateWallet(data){
+ if(!data)return;
+
+ const balance =
+  data.balance ??
+  data.total_balance ??
+  data.wallet?.balance ??
+  data.wallet?.total_balance;
+
+ if(balance !== undefined && balance !== null){
+  document.getElementById("balance").textContent =
+   Number(balance).toLocaleString() + " OHN";
  }
- userId=data.user.id;
- document.getElementById("status").textContent =
- "Account connected";
- await loadWallet();
 }
+
+/* =====================================
+   TAP PROGRESS
+===================================== */
+
+function updateProgress(data){
+ if(!data)return;
+
+ const count =
+  data.taps_today ??
+  data.daily_taps ??
+  data.tap_count ??
+  data.taps ??
+  data.result?.taps_today;
+
+ if(count !== undefined && count !== null){
+  taps = Number(count);
+  document.getElementById("tapCount").textContent =
+   taps + " / 200 TAPS";
+
+  document.getElementById("progressBar").style.width =
+   Math.min(taps/200*100,100) + "%";
+ }
+}
+
+/* =====================================
+   TAP SOUND
+===================================== */
+
+function playTapSound(){
+ try{
+  const AudioContextClass =
+   window.AudioContext || window.webkitAudioContext;
+
+  if(!AudioContextClass)return;
+
+  const audio = new AudioContextClass();
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+
+  oscillator.type = "sine";
+  oscillator.frequency.setValueAtTime(620,audio.currentTime);
+  oscillator.frequency.exponentialRampToValueAtTime(
+   920,audio.currentTime + 0.09
+  );
+
+  gain.gain.setValueAtTime(0.12,audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+   0.001,audio.currentTime + 0.16
+  );
+
+  oscillator.connect(gain);
+  gain.connect(audio.destination);
+
+  oscillator.start();
+  oscillator.stop(audio.currentTime + 0.17);
+  oscillator.onended = () => audio.close();
+ }catch(error){
+  console.warn("Tap sound unavailable:",error);
+ }
+}
+
+/* =====================================
+   GOLD COIN ANIMATION
+===================================== */
+
+function playTapEffects(){
+ const button = document.getElementById("tapButton");
+ const layer = document.getElementById("fxLayer");
+
+ button.classList.remove("coin-pop");
+ void button.offsetWidth;
+ button.classList.add("coin-pop");
+
+ const plus = document.createElement("div");
+ plus.className = "float-plus";
+ plus.textContent = "+1 OHN";
+ plus.style.left = (35 + Math.random()*30) + "%";
+ layer.appendChild(plus);
+ setTimeout(()=>plus.remove(),950);
+
+ for(let i=0;i<9;i++){
+  const particle = document.createElement("span");
+  particle.className = "particle";
+
+  const angle = (Math.PI*2*i)/9;
+  const distance = 55 + Math.random()*35;
+
+  particle.style.setProperty("--x",Math.cos(angle)*distance + "px");
+  particle.style.setProperty("--y",Math.sin(angle)*distance + "px");
+
+  layer.appendChild(particle);
+  setTimeout(()=>particle.remove(),700);
+ }
+ playTapSound();
+}
+
+/* =====================================
+   TELEGRAM MINI APP REQUEST
+===================================== */
+
+async function telegramRequest(action){
+ if(!telegramInitData){
+  throw new Error("Telegram authentication data is missing.");
+ }
+
+ const {data,error} =
+  await supabaseClient.functions.invoke(
+   "ohn-telegram-miniapp",
+   {
+    body:{
+     initData:telegramInitData,
+     action:action,
+     callback_id:action==="tap"
+      ? (crypto.randomUUID?.() || String(Date.now()))
+      : undefined
+    }
+   }
+  );
+
+ if(error){
+  console.error("TELEGRAM MINI APP ERROR:",error);
+  throw error;
+ }
+
+ if(!data){
+  throw new Error("Empty response from server.");
+ }
+
+ return data;
+}
+
+/* =====================================
+   INITIALIZE ACCOUNT
+===================================== */
+
+async function initialize(){
+ const status = document.getElementById("status");
+ const message = document.getElementById("message");
+
+ try{
+  if(isTelegramApp){
+   status.textContent = "Connecting Telegram account...";
+
+   const data = await telegramRequest("balance");
+
+   if(data.success === false){
+    throw new Error(data.message || "Telegram account connection failed.");
+   }
+
+   updateWallet(data);
+   updateProgress(data);
+
+   status.textContent = "Telegram account connected successfully.";
+   message.textContent = "OHN Tap Game is ready!";
+   return;
+  }
+
+  const {data,error} = await supabaseClient.auth.getUser();
+
+  if(error || !data.user){
+   status.textContent = "Please login to your OHN account first.";
+   message.textContent = "Login to your website account to start tapping.";
+   return;
+  }
+
+  userId = data.user.id;
+  status.textContent = "Website account connected.";
+  await loadWallet();
+
+ }catch(error){
+  console.error("INITIALIZATION ERROR:",error);
+  status.textContent = error.message || "Account connection failed.";
+  message.textContent = isTelegramApp
+   ? "Check your Telegram account linking using /link CODE."
+   : "Please login to your OHN account.";
+ }
+}
+
+/* =====================================
+   WEBSITE WALLET
+===================================== */
 
 async function loadWallet(){
  if(!userId)return;
- const {data,error}=await supabaseClient
- .from("ohn_coin_wallets")
- .select("*")
- .eq("user_id",userId)
- .maybeSingle();
+
+ const {data,error} = await supabaseClient
+  .from("ohn_coin_wallets")
+  .select("*")
+  .eq("user_id",userId)
+  .maybeSingle();
 
  if(error){
   document.getElementById("status").textContent =
-  "Wallet loading error. Check wallet permissions.";
+   "Wallet loading error. Check wallet permissions.";
+  console.error(error);
   return;
  }
- if(data){
-  const balance=data.balance ?? data.total_balance ?? 0;
-  document.getElementById("balance").textContent =
-  balance+" OHN";
+
+ if(data)updateWallet(data);
+}
+
+/* =====================================
+   DAILY REWARD
+===================================== */
+
+function showDailyRewardMessage(message,isError=false){
+ const status = document.getElementById("tapDailyRewardStatus");
+ status.textContent = message;
+ status.style.color = isError ? "#ffb4b4" : "#baffca";
+}
+
+async function claimTapDailyReward(){
+ const button = document.getElementById("tapDailyRewardButton");
+
+ if(dailyRewardInProgress)return;
+
+ if(!isTelegramApp && !userId){
+  showDailyRewardMessage("Maaloo jalqaba OHN website account seeni.",true);
+  return;
+ }
+
+ dailyRewardInProgress = true;
+ button.disabled = true;
+ button.textContent = "CLAIM PROCESSING...";
+
+ try{
+  let result;
+
+  if(isTelegramApp){
+   result = await telegramRequest("daily_reward");
+  }else{
+   const {data,error} = await supabaseClient.rpc(
+    "ohn_claim_daily_reward_v2"
+   );
+   if(error)throw error;
+   result = data;
+  }
+
+  console.log("OHN DAILY REWARD RESULT:",result);
+
+  const rewardData = result?.data ?? result?.result ?? result;
+
+  if(rewardData?.success === false){
+   showDailyRewardMessage(
+    rewardData.message || "Har'a badhaasa kee fudhatteetta ykn claim hin milkoofne.",
+    true
+   );
+   return;
+  }
+
+  if(rewardData?.already_claimed === true ||
+     rewardData?.claimed === false ||
+     rewardData?.duplicate === true){
+   showDailyRewardMessage(
+    rewardData.message || "Har'a daily reward kee duraan fudhatteetta.",
+    true
+   );
+   return;
+  }
+
+  updateWallet(rewardData);
+  if(rewardData?.wallet)updateWallet(rewardData.wallet);
+
+  const reward =
+   rewardData?.reward ??
+   rewardData?.coins_awarded ??
+   rewardData?.amount ??
+   rewardData?.reward_amount;
+
+  const day =
+   rewardData?.day ??
+   rewardData?.current_day ??
+   rewardData?.streak_day;
+
+  let successText = "🎉 DAILY REWARD CLAIM SUCCESSFUL!";
+  if(reward !== undefined && reward !== null){
+   successText += " +" + Number(reward).toLocaleString() + " OHN";
+  }
+  if(day !== undefined && day !== null){
+   successText += " (Day " + day + ")";
+  }
+
+  showDailyRewardMessage(
+   rewardData?.message || successText,
+   false
+  );
+
+  const card = document.getElementById("tapDailyRewardCard");
+  card.classList.remove("reward-success");
+  void card.offsetWidth;
+  card.classList.add("reward-success");
+
+  if(isTelegramApp){
+   telegramApp?.HapticFeedback?.notificationOccurred?.("success");
+  }
+
+  if(!isTelegramApp){
+   await loadWallet();
+  }
+
+ }catch(error){
+  console.error("OHN DAILY REWARD ERROR:",error);
+  showDailyRewardMessage(
+   error.message || "Daily reward claim hin milkoofne. Irra deebi'i.",
+   true
+  );
+ }finally{
+  dailyRewardInProgress = false;
+  button.disabled = false;
+  button.textContent = "🎁 CLAIM DAILY REWARD";
  }
 }
 
-document.getElementById("tapButton").addEventListener("click", async () => {
-  const message = document.getElementById("message");
-  const button = document.getElementById("tapButton");
+/* =====================================
+   CONNECT WALLET PANEL
+   UI ONLY — PAYMENT INTEGRATIONS ARE NOT ACTIVE
+===================================== */
 
-  if (!userId) {
-    message.textContent = "Please login first.";
-    return;
+function toggleWalletProviders(){
+ const panel = document.getElementById("walletProviderPanel");
+ const button = document.getElementById("connectWalletButton");
+ const isHidden = panel.classList.toggle("hidden");
+
+ button.setAttribute("aria-expanded",String(!isHidden));
+}
+
+/* =====================================
+   TAP TO EARN
+===================================== */
+
+document.getElementById("tapButton")
+.addEventListener("click",async()=>{
+ const message = document.getElementById("message");
+ const button = document.getElementById("tapButton");
+
+ if(tapInProgress)return;
+
+ if(!isTelegramApp && !userId){
+  message.textContent = "Please login to your OHN account first.";
+  return;
+ }
+
+ tapInProgress = true;
+ button.style.pointerEvents = "none";
+ button.setAttribute("aria-busy","true");
+ message.textContent = "Processing your OHN Coin...";
+
+ try{
+  let data;
+
+  if(isTelegramApp){
+   data = await telegramRequest("tap");
+  }else{
+   const {data:result,error} =
+    await supabaseClient.functions.invoke("ohn-web-tap");
+   if(error)throw error;
+   data = result;
   }
 
-  button.style.pointerEvents = "none";
-  message.textContent = "Processing your OHN Coin...";
+  console.log("OHN TAP RESULT:",data);
 
-  try {
-    const { data, error } =
-      await supabaseClient.functions.invoke("ohn-web-tap");
-
-    if (error) throw error;
-
-    if (data?.success === true) {
-      document.getElementById("balance").textContent =
-        data.balance + " OHN";
-
-      document.getElementById("tapCount").textContent =
-        data.taps_today + " / 200 TAPS";
-
-      document.getElementById("progressBar").style.width =
-        (data.taps_today / 200 * 100) + "%";
-
-      message.textContent = "+1 OHN COIN SUCCESSFULLY EARNED!";
-
-    } else if (data?.limit_reached === true) {
-      document.getElementById("tapCount").textContent =
-        data.taps_today + " / 200 TAPS";
-
-      document.getElementById("balance").textContent =
-        data.balance + " OHN";
-
-      document.getElementById("progressBar").style.width = "100%";
-
-      message.textContent =
-        data.message || "Daily limit of 200 taps reached!";
-
-    } else if (data?.duplicate === true) {
-      message.textContent =
-        data.message || "This tap was already counted.";
-
-    } else {
-      message.textContent =
-        data?.message || "Tap was not successful.";
-    }
-
-  } catch (error) {
-    console.error("OHN TAP ERROR:", error);
-    message.textContent = "Tap failed. Please try again.";
-
-  } finally {
-    button.style.pointerEvents = "auto";
+  if(data.success === true){
+   updateWallet(data);
+   updateProgress(data);
+   playTapEffects();
+   message.textContent = "+1 OHN COIN SUCCESSFULLY EARNED!";
+  }else if(data.limit_reached === true){
+   updateWallet(data);
+   updateProgress(data);
+   document.getElementById("progressBar").style.width = "100%";
+   message.textContent = data.message || "Daily limit of 200 taps reached!";
+  }else if(data.duplicate === true){
+   message.textContent = data.message || "This tap was already counted.";
+  }else{
+   message.textContent = data.message || "Tap was not successful.";
   }
+
+ }catch(error){
+  console.error("OHN TAP ERROR:",error);
+  message.textContent = error.message || "Tap failed. Please try again.";
+ }finally{
+  tapInProgress = false;
+  button.style.pointerEvents = "auto";
+  button.removeAttribute("aria-busy");
+ }
 });
 
+/* =====================================
+   KEYBOARD ACCESSIBILITY
+===================================== */
+
+document.getElementById("tapButton")
+.addEventListener("keydown",event=>{
+ if(event.key==="Enter" || event.key===" "){
+  event.preventDefault();
+  event.currentTarget.click();
+ }
+});
+
+/* =====================================
+   START APPLICATION
+===================================== */
+
 initialize();
+
 </script>
+
 </body>
 </html>
