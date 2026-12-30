@@ -639,3 +639,81 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 .community-call-help{flex-basis:100%;margin:0 0 8px;color:#7b91a4;font-size:10px;line-height:1.6}
 .community-chat-message a{display:inline-block;margin-top:5px;color:#0878c9;font-weight:800;text-decoration:underline;overflow-wrap:anywhere}
 @media(max-width:600px){.community-chat-calls{padding:12px;gap:8px}.community-call-button{flex:1;min-width:0;padding:12px 8px;font-size:11px}.community-call-help{font-size:10px}}
+
+/* =====================================
+   OHN ACCOUNT  DAILY REWARD DESIGN
+===================================== */
+
+.page-account .ohn-daily-reward{
+  margin:20px 0;
+  padding:18px;
+  border:1px solid #e8c66a;
+  border-radius:18px;
+  background:linear-gradient(145deg,#fff9e8,#ffffff,#fff3cc);
+  box-shadow:0 10px 28px rgba(160,115,15,.13);
+}
+
+.page-account .ohn-daily-reward h3{
+  color:#9a6800;
+  font-size:20px;
+  margin:4px 0 8px;
+}
+
+.page-account .ohn-daily-reward p{
+  color:#755d2b;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.page-account .ohn-reward-days{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:9px;
+  margin:16px 0;
+}
+
+.page-account .ohn-reward-day{
+  padding:12px 5px;
+  text-align:center;
+  border:1px solid #efd994;
+  border-radius:12px;
+  background:linear-gradient(145deg,#fff,#fff5d7);
+}
+
+.page-account .ohn-reward-day strong{
+  display:block;
+  color:#8b650d;
+  font-size:12px;
+}
+
+.page-account .ohn-reward-day span{
+  display:block;
+  margin-top:6px;
+  color:#bd8500;
+  font-size:15px;
+  font-weight:800;
+}
+
+.page-account #ohnDailyRewardButton{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f5c542,#d99508);
+  color:#382400;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 5px 14px rgba(180,125,0,.2);
+}
+
+.page-account #ohnDailyRewardButton:disabled{
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+@media(max-width:520px){
+  .page-account .ohn-reward-days{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}

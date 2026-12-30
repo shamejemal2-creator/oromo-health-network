@@ -76,7 +76,7 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 @media(max-width:520px){.ohn-coin-card{padding:14px}.ohn-wallet-grid{gap:6px}.ohn-wallet-stat{padding:10px 4px}.ohn-wallet-stat strong{font-size:17px}.ohn-wallet-stat span{font-size:10px}}
 
 </style>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=ohn-daily-reward-20261228">
 <script>
 try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getItem("ohn_theme") === "dark" ? "dark" : "light"); } catch (error) { document.documentElement.setAttribute("data-ohn-theme", "light"); }
 </script>
@@ -162,6 +162,34 @@ try { document.documentElement.setAttribute("data-ohn-theme", localStorage.getIt
     <div class="ohn-wallet-stat"><strong id="ohnCoinSpent">0</strong><span data-t="coinSpent">Waliigala bahe</span></div>
   </div>
   <p id="ohnWalletStatus" class="ohn-wallet-status" role="status" aria-live="polite"></p>
+  <!-- OHN DAILY REWARD CARD -->
+<div class="ohn-daily-reward" id="ohnDailyRewardCard">
+
+  <h3>🎁 OHN Daily Reward</h3>
+  <p>Guyyaa guyyaan seeniitii OHN Coin argadhu!</p>
+
+  <div class="ohn-reward-days">
+    <div class="ohn-reward-day"><strong>Day 1</strong><span>500</span></div>
+    <div class="ohn-reward-day"><strong>Day 2</strong><span>1,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 3</strong><span>2,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 4</strong><span>4,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 5</strong><span>8,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 6</strong><span>16,000</span></div>
+    <div class="ohn-reward-day"><strong>Day 7</strong><span>32,000</span></div>
+  </div>
+
+  <p id="ohnDailyRewardStatus" role="status" aria-live="polite">
+    Badhaasa guyyaa kee fudhadhu.
+  </p>
+
+  <button
+    type="button"
+    id="ohnDailyRewardButton"
+    onclick="claimOhnDailyReward()">
+    🎁 Claim Daily Reward
+  </button>
+
+</div>
   <button type="button" class="secondary" onclick="loadOhnWallet()" data-t="refreshWallet">Wallet Haaromsi</button>
 
   <hr>
@@ -508,8 +536,8 @@ async function loadAccount(){
 
   const user=data.user;
   document.getElementById("accountNavigation").hidden=false;
-  let panel="profile";
-  try{const saved=localStorage.getItem("ohn_account_panel");if(["profile","wallet","referral","professional","article","activity","security"].includes(saved))panel=saved;}catch(error){}
+  // Open Wallet by default so OHN Daily Reward is immediately visible on phones and desktop.
+  const panel="wallet";
   showAccountPanel(panel);
 
   document.getElementById("userEmail").textContent=user.email;
@@ -624,6 +652,49 @@ async function loadOhnWallet(){
     row.append(details,amount);
     transactionBox.appendChild(row);
   });
+}
+
+/* =====================================
+   OHN DAILY REWARD
+===================================== */
+
+async function claimOhnDailyReward(){
+  const button = document.getElementById("ohnDailyRewardButton");
+  const status = document.getElementById("ohnDailyRewardStatus");
+
+  if(!button || !status) return;
+
+  button.disabled = true;
+  status.textContent = "Badhaasa guyyaa mirkaneessaa jira...";
+
+  try {
+    const {data, error} = await supabaseClient.rpc(
+      "ohn_claim_daily_reward_v2"
+    );
+
+    if(error) throw error;
+
+    if(!data?.success){
+      if(data?.reason === "already_claimed"){
+        status.textContent = "Har'a badhaasa kee fudhatteetta.";
+      } else {
+        status.textContent = "Badhaasa fudhachuun hin milkoofne.";
+      }
+      return;
+    }
+
+    status.textContent =
+      "Milkaa'e! Guyyaa " + data.day +
+      " — +" + Number(data.coins_earned).toLocaleString() +
+      " OHN Coin argatteetta!";
+
+    await loadOhnWallet();
+
+  } catch(error) {
+    status.textContent = "Dogoggora: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
 }
 
 async function generateTelegramLinkCode(){
