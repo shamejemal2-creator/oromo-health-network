@@ -65,6 +65,21 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .metric-value{font-size:13px;font-weight:700;text-align:right;color:#183b59}
 @media(max-width:600px){.metric-line{grid-template-columns:105px 1fr 36px;gap:6px}.metric-name{font-size:11px}.period-group{padding:10px}}
 
+
+/* OHN_ADMIN_QUICK_MATRIX_START */
+.admin-quick-panel{margin-bottom:20px}
+.admin-quick-panel h2{margin:0 0 7px}
+.admin-quick-panel>p{margin:0 0 15px;color:#667b8d}
+.admin-quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.admin-nav-button{min-height:94px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:13px 14px;text-align:left;text-decoration:none;background:#f2f8fd;color:#14527d;border:1px solid #d5e7f5;border-radius:12px;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.admin-nav-button:hover{opacity:1;transform:translateY(-2px);box-shadow:0 5px 14px #07518b18;border-color:#78b6df}
+.admin-nav-button .admin-nav-icon{font-size:23px;line-height:1.2}
+.admin-nav-button strong{font-size:14px;line-height:1.25}
+.admin-nav-button small{font-size:11px;color:#60788c;line-height:1.3}
+.admin-nav-button.action{background:#eaf5fc}
+@media(max-width:800px){.admin-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.admin-quick-grid{gap:8px}.admin-nav-button{padding:11px;min-height:88px}.admin-nav-button strong{font-size:13px}}
+/* OHN_ADMIN_QUICK_MATRIX_END */
 </style>
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -90,7 +105,31 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <section id="dashboard" class="hidden">
- <div class="panel">
+
+ <div class="panel admin-quick-panel" id="adminQuickPanel">
+  <h2>Menu Hojii Admin</h2>
+  <p>Hojii barbaadde filadhu. Buttononni kun kutaa hojii ykn hojii ariifachiisaa siif bana.</p>
+  <nav class="admin-quick-grid" aria-label="Menu hojii admin">
+   <button type="button" class="admin-nav-button" data-admin-scroll="messagesPanel"><span class="admin-nav-icon">📨</span><strong>Ergaawwan</strong><small>Ergaa uummataa ilaali</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="siteOverviewPanel"><span class="admin-nav-icon">📊</span><strong>Gabaasa Waliigalaa</strong><small>Haala website hordofi</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="professionalsPanel"><span class="admin-nav-icon">🩺</span><strong>Ogeessota Fayyaa</strong><small>Galmee ogeessotaa</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="articlesPanel"><span class="admin-nav-icon">📝</span><strong>Barreeffamoota Ogeessotaa</strong><small>Raggaasisi ykn didi</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="blogManagementPanel"><span class="admin-nav-icon">✍️</span><strong>Bulchiinsa Blog</strong><small>Barreeffama maxxansi</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="videoManagementPanel"><span class="admin-nav-icon">🎬</span><strong>Bulchiinsa Viidiyoo</strong><small>Viidiyoo galchi fi gulaali</small></button>
+   <button type="button" class="admin-nav-button" data-admin-scroll="commentsPanel"><span class="admin-nav-icon">💬</span><strong>Yaada Dubbistootaa</strong><small>Yaada sakatta'i</small></button>
+   <a class="admin-nav-button" href="documents.html"><span class="admin-nav-icon">📚</span><strong>Kuusaa Galmeewwanii</strong><small>Galmee bulchi</small></a>
+   <button type="button" class="admin-nav-button action" data-admin-click="refresh"><span class="admin-nav-icon">🔄</span><strong>Ergaawwan Haaromsi</strong><small>Ergaa haaraa fe'i</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="refreshSiteOverview"><span class="admin-nav-icon">📈</span><strong>Gabaasa Haaromsi</strong><small>Lakkoofsa haaromsi</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="exportSiteOverview"><span class="admin-nav-icon">⬇️</span><strong>Gabaasa CSV</strong><small>Gabaasa waliigalaa buusi</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="exportPeriodReport"><span class="admin-nav-icon">📅</span><strong>Gabaasa Ji'aa/Waggaa</strong><small>Gabaasa yeroo buusi</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="refreshProfessionals"><span class="admin-nav-icon">👨‍⚕️</span><strong>Ogeessota Haaromsi</strong><small>Galmee haaromsi</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="refreshArticles"><span class="admin-nav-icon">📄</span><strong>Barreeffama Haaromsi</strong><small>Galmee barruu haaromsi</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="refreshBlogPosts"><span class="admin-nav-icon">📰</span><strong>Blog Haaromsi</strong><small>Barreeffama Blog fe'i</small></button>
+   <button type="button" class="admin-nav-button action" data-admin-click="refreshVideoAnalytics"><span class="admin-nav-icon">📹</span><strong>Analytics Viidiyoo</strong><small>Gabaasa viidiyoo haaromsi</small></button>
+  </nav>
+ </div>
+
+ <div class="panel" id="messagesPanel">
   <h2 id="dashboardTitle">Ergaawwan Maamiltootaa</h2>
 
   <div class="stats">
@@ -152,7 +191,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <p class="meta">Hubachiisa: Lakkoofsi kun galmee kuufame irraa shallagama. Lakkoofsa daawwattoota adda addaa (unique visitors) ykn fayyadamtoota account hunda hin bakka bu'u.</p>
  </div>
 
- <div class="panel">
+ <div class="panel" id="professionalsPanel">
   <h2>Galmee Ogeeyyii Fayyaa</h2>
   <p class="meta">Galmee ogeeyyii fayyaa mirkaneessi, raggaasisi ykn didi.</p>
   <div class="stats">
@@ -165,7 +204,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <div id="professionals"></div>
  </div>
 
- <div class="panel">
+ <div class="panel" id="articlesPanel">
   <h2>Barreeffamoota Ogeeyyii Fayyaa</h2>
   <p class="meta">Barreeffamni raggaasifame qofa uummataaf ni mul’ata.</p>
   <div class="stats">
@@ -202,6 +241,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
    <input id="blogCoverImage" type="file" accept="image/jpeg,image/png,image/webp">
    <div class="actions">
     <button id="saveBlog" type="submit">Barreeffama kuusi</button>
+    <button id="refreshBlogPosts" class="secondary" type="button">Barreeffamoota haaromsi</button>
     <button id="cancelBlogEdit" class="secondary" type="button">Gulaallii dhiisi</button>
    </div>
   </form>
@@ -262,7 +302,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <p class="meta">Hubachiisa: Sadarkaa viidiyootaa keessatti lakkoofsi waliigalaa durii ni dabalama. Gabaasni guyyaa, torbanii fi ji'aa garuu galmee yeroo SQL analytics jalqabee booda uumame qofa agarsiisa.</p></div>
   <div id="managedVideos"></div>
  </div>
- <div class="panel">
+ <div class="panel" id="commentsPanel">
   <h2>Yaada Dubbistootaa</h2>
   <p class="meta">Yaada uummataa sakatta'i; raggaasisi ykn didi. Yaada raggaasifame qofa fuula barruu irratti mul'ata.</p>
   <div class="stats">
@@ -1175,6 +1215,21 @@ document.getElementById("commentSearch").addEventListener("input",()=>{
  });
 });
 
+
+document.getElementById("adminQuickPanel").addEventListener("click",event=>{
+ const scrollButton=event.target.closest("[data-admin-scroll]");
+ if(scrollButton){
+  const target=document.getElementById(scrollButton.dataset.adminScroll);
+  if(target)target.scrollIntoView({behavior:"smooth",block:"start"});
+  return;
+ }
+ const actionButton=event.target.closest("[data-admin-click]");
+ if(actionButton){
+  const target=document.getElementById(actionButton.dataset.adminClick);
+  if(target)target.click();
+ }
+});
+
 document.getElementById("refresh").addEventListener("click",loadMessages);
 document.getElementById("search").addEventListener("input",renderMessages);
 document.getElementById("filter").addEventListener("change",renderMessages);
@@ -1381,6 +1436,7 @@ document.getElementById("blogForm").addEventListener("submit",async event=>{
  }
 });
 
+document.getElementById("refreshBlogPosts").addEventListener("click",loadBlogPosts);
 document.getElementById("cancelBlogEdit").addEventListener("click",()=>{
  resetBlogForm();
  document.getElementById("blogAdminStatus").textContent="Gulaalliin dhiifameera.";
