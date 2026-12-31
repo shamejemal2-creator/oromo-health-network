@@ -51,7 +51,7 @@
 
 
 /* =========================================================
-   OROMO HEALTH — PREMIUM DESIGN SYSTEM
+   OROMO HEALTH â PREMIUM DESIGN SYSTEM
    Visual-only enhancement layer. Existing HTML, IDs,
    Supabase integrations and interactive behaviour are kept.
    ========================================================= */
@@ -372,7 +372,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* Oromo Health — finishing polish (visual-only; functionality unchanged) */
+/* Oromo Health â finishing polish (visual-only; functionality unchanged) */
 .site-header{position:sticky;top:0;z-index:100}
 .brand{min-width:max-content}
 .brand>span:nth-child(2){display:grid;grid-template-columns:auto auto;align-items:center;column-gap:9px;row-gap:2px}
@@ -410,7 +410,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* About, contact and footer — refined premium finish */
+/* About, contact and footer â refined premium finish */
 .about-section{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,#f6faff 100%)}
 .about-grid{align-items:center;gap:clamp(38px,7vw,92px)}
 .about-symbol{position:relative;min-height:330px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
@@ -465,7 +465,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* Account page — refined member experience (visual-only) */
+/* Account page â refined member experience (visual-only) */
 .page-account>header{position:relative;overflow:hidden;padding:30px 18px 27px}
 .page-account>header:after{content:"";position:absolute;width:250px;height:250px;right:-75px;top:-170px;border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 28px #ffffff0d,0 0 0 58px #ffffff08;pointer-events:none}
 .page-account>header h1{position:relative;z-index:1;font-size:clamp(23px,4vw,30px);letter-spacing:1.4px;font-weight:800}
@@ -501,7 +501,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* Admin dashboard — clearer operations workspace (visual-only) */
+/* Admin dashboard â clearer operations workspace (visual-only) */
 .page-admin>header{position:relative;overflow:hidden;min-height:92px}
 .page-admin>header:after{content:"";position:absolute;width:300px;height:300px;right:8%;top:-235px;border:1px solid #ffffff28;border-radius:50%;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff07;pointer-events:none}
 .page-admin>header>div,.page-admin>header>button{position:relative;z-index:1}
@@ -549,7 +549,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* Donation page — refined contribution experience (visual-only) */
+/* Donation page â refined contribution experience (visual-only) */
 .page-donation{min-height:100vh;background:radial-gradient(ellipse at 12% 5%,#e4f3ff 0%,transparent 38%),linear-gradient(180deg,#f5faff 0%,#edf5fb 100%)}
 .page-donation .wrap{max-width:790px;margin:0 auto;padding:34px 20px 54px}
 .page-donation .brand{display:inline-flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #dcebf6;border-radius:13px;background:#ffffffc9;box-shadow:0 5px 18px rgba(20,70,112,.045);font-size:14px;letter-spacing:.8px}
@@ -584,7 +584,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 }
 
 
-/* Health article reading page — editorial finish (visual-only) */
+/* Health article reading page â editorial finish (visual-only) */
 .page-article{background:linear-gradient(180deg,#f4f9fd 0%,#f8fbfe 55%,#fff 100%)}
 .page-article>header{position:sticky;top:0;z-index:50;padding:15px max(20px,calc((100% - 1160px)/2));backdrop-filter:blur(14px)}
 .page-article .brand{font-size:17px;letter-spacing:.65px}
@@ -642,7 +642,7 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
 
 
 /* =====================================
-   OHN ACCOUNT � DAILY REWARD DESIGN
+   OHN ACCOUNT  DAILY REWARD DESIGN
 ===================================== */
 
 .page-account .ohn-daily-reward{
@@ -717,4 +717,101 @@ nav select{border-radius:999px;background:#f6faff;border-color:#dceaf6}
   .page-account .ohn-reward-days{
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
+}
+
+
+/* OHN PROFESSIONAL POLISH — shared visual system */
+:root{
+  --ohn-ink:#163b59;
+  --ohn-muted:#657f95;
+  --ohn-blue:#0878c9;
+  --ohn-blue-dark:#075b9b;
+  --ohn-line:#e3edf5;
+  --ohn-surface:#f6faff;
+  --ohn-radius:18px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{
+  color:var(--ohn-ink);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#cce9ff;color:#123d60}
+a,button,input,select,textarea{transition:color .18s ease,background-color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid #83c8f4;
+  outline-offset:3px;
+}
+.site-header{
+  background:rgba(255,255,255,.96);
+  border-bottom-color:var(--ohn-line);
+  box-shadow:0 4px 18px rgba(22,59,89,.035);
+  backdrop-filter:blur(14px);
+}
+.brand-mark{box-shadow:inset 0 0 0 1px rgba(8,120,201,.08)}
+nav a{transition:color .18s ease}
+nav a:hover{color:var(--ohn-blue-dark)}
+.btn{
+  min-height:46px;
+  border-radius:12px;
+  letter-spacing:.1px;
+}
+.btn-primary{background:linear-gradient(135deg,#1388d2,#0868ad);box-shadow:0 8px 20px rgba(8,120,201,.18)}
+.btn-primary:hover{box-shadow:0 12px 24px rgba(8,120,201,.24)}
+.btn-light{border-color:#d9e8f4}
+.section{padding-top:clamp(54px,7vw,82px);padding-bottom:clamp(54px,7vw,82px)}
+.section-heading{margin-bottom:34px}
+.section-heading h2,.about-grid h2,.contact-grid h2{
+  color:var(--ohn-ink);
+  letter-spacing:-.7px;
+  text-wrap:balance;
+}
+.section-heading>p,.hero-copy>p,.about-grid p,.contact-grid>div>p{
+  color:var(--ohn-muted);
+  line-height:1.8;
+}
+.topic-card,.article-card,.contact-form{
+  border-color:var(--ohn-line);
+  border-radius:var(--ohn-radius);
+  box-shadow:0 5px 18px rgba(22,59,89,.035);
+}
+.topic-card{padding:25px;min-height:190px}
+.topic-card:hover,.article-card:hover{
+  box-shadow:0 16px 36px rgba(22,59,89,.10);
+}
+.topic-card h3,.article-content h3{color:#204b6d;line-height:1.45}
+.topic-card p,.article-content p{color:#6f879b;line-height:1.75}
+.article-image{background-color:#e7f3fc}
+.article-content{padding:21px}
+.read-link{display:inline-flex;align-items:center;gap:7px;padding:5px 0}
+.contact-form{padding:clamp(20px,3vw,28px)}
+.contact-form input,.contact-form textarea,
+input,select,textarea{
+  border-radius:11px;
+}
+.contact-form input,.contact-form textarea{
+  min-height:46px;
+  border-color:#dbe7f0;
+  background:#fbfdff;
+}
+.contact-form input:focus,.contact-form textarea:focus,
+input:focus,select:focus,textarea:focus{
+  border-color:#71b8e8;
+  box-shadow:0 0 0 4px rgba(113,184,232,.16);
+}
+.cta-band{background:linear-gradient(115deg,#075b9b 0%,#087fc4 58%,#1598d0 100%)}
+.site-footer{background:linear-gradient(145deg,#102f49,#153f5e)}
+.footer-links a{transition:color .18s ease}
+@media(max-width:680px){
+  .section-heading{align-items:flex-start;flex-direction:column;gap:14px}
+  .section-heading h2,.about-grid h2,.contact-grid h2{font-size:clamp(25px,7vw,31px)}
+  .topic-grid,.article-grid{gap:13px}
+  .topic-card{padding:20px;min-height:0}
+  .article-content{padding:17px}
+  .footer-top{align-items:flex-start;flex-direction:column}
+  .footer-links{flex-wrap:wrap;row-gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }

@@ -10,6 +10,7 @@
       articles: "Barreeffamoota",
       videos: "Viidiyoowwan",
       documents: "Kuusaa Galmeewwanii",
+      blog: "Blog / Barreeffamoota Haaraa",
       professionals: "Ogeessota Fayyaa",
       about: "Waa'ee Keenya",
       contact: "Nu Qunnamaa",
@@ -28,6 +29,7 @@
       articles: "Articles",
       videos: "Videos",
       documents: "Document Library",
+      blog: "Blog / New Articles",
       professionals: "Health Professionals",
       about: "About Us",
       contact: "Contact Us",
@@ -46,6 +48,7 @@
       articles: "ጽሑፎች",
       videos: "ቪዲዮዎች",
       documents: "የሰነዶች ማከማቻ",
+      blog: "ብሎግ / አዳዲስ ጽሑፎች",
       professionals: "የጤና ባለሙያዎች",
       about: "ስለ እኛ",
       contact: "ያግኙን",
@@ -102,14 +105,14 @@
     return ({
       "videos.html": "videos",
       "documents.html": "documents",
+      "blog.html": "blog",
       "professionals.html": "professionals",
       "professional.html": "professionals",
       "account.html": "account",
       "donation.html": "donate",
       "admin.html": "admin",
       "professional-admin.html": "professionalAdmin",
-      "privacy.html": "privacy",
-      "community.html": "community"
+      "privacy.html": "privacy"
     })[path] || null;
   }
 
