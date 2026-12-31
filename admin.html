@@ -80,6 +80,25 @@ button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:800px){.admin-quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:380px){.admin-quick-grid{gap:8px}.admin-nav-button{padding:11px;min-height:88px}.admin-nav-button strong{font-size:13px}}
 /* OHN_ADMIN_QUICK_MATRIX_END */
+
+/* OHN ADMIN PROFESSIONAL POLISH */
+body{font-family:"DM Sans","Noto Sans Ethiopic",Arial,sans-serif;background:#f3f8fc;color:#183b59;line-height:1.6}
+header{background:linear-gradient(120deg,#075b9b,#087fc4 65%,#1598d0);box-shadow:0 8px 24px rgba(7,81,139,.16)}
+header h1{letter-spacing:-.5px}
+main{max-width:1180px}
+.panel{border:1px solid #e2edf5;border-radius:16px;box-shadow:0 8px 26px rgba(20,60,90,.055);padding:24px}
+button{border-radius:10px;background:linear-gradient(135deg,#1388d2,#0868ad);box-shadow:0 4px 12px rgba(8,120,201,.12);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+button:hover:not(:disabled){opacity:1;transform:translateY(-1px);box-shadow:0 7px 16px rgba(8,120,201,.18)}
+input,select,textarea{border:1px solid #dce8f1;border-radius:10px;background:#fbfdff;color:#183b59}
+input:focus,select:focus,textarea:focus{outline:0;border-color:#71b8e8;box-shadow:0 0 0 4px rgba(113,184,232,.16)}
+.admin-quick-panel{border-color:#dceaf5;background:linear-gradient(145deg,#fff,#f8fcff)}
+.admin-quick-grid{gap:14px}
+.admin-nav-button{min-height:104px;border-radius:14px;background:linear-gradient(145deg,#f8fcff,#edf6fd);border-color:#d9e9f5}
+.admin-nav-button.action{background:linear-gradient(145deg,#edf7ff,#e5f2fc)}
+.admin-nav-button strong{color:#174b73}
+.admin-nav-button:hover{box-shadow:0 9px 22px rgba(7,81,139,.12)}
+@media(max-width:650px){main{margin:16px auto}.panel{padding:17px}}
+
 </style>
 <link rel="stylesheet" href="styles.css">
 </head>
