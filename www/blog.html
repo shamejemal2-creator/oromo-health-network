@@ -4,7 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0877c9">
-<meta name="description" content="Oromo Health Network Blog - health articles in Afaan Oromoo, English and Amharic.">
+<meta name="description" content="Read trusted health education articles from Oromo Health Network in Afaan Oromoo, English and Amharic.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://oromohealthwebsitevercel.vercel.app/blog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oromo Health Network">
+<meta property="og:title" content="OHN Blog | Oromo Health Network">
+<meta property="og:description" content="Trusted health education articles in Afaan Oromoo, English and Amharic.">
+<meta property="og:url" content="https://oromohealthwebsitevercel.vercel.app/blog.html">
+<meta name="twitter:card" content="summary_large_image">
 <title>Blog | Oromo Health Network</title>
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
@@ -180,8 +188,37 @@ try{return client.storage.from("ohn-blog-images").getPublicUrl(path).data.public
 catch(e){return ""}
 }
 
-function showArticle(post){
+function setArticleSEO(post){
+const pageUrl=new URL(window.location.href);
+pageUrl.searchParams.set("slug",post.slug);
+const title=(post.title||"OHN Health Article")+" | Oromo Health Network";
+const description=(post.excerpt||post.title||"Health education from Oromo Health Network").slice(0,155);
+document.title=title;
+let descriptionTag=document.querySelector('meta[name="description"]');
+if(descriptionTag)descriptionTag.content=description;
+let canonical=document.querySelector('link[rel="canonical"]');
+if(canonical)canonical.href=pageUrl.href;
+let ogTitle=document.querySelector('meta[property="og:title"]');
+if(ogTitle)ogTitle.content=title;
+let ogDescription=document.querySelector('meta[property="og:description"]');
+if(ogDescription)ogDescription.content=description;
+let ogUrl=document.querySelector('meta[property="og:url"]');
+if(ogUrl)ogUrl.content=pageUrl.href;
+let structured=document.getElementById("ohnBlogPostingSchema");
+if(!structured){structured=document.createElement("script");structured.id="ohnBlogPostingSchema";structured.type="application/ld+json";document.head.appendChild(structured);}
+structured.textContent=JSON.stringify({
+"@context":"https://schema.org","@type":"BlogPosting","headline":post.title||"",
+"description":description,"datePublished":post.published_at||post.created_at||undefined,
+"image":getImage(post.cover_image_path)||undefined,
+"mainEntityOfPage":pageUrl.href,
+"publisher":{"@type":"Organization","name":"Oromo Health Network","url":"https://oromohealthwebsitevercel.vercel.app/"}
+});
+}
+
+function showArticle(post,updateUrl=true){
 currentPost=post;
+setArticleSEO(post);
+if(updateUrl){const pageUrl=new URL(window.location.href);pageUrl.searchParams.set("slug",post.slug);history.pushState({slug:post.slug},"",pageUrl.href);}
 $("blogGrid").hidden=true;
 $("blogSearch").parentElement.hidden=true;
 $("blogArticle").classList.add("open");
@@ -199,8 +236,18 @@ $("articleCover").hidden=true;
 $("blogArticle").scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-function closeArticle(){
+function closeArticle(updateUrl=true){
 currentPost=null;
+document.title="Blog | Oromo Health Network";
+const pageUrl=new URL(window.location.href);
+pageUrl.searchParams.delete("slug");
+if(updateUrl)history.pushState({},"",pageUrl.href);
+const canonical=document.querySelector('link[rel="canonical"]');
+if(canonical)canonical.href="https://oromohealthwebsitevercel.vercel.app/blog.html";
+const descriptionTag=document.querySelector('meta[name="description"]');
+if(descriptionTag)descriptionTag.content="Read trusted health education articles from Oromo Health Network in Afaan Oromoo, English and Amharic.";
+const structured=document.getElementById("ohnBlogPostingSchema");
+if(structured)structured.remove();
 $("blogArticle").classList.remove("open");
 $("blogGrid").hidden=false;
 $("blogSearch").parentElement.hidden=false;
@@ -255,11 +302,11 @@ title.textContent=post.title||"";
 const excerpt=document.createElement("p");
 excerpt.textContent=post.excerpt||"";
 
-const button=document.createElement("button");
-button.type="button";
+const button=document.createElement("a");
+button.href="blog.html?slug="+encodeURIComponent(post.slug||"");
 button.className="blog-read";
 button.textContent=T[language].read;
-button.addEventListener("click",()=>showArticle(post));
+button.addEventListener("click",event=>{event.preventDefault();showArticle(post);});
 
 copy.append(meta,title,excerpt,button);
 card.appendChild(copy);
@@ -284,12 +331,20 @@ $("blogStatus").textContent=T[language].error;
 return;
 }
 allPosts=data||[];
-renderPosts();
+const requestedSlug=new URLSearchParams(window.location.search).get("slug");
+const requestedPost=requestedSlug?allPosts.find(post=>post.slug===requestedSlug):null;
+if(requestedPost){showArticle(requestedPost,false);}
+else{renderPosts();}
 }
 
 $("blogSearch").addEventListener("input",renderPosts);
 $("blogLanguage").addEventListener("change",e=>setLanguage(e.target.value));
-$("blogBack").addEventListener("click",closeArticle);
+$("blogBack").addEventListener("click",()=>closeArticle());
+window.addEventListener("popstate",()=>{
+const slug=new URLSearchParams(window.location.search).get("slug");
+const post=slug?allPosts.find(item=>item.slug===slug):null;
+if(post)showArticle(post,false);else closeArticle(false);
+});
 
 $("languageSelect").addEventListener("change",e=>setLanguage(e.target.value));
 document.addEventListener("oh-language-changed",e=>{
