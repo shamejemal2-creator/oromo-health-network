@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /account.html
 
-Sitemap: https://oromohealthwebsitevercel.app/sitemap.xml
+Sitemap: https://oromohealthwebsitevercel.vercel.app/sitemap.xml
