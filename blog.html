@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="om">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0877c9">
+<meta name="description" content="Oromo Health Network Blog - health articles in Afaan Oromoo, English and Amharic.">
+<title>Blog | Oromo Health Network</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+<style>
+body{background:#fbfdff}
+.blog-hero{padding:62px 0 48px;background:radial-gradient(circle at 88% 15%,rgba(75,165,224,.2),transparent 28%),linear-gradient(120deg,#f3f9ff,#e7f4ff 65%,#f7fbff);border-bottom:1px solid #e4eff7}
+.blog-hero .eyebrow{display:inline-flex;padding:7px 12px;border:1px solid #d7eafa;border-radius:30px;background:#fff;letter-spacing:1px;color:#397aa9;font-size:12px;font-weight:700}
+.blog-hero h1{font-size:clamp(32px,5vw,46px);color:#163e60;margin:14px 0 10px;line-height:1.2}
+.blog-hero p{max-width:680px;color:#668096;line-height:1.8}
+.blog-tools{display:flex;gap:12px;margin:26px 0;flex-wrap:wrap}
+.blog-tools input{flex:1;min-width:220px;min-height:48px;padding:12px 15px;border:1px solid #dce8f1;border-radius:11px;background:#fff;font:inherit;color:#244b69}
+.blog-tools select{min-height:48px;padding:10px 14px;border:1px solid #dce8f1;border-radius:11px;background:#fff;color:#244b69;font:inherit}
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.blog-card{background:#fff;border:1px solid #e3edf5;border-radius:16px;overflow:hidden;box-shadow:0 7px 24px rgba(25,73,108,.05);transition:transform .2s,box-shadow .2s}
+.blog-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(25,73,108,.1)}
+.blog-cover{width:100%;height:190px;object-fit:cover;background:linear-gradient(135deg,#d8edff,#eef8ff);display:block}
+.blog-cover-placeholder{height:190px;display:grid;place-items:center;background:linear-gradient(135deg,#d8edff,#eef8ff);color:#1680c9;font-size:48px}
+.blog-card-copy{padding:21px}
+.blog-meta{font-size:11px;color:#397aa9;font-weight:700;margin-bottom:10px}
+.blog-card h2{font-size:19px;line-height:1.45;color:#244b69;margin:0 0 10px}
+.blog-card p{font-size:13px;line-height:1.8;color:#74899b;margin:0}
+.blog-read{display:inline-block;margin-top:17px;padding:10px 15px;border:0;border-radius:9px;background:#0877c9;color:white;font-weight:700;cursor:pointer}
+.blog-read:hover{background:#075d9f}
+.blog-state{padding:28px 20px;border:1px dashed #c9ddeb;border-radius:14px;text-align:center;color:#60798d;background:#f7fbff;margin:20px 0}
+.blog-article{display:none;margin:25px 0;padding:clamp(20px,4vw,38px);background:#fff;border:1px solid #e3edf5;border-radius:16px;box-shadow:0 8px 25px rgba(25,73,108,.05)}
+.blog-article.open{display:block}
+.blog-article h2{color:#163e60;font-size:clamp(24px,4vw,34px);line-height:1.4;margin:12px 0}
+.blog-article-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#405f76;line-height:1.95;font-size:15px}
+.blog-back{border:0;background:#eaf4fb;color:#176da8;padding:10px 15px;border-radius:9px;font-weight:700;cursor:pointer}
+.blog-article-cover{width:100%;max-height:390px;object-fit:cover;border-radius:12px;margin:12px 0 20px}
+@media(max-width:850px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.blog-grid{grid-template-columns:1fr}.blog-hero{padding:43px 0 35px}.blog-tools{flex-direction:column}.blog-tools input,.blog-tools select{width:100%}.blog-card h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.blog-card{transition:none}}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="container nav-wrap">
+<a class="brand" href="index.html">
+<span class="brand-mark">♥</span>
+<span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span>
+</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+<nav id="mainNav">
+<a href="index.html" data-t="home">Mana</a>
+<a href="index.html#topics" data-t="topics">Matadureewwan</a>
+<a href="index.html#articles" data-t="articles">Barreeffamoota</a>
+<a href="videos.html" data-t="videos">Viidiyoowwan</a>
+<a href="documents.html" data-t="documents">Kuusaa Galmeewwanii</a>
+<a href="blog.html" data-t="blog">Blog</a>
+<a href="professionals.html" data-t="professionals">Ogeessota Fayyaa</a>
+<a href="account.html" data-t="account">Account Koo</a>
+<select id="languageSelect" aria-label="Select language">
+<option value="om">Afaan Oromoo</option>
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
+</nav>
+</div>
+</header>
+
+<main>
+<section class="blog-hero">
+<div class="container">
+<span class="eyebrow" data-t="eyebrow">OHN BLOG</span>
+<h1 data-t="title">Blog / Barreeffamoota Haaraa</h1>
+<p data-t="intro">Odeeffannoo fayyaa, barnoota, qorannoo fi gorsa ogeessotaa dubbisi.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="section-heading">
+<div>
+<span class="eyebrow" data-t="library">KUUSAA BARREEFFAMOOTAA</span>
+<h2 data-t="latest">Barreeffamoota Haaraa</h2>
+</div>
+<p data-t="subintro">Barreeffamoota fayyaa amanamoo fi faayidaa qaban.</p>
+</div>
+
+<div class="blog-tools">
+<input id="blogSearch" type="search" placeholder="Mata duree ykn ibsa barbaadi..." data-placeholder-t="searchPlaceholder" autocomplete="off">
+<select id="blogLanguage" aria-label="Blog language">
+<option value="om">Afaan Oromoo</option>
+<option value="en">English</option>
+<option value="am">አማርኛ</option>
+</select>
+</div>
+
+<p id="blogStatus" class="blog-state" role="status">Barreeffamoota fe'aa jirra...</p>
+<div id="blogGrid" class="blog-grid"></div>
+
+<article id="blogArticle" class="blog-article">
+<button id="blogBack" class="blog-back" type="button" data-t="back">← Gara barreeffamootaatti deebi'i</button>
+<div id="articleMeta" class="blog-meta"></div>
+<h2 id="articleTitle"></h2>
+<img id="articleCover" class="blog-article-cover" alt="" hidden>
+<div id="articleContent" class="blog-article-content"></div>
+</article>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container">
+<div class="footer-top">
+<a class="brand footer-brand" href="index.html">
+<span class="brand-mark">♥</span>
+<span><strong>OROMO <b>HEALTH</b></strong><small>HEALTH & WELLNESS</small></span>
+</a>
+<p data-t="footer">Fayyaa kee eegi. Beekumsa kee guddisi.</p>
+</div>
+<div class="copyright">© <span id="year"></span> Oromo Health Network</div>
+</div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+const T={
+om:{
+home:"Mana",topics:"Matadureewwan",articles:"Barreeffamoota",videos:"Viidiyoowwan",documents:"Kuusaa Galmeewwanii",blog:"Blog / Barreeffamoota Haaraa",professionals:"Ogeessota Fayyaa",account:"Account Koo",
+eyebrow:"OHN BLOG",title:"Blog / Barreeffamoota Haaraa",intro:"Odeeffannoo fayyaa, barnoota, qorannoo fi gorsa ogeessotaa dubbisi.",
+library:"KUUSAA BARREEFFAMOOTAA",latest:"Barreeffamoota Haaraa",subintro:"Barreeffamoota fayyaa amanamoo fi faayidaa qaban.",
+searchPlaceholder:"Mata duree ykn ibsa barbaadi...",loading:"Barreeffamoota fe'aa jirra...",empty:"Ammaaf barreeffamni hin maxxanfamne.",error:"Barreeffamoota fiduun hin danda'amne. Maaloo irra deebi'i yaali.",
+read:"Dubbisi",back:"← Gara barreeffamootaatti deebi'i",footer:"Fayyaa kee eegi. Beekumsa kee guddisi.",noSearch:"Barreeffamni barbaadde hin argamne."
+},
+en:{
+home:"Home",topics:"Topics",articles:"Articles",videos:"Videos",documents:"Document Library",blog:"Blog / New Articles",professionals:"Health Professionals",account:"My Account",
+eyebrow:"OHN BLOG",title:"Blog / New Articles",intro:"Read health information, education, research and professional guidance.",
+library:"ARTICLE LIBRARY",latest:"Latest Articles",subintro:"Reliable and useful health articles.",
+searchPlaceholder:"Search by title or description...",loading:"Loading articles...",empty:"No articles have been published yet.",error:"Articles could not be loaded. Please try again.",
+read:"Read article",back:"← Back to articles",footer:"Protect your health. Grow your knowledge.",noSearch:"No articles match your search."
+},
+am:{
+home:"መነሻ",topics:"ርዕሶች",articles:"ጽሑፎች",videos:"ቪዲዮዎች",documents:"የሰነዶች ማከማቻ",blog:"ብሎግ / አዳዲስ ጽሑፎች",professionals:"የጤና ባለሙያዎች",account:"የእኔ መለያ",
+eyebrow:"OHN BLOG",title:"ብሎግ / አዳዲስ ጽሑፎች",intro:"የጤና መረጃ፣ ትምህርት፣ ጥናት እና የባለሙያዎችን ምክር ያንብቡ።",
+library:"የጽሑፍ ማከማቻ",latest:"አዳዲስ ጽሑፎች",subintro:"ታማኝና ጠቃሚ የጤና ጽሑፎች።",
+searchPlaceholder:"በርዕስ ወይም በመግለጫ ይፈልጉ...",loading:"ጽሑፎችን በመጫን ላይ...",empty:"እስካሁን ምንም ጽሑፍ አልታተመም።",error:"ጽሑፎችን ማምጣት አልተቻለም። እንደገና ይሞክሩ።",
+read:"ጽሑፉን ያንብቡ",back:"← ወደ ጽሑፎች ተመለስ",footer:"ጤናዎን ይጠብቁ። እውቀትዎን ያሳድጉ።",noSearch:"የፈለጉት ጽሑፍ አልተገኘም።"
+}
+};
+
+let language="om";
+let allPosts=[];
+let currentPost=null;
+
+const $=id=>document.getElementById(id);
+const client=window.supabase.createClient(
+"https://iybwlbehonqjohkhrbee.supabase.co",
+"sb_publishable__IsOSfQoWGuQtdlP-F-xdA_pMzRkEL4"
+);
+
+function setLanguage(value){
+language=T[value]?value:"om";
+document.documentElement.lang=language;
+document.querySelectorAll("[data-t]").forEach(el=>{
+const key=el.dataset.t;
+if(T[language][key])el.textContent=T[language][key];
+});
+$("blogSearch").placeholder=T[language].searchPlaceholder;
+$("blogLanguage").value=language;
+const selector=$("languageSelect");
+if(selector)selector.value=language;
+try{localStorage.setItem("oh_language",language)}catch(e){}
+renderPosts();
+}
+
+function getImage(path){
+if(!path)return "";
+try{return client.storage.from("ohn-blog-images").getPublicUrl(path).data.publicUrl||""}
+catch(e){return ""}
+}
+
+function showArticle(post){
+currentPost=post;
+$("blogGrid").hidden=true;
+$("blogSearch").parentElement.hidden=true;
+$("blogArticle").classList.add("open");
+$("articleMeta").textContent=post.published_at?new Date(post.published_at).toLocaleDateString(language==="en"?"en-US":language==="am"?"am-ET":"om-ET"):"";
+$("articleTitle").textContent=post.title||"";
+$("articleContent").textContent=post.content||"";
+const imageUrl=getImage(post.cover_image_path);
+if(imageUrl){
+$("articleCover").src=imageUrl;
+$("articleCover").hidden=false;
+}else{
+$("articleCover").removeAttribute("src");
+$("articleCover").hidden=true;
+}
+$("blogArticle").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function closeArticle(){
+currentPost=null;
+$("blogArticle").classList.remove("open");
+$("blogGrid").hidden=false;
+$("blogSearch").parentElement.hidden=false;
+}
+
+function renderPosts(){
+if(currentPost)return;
+const grid=$("blogGrid");
+grid.replaceChildren();
+const query=$("blogSearch").value.trim().toLocaleLowerCase();
+const filtered=allPosts.filter(post=>{
+const text=((post.title||"")+" "+(post.excerpt||"")).toLocaleLowerCase();
+return post.language===language&&(!query||text.includes(query));
+});
+
+if(!filtered.length){
+$("blogStatus").hidden=false;
+$("blogStatus").textContent=allPosts.length?(query?T[language].noSearch:T[language].empty):T[language].empty;
+return;
+}
+$("blogStatus").hidden=true;
+
+filtered.forEach(post=>{
+const card=document.createElement("article");
+card.className="blog-card";
+
+const imageUrl=getImage(post.cover_image_path);
+if(imageUrl){
+const img=document.createElement("img");
+img.className="blog-cover";
+img.src=imageUrl;
+img.alt=post.title||"OHN Blog";
+img.loading="lazy";
+card.appendChild(img);
+}else{
+const placeholder=document.createElement("div");
+placeholder.className="blog-cover-placeholder";
+placeholder.textContent="♥";
+card.appendChild(placeholder);
+}
+
+const copy=document.createElement("div");
+copy.className="blog-card-copy";
+
+const meta=document.createElement("div");
+meta.className="blog-meta";
+meta.textContent=post.published_at?new Date(post.published_at).toLocaleDateString(language==="en"?"en-US":language==="am"?"am-ET":"om-ET"):"OHN BLOG";
+
+const title=document.createElement("h2");
+title.textContent=post.title||"";
+
+const excerpt=document.createElement("p");
+excerpt.textContent=post.excerpt||"";
+
+const button=document.createElement("button");
+button.type="button";
+button.className="blog-read";
+button.textContent=T[language].read;
+button.addEventListener("click",()=>showArticle(post));
+
+copy.append(meta,title,excerpt,button);
+card.appendChild(copy);
+grid.appendChild(card);
+});
+}
+
+async function loadPosts(){
+$("blogStatus").hidden=false;
+$("blogStatus").textContent=T[language].loading;
+
+const {data,error}=await client
+.from("ohn_blog_posts")
+.select("id,title,slug,excerpt,content,language,cover_image_path,published_at,created_at")
+.eq("status","published")
+.order("published_at",{ascending:false,nullsFirst:false})
+.order("created_at",{ascending:false});
+
+if(error){
+console.error("OHN Blog load error:",error.message);
+$("blogStatus").textContent=T[language].error;
+return;
+}
+allPosts=data||[];
+renderPosts();
+}
+
+$("blogSearch").addEventListener("input",renderPosts);
+$("blogLanguage").addEventListener("change",e=>setLanguage(e.target.value));
+$("blogBack").addEventListener("click",closeArticle);
+
+$("languageSelect").addEventListener("change",e=>setLanguage(e.target.value));
+document.addEventListener("oh-language-changed",e=>{
+if(e.detail&&e.detail.language)setLanguage(e.detail.language);
+});
+
+const menu=$("mainNav");
+const toggle=$("menuToggle");
+toggle.addEventListener("click",()=>{
+const open=menu.classList.toggle("open");
+toggle.setAttribute("aria-expanded",String(open));
+});
+menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{
+menu.classList.remove("open");
+toggle.setAttribute("aria-expanded","false");
+}));
+
+$("year").textContent=new Date().getFullYear();
+
+let saved="om";
+try{saved=localStorage.getItem("oh_language")||"om"}catch(e){}
+setLanguage(saved);
+loadPosts();
+})();
+</script>
+<script src="global-navigation.js"></script>
+</body>
+</html>

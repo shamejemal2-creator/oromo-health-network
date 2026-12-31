@@ -179,6 +179,35 @@ button:disabled{opacity:.5;cursor:not-allowed}
  </div>
 
 
+ <div class="panel" id="blogManagementPanel">
+  <h2>Bulchiinsa Blog OHN</h2>
+  <p class="meta">Barreeffama fayyaa Afaan Oromoo, English fi Afaan Amaaraan qopheessi, suuraa fe'i, draft godhi ykn uummataaf maxxansi.</p>
+  <form id="blogForm">
+   <input id="blogTitle" maxlength="180" placeholder="Mata duree barreeffamaa" required>
+   <input id="blogSlug" maxlength="180" placeholder="Slug (fakkeenya: fayyaa-haadhaa)" required>
+   <textarea id="blogExcerpt" maxlength="500" placeholder="Cuunfaa barreeffamaa"></textarea>
+   <textarea id="blogContent" placeholder="Qabiyyee barreeffamaa guutuu" required rows="8"></textarea>
+   <div class="tools">
+    <select id="blogLanguage" required>
+     <option value="om">Afaan Oromoo</option>
+     <option value="en">English</option>
+     <option value="am">Afaan Amaaraa</option>
+    </select>
+    <select id="blogStatus" required>
+     <option value="draft">Draft (hin maxxanfamne)</option>
+     <option value="published">Uummataaf maxxansi</option>
+    </select>
+   </div>
+   <label for="blogCoverImage">Suuraa fuula duraa (JPG, PNG ykn WebP; hanga 5MB)</label>
+   <input id="blogCoverImage" type="file" accept="image/jpeg,image/png,image/webp">
+   <div class="actions">
+    <button id="saveBlog" type="submit">Barreeffama kuusi</button>
+    <button id="cancelBlogEdit" class="secondary" type="button">Gulaallii dhiisi</button>
+   </div>
+  </form>
+  <p id="blogAdminStatus" role="status"></p>
+  <div id="blogPosts"></div>
+ </div>
  <div class="panel" id="videoManagementPanel">
   <h2>Bulchiinsa Viidiyoowwanii</h2>
   <p class="meta">Viidiyoo haaraa galchi, odeeffannoo isaa gulaali, uummataaf maxxansi ykn dhoksi.</p>
@@ -558,6 +587,7 @@ async function refreshAllDashboardData(){
  await loadReviewData();
  await loadManagedVideos();
  await loadVideoAnalytics();
+ await loadBlogPosts();
  updateSiteOverview();
  renderPeriodChart();
 }
@@ -1158,6 +1188,270 @@ document.getElementById("logout").addEventListener("click",async()=>{
  document.getElementById("loginStatus").textContent=t("logoutDone");
 });
 
+/* OHN_BLOG_SYSTEM_START */
+let blogRows=[];
+let editingBlogId=null;
+
+function resetBlogForm(){
+ editingBlogId=null;
+ document.getElementById("blogForm").reset();
+ document.getElementById("saveBlog").textContent="Barreeffama kuusi";
+ document.getElementById("cancelBlogEdit").classList.add("hidden");
+}
+
+async function loadBlogPosts(){
+ const status=document.getElementById("blogAdminStatus");
+ const container=document.getElementById("blogPosts");
+ status.textContent="Barreeffamoota Blog fe'aa jira...";
+ const {data,error}=await client
+  .from("ohn_blog_posts")
+  .select("*")
+  .order("created_at",{ascending:false});
+
+ if(error){
+  status.textContent="Blog fe'uu hin dandeenye: "+error.message;
+  return;
+ }
+
+ blogRows=data||[];
+ container.replaceChildren();
+
+ if(!blogRows.length){
+  status.textContent="Barreeffamni Blog amma hin jiru.";
+  return;
+ }
+
+ blogRows.forEach(post=>{
+  const card=document.createElement("div");
+  card.className="message";
+  card.style.marginTop="14px";
+
+  const heading=document.createElement("h3");
+  heading.textContent=post.title;
+
+  const info=document.createElement("p");
+  info.className="meta";
+  info.textContent=
+   "Afaan: "+post.language.toUpperCase()+
+   " | Haala: "+(post.status==="published"?"Maxxanfame":"Draft")+
+   " | Slug: "+post.slug;
+
+  const excerpt=document.createElement("p");
+  excerpt.textContent=post.excerpt||"";
+
+  if(post.cover_image_path){
+   const imageResult=client.storage
+    .from("ohn-blog-images")
+    .getPublicUrl(post.cover_image_path);
+   const img=document.createElement("img");
+   img.src=imageResult.data.publicUrl;
+   img.alt=post.title;
+   img.style.maxWidth="180px";
+   img.style.maxHeight="120px";
+   img.style.objectFit="cover";
+   img.style.borderRadius="8px";
+   card.appendChild(img);
+  }
+
+  const actions=document.createElement("div");
+  actions.className="actions";
+
+  const edit=document.createElement("button");
+  edit.type="button";
+  edit.textContent="Gulaali";
+  edit.dataset.blogEdit=post.id;
+
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="secondary";
+  toggle.textContent=post.status==="published"?"Dhoksii":"Maxxansi";
+  toggle.dataset.blogToggle=post.id;
+
+  const remove=document.createElement("button");
+  remove.type="button";
+  remove.className="secondary";
+  remove.textContent="Haqi";
+  remove.dataset.blogDelete=post.id;
+
+  actions.append(edit,toggle,remove);
+  card.append(heading,info,excerpt,actions);
+  container.appendChild(card);
+ });
+
+ status.textContent="Barreeffamoota "+blogRows.length+" argame.";
+}
+
+document.getElementById("blogForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+
+ const status=document.getElementById("blogAdminStatus");
+ const save=document.getElementById("saveBlog");
+ const file=document.getElementById("blogCoverImage").files[0];
+
+ const title=document.getElementById("blogTitle").value.trim();
+ const slug=document.getElementById("blogSlug").value.trim();
+ const excerpt=document.getElementById("blogExcerpt").value.trim();
+ const content=document.getElementById("blogContent").value.trim();
+ const language=document.getElementById("blogLanguage").value;
+ const nextStatus=document.getElementById("blogStatus").value;
+
+ if(!title||!slug||!content){
+  status.textContent="Mata duree, slug fi qabiyyee guuti.";
+  return;
+ }
+
+ if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)){
+  status.textContent="Slug keessatti qubee xixiqqaa, lakkoofsa fi - qofa fayyadami.";
+  return;
+ }
+
+ if(!["om","en","am"].includes(language)||
+    !["draft","published"].includes(nextStatus)){
+  status.textContent="Filannoo afaanii ykn haala maxxansaa sirreessi.";
+  return;
+ }
+
+ if(file&&(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5242880)){
+  status.textContent="Suuraan JPG, PNG ykn WebP fi 5MB gadi ta'uu qaba.";
+  return;
+ }
+
+ save.disabled=true;
+ status.textContent="Barreeffama kuusaa jira...";
+
+ try{
+  const {data:userData,error:userError}=await client.auth.getUser();
+  if(userError||!userData.user)throw new Error("Admin seenee hin jiru.");
+
+  const oldPost=editingBlogId
+   ?blogRows.find(x=>x.id===editingBlogId)
+   :null;
+
+  let imagePath=oldPost?.cover_image_path||null;
+
+  if(file){
+   const safeName=file.name.toLowerCase().replace(/[^a-z0-9.-]/g,"-");
+   const path=userData.user.id+"/"+Date.now()+"-"+safeName;
+   const {error:uploadError}=await client.storage
+    .from("ohn-blog-images")
+    .upload(path,file,{
+     cacheControl:"3600",
+     upsert:false,
+     contentType:file.type
+    });
+
+   if(uploadError)throw uploadError;
+   imagePath=path;
+  }
+
+  const publishedAt=nextStatus==="published"
+   ?(oldPost?.published_at||new Date().toISOString())
+   :null;
+
+  const row={
+   title,
+   slug,
+   excerpt,
+   content,
+   language,
+   cover_image_path:imagePath,
+   status:nextStatus,
+   published_at:publishedAt
+  };
+
+  let result;
+  if(editingBlogId){
+   result=await client.from("ohn_blog_posts")
+    .update(row).eq("id",editingBlogId);
+  }else{
+   result=await client.from("ohn_blog_posts")
+    .insert({...row,created_by:userData.user.id});
+  }
+
+  if(result.error)throw result.error;
+
+  status.textContent="Barreeffamni milkaa'inaan kuufameera.";
+  resetBlogForm();
+  await loadBlogPosts();
+
+ }catch(error){
+  status.textContent="Dogoggora: "+(error.message||String(error));
+ }finally{
+  save.disabled=false;
+ }
+});
+
+document.getElementById("cancelBlogEdit").addEventListener("click",()=>{
+ resetBlogForm();
+ document.getElementById("blogAdminStatus").textContent="Gulaalliin dhiifameera.";
+});
+
+document.getElementById("blogPosts").addEventListener("click",async event=>{
+ const button=event.target.closest("button");
+ if(!button)return;
+
+ if(button.dataset.blogEdit){
+  const post=blogRows.find(x=>x.id===button.dataset.blogEdit);
+  if(!post)return;
+
+  editingBlogId=post.id;
+  document.getElementById("blogTitle").value=post.title;
+  document.getElementById("blogSlug").value=post.slug;
+  document.getElementById("blogExcerpt").value=post.excerpt||"";
+  document.getElementById("blogContent").value=post.content;
+  document.getElementById("blogLanguage").value=post.language;
+  document.getElementById("blogStatus").value=post.status;
+  document.getElementById("blogCoverImage").value="";
+  document.getElementById("saveBlog").textContent="Jijjiirama kuusi";
+  document.getElementById("cancelBlogEdit").classList.remove("hidden");
+  document.getElementById("blogManagementPanel").scrollIntoView({behavior:"smooth"});
+  return;
+ }
+
+ if(button.dataset.blogToggle){
+  const post=blogRows.find(x=>x.id===button.dataset.blogToggle);
+  if(!post)return;
+
+  button.disabled=true;
+  const next=post.status==="published"?"draft":"published";
+  const {error}=await client.from("ohn_blog_posts").update({
+   status:next,
+   published_at:next==="published"
+    ?(post.published_at||new Date().toISOString())
+    :null
+  }).eq("id",post.id);
+
+  if(error){
+   document.getElementById("blogAdminStatus").textContent="Jijjiiruu hin dandeenye: "+error.message;
+   button.disabled=false;
+   return;
+  }
+  await loadBlogPosts();
+  return;
+ }
+
+ if(button.dataset.blogDelete){
+  const post=blogRows.find(x=>x.id===button.dataset.blogDelete);
+  if(!post||!confirm("Barreeffama kana haquu barbaaddaa?"))return;
+
+  button.disabled=true;
+  const {error}=await client.from("ohn_blog_posts").delete().eq("id",post.id);
+
+  if(error){
+   document.getElementById("blogAdminStatus").textContent="Haqamuu hin dandeenye: "+error.message;
+   button.disabled=false;
+   return;
+  }
+
+  if(post.cover_image_path){
+   await client.storage.from("ohn-blog-images").remove([post.cover_image_path]);
+  }
+
+  document.getElementById("blogAdminStatus").textContent="Barreeffamni haqameera.";
+  await loadBlogPosts();
+ }
+});
+/* OHN_BLOG_SYSTEM_END */
 async function checkSession(){
  const {data}=await client.auth.getSession();
 
