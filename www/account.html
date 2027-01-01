@@ -63,6 +63,13 @@ footer{text-align:center;padding:20px;color:#61738c;font-size:13px}
 .ohn-wallet-status{font-size:12px;min-height:18px;color:#617991;overflow-wrap:anywhere}
 @media(max-width:520px){.ohn-coin-card{padding:14px}.ohn-wallet-grid{gap:6px}.ohn-wallet-stat{padding:10px 4px}.ohn-wallet-stat strong{font-size:17px}.ohn-wallet-stat span{font-size:10px}}
 
+
+/* OHN reward celebration */
+.ohn-celebration{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
+.ohn-confetti{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:ohnConfettiFall 1.8s ease-out forwards}
+@keyframes ohnConfettiFall{to{transform:translate3d(var(--drift),105vh,0) rotate(720deg);opacity:.1}}
+@media(prefers-reduced-motion:reduce){.ohn-confetti{animation-duration:.5s}}
+
 </style>
 <link rel="stylesheet" href="styles.css">
 <script>
@@ -621,6 +628,18 @@ async function loadOhnWallet(){
     transactionBox.appendChild(row);
   });
 }
+/* OHN reward celebration: visual confetti + short fanfare + spoken shout */
+function playOhnCelebration(){
+  try{
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    if(AudioCtx){const ctx=new AudioCtx();[523.25,659.25,783.99,1046.5].forEach((freq,i)=>{const osc=ctx.createOscillator();const gain=ctx.createGain();osc.type="triangle";osc.frequency.value=freq;gain.gain.setValueAtTime(.0001,ctx.currentTime+i*.12);gain.gain.exponentialRampToValueAtTime(.16,ctx.currentTime+i*.12+.025);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+i*.12+.22);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+i*.12);osc.stop(ctx.currentTime+i*.12+.24)});setTimeout(()=>ctx.close().catch(()=>{}),1200)}
+  }catch(e){console.warn("OHN celebration audio unavailable",e)}
+  try{if("speechSynthesis" in window){window.speechSynthesis.cancel();const shout=new SpeechSynthesisUtterance("OHN! Milkaa'e! Five hundred, one thousand, let's go!");shout.rate=1.12;shout.pitch=1.25;shout.volume=1;window.speechSynthesis.speak(shout)}}catch(e){console.warn("OHN shout unavailable",e)}
+  const layer=document.createElement("div");layer.className="ohn-celebration";document.body.appendChild(layer);
+  for(let i=0;i<64;i++){const bit=document.createElement("i");bit.className="ohn-confetti";bit.style.left=(Math.random()*100)+"%";bit.style.background=["#ffe16b","#7cff9b","#55c9ff","#ff8ac5"][i%4];bit.style.setProperty("--drift",((Math.random()-.5)*180)+"px");bit.style.animationDelay=(Math.random()*.45)+"s";layer.appendChild(bit)}
+  setTimeout(()=>layer.remove(),2500);
+}
+
 /* =====================================
    OHN DAILY REWARD
 ===================================== */
@@ -655,6 +674,7 @@ async function claimOhnDailyReward(){
       " — +" + Number(data.coins_earned).toLocaleString() +
       " OHN Coin argatteetta!";
 
+    playOhnCelebration();
     await loadOhnWallet();
 
   } catch(error) {
